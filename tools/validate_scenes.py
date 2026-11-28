@@ -57,6 +57,10 @@ def validate(path: str, classes: dict) -> list:
     errors = []
     data = parse_tscn(read_text(ROOT / path))
     is_scene = path.endswith(".tscn")
+    # Key animation toàn số nguyên (vd [0, 1]) làm Godot nội suy kiểu int: giá trị đứng yên rồi nhảy. Phải viết 0.0, 1.0.
+    for number, line in enumerate(read_text(ROOT / path).splitlines(), 1):
+        if re.fullmatch(r'"values": \[(-?\d+)(, -?\d+)*\]', line.strip()):
+            errors.append(f"animation values are all ints (use 0.0/1.0): line {number}")
 
     seen_ids = set()
     for rid, e in data["ext"].items():

@@ -35,7 +35,7 @@ const REVEAL_ALPHA_GAIN: float = 2.0
 @export_group("Kéo bar (mockup KD)")
 ## Bản sao đi theo ngón tay: độ mờ và hệ số thu nhỏ. Thanh gốc tại Slot mờ đi theo hai độ mờ dưới.
 @export_range(0.0, 1.0, 0.05) var drag_proxy_alpha: float = 0.55
-@export_range(0.3, 1.0, 0.02) var drag_proxy_scale: float = 0.72
+@export_range(0.3, 1.0, 0.02) var drag_proxy_scale: float = 1.0
 @export_range(0.0, 1.0, 0.05) var drag_origin_alpha: float = 0.3
 @export_range(0.0, 1.0, 0.05) var drag_rod_alpha: float = 0.5
 
@@ -93,14 +93,16 @@ func _ready() -> void:
 		_proxy_cells.append(proxy_cell)
 	show_empty()
 
-## Slot rảnh: chỉ còn thanh nét đứt và dấu +, các ô trống đã ẩn.
+## Slot rảnh (mockup CA): 5 khung ô nét đứt, thanh mảnh nét đứt xuyên qua và dấu + ở giữa.
 func show_empty() -> void:
 	_occupied = false
 	_plate.visible = false
 	_plate_selected.visible = false
 	_plate_empty.visible = true
 	_plus_label.visible = true
-	cells_reveal = 0.0
+	for cell in _cells:
+		cell.set_missing()
+	cells_reveal = 1.0
 
 func show_bar(bar: PackedInt32Array) -> void:
 	_occupied = true
@@ -243,8 +245,6 @@ func _apply_enter() -> void:
 		rod.scale = rod_scale
 		rod.modulate.a = rod_alpha
 	_plus_label.modulate.a = rod_alpha
-	if not _occupied:
-		return
 	var origin: Vector2 = enter_direction * enter_distance
 	for i in _cells.size():
 		var progress: float = clampf((units - cell_start_units - float(i) * cell_gap_units) / cell_duration_units, 0.0, 1.0)

@@ -31,7 +31,7 @@ DigitRow, StatTile | scripts/objects/ui/ | `DigitRow.set_value(int)`, `StatTile.
 
 Trình tự khi đặt Incoming Bar vào Slot trống:
 1. `GameActions.park_started(side, bar)` phát trước khi đổi state. `BlockGameScene` gọi `BarDock.hold()` (Dock vẫn hiện thanh cũ) và `CrossArena.play_park_fx()`.
-2. **Hiện ô trống:** `BorderSlot.play_show_empty()` — 5 ô trống của Slot lần lượt bật ra (animation `show_empty`, thuộc tính `cells_reveal`). Slot rảnh bình thường chỉ có thanh nét đứt + dấu +, không có ô.
+2. **Hiện ô trống:** `BorderSlot.play_show_empty()` — 5 ô trống của Slot lần lượt bật ra (animation `show_empty`, thuộc tính `cells_reveal`). Slot rảnh luôn hiện 5 khung ô nét đứt + thanh mảnh + dấu +.
 3. **Bay vào:** khi `empty_cells_shown` phát, `CrossArena` phát `park_flight_started` (Dock giấu thanh cũ) và tạo một `ParkLaneFx` cho mỗi khối: lùi đà → lao nhanh dần theo hướng Dock→Slot (khối xoay + kéo giãn, vệt tàn ảnh) → ép dẹt khi chạm ô → vòng sóng hồng + 6 hạt màu khối. Khối gần Slot đi trước `park_stagger_sec`.
 4. **Dock hiện thanh mới kiểu IC:** `park_fx_finished` → `BarDock.release()` chạy `enter`: từng ô rơi từ trên xuống, nảy nhẹ, ô bên phải rơi trước (thuộc tính `enter_progress` + `enter_*`). Chỉ chạy sau Park; vào màn dùng animation JA bên dưới.
 5. **Bắn:** `CrossArena` gọi `BorderSlot.play_release()` — khối rời Slot (FireLaneFx vẽ khối bay), các ô trống còn lại ẩn dần (`hide_empty`) rồi Slot về trạng thái rảnh.
@@ -49,7 +49,7 @@ Trình tự khi đặt Incoming Bar vào Slot trống:
 
 ## Slot rảnh
 
-Slot không có thanh = thanh nét đứt (9-patch SVG `ui/slot_empty_rod_h/v.svg`, lặp nét theo chiều dài) + dấu +; không có ô nào. Hai node `PlateEmpty` (ngang) và `PlateEmptyV` (dọc) cùng tồn tại, `vertical` quyết định node dùng.
+Slot không có thanh (mockup CA) = 5 khung ô nét đứt (`BlockCell.set_missing`) + thanh nét đứt mảnh xuyên qua (9-patch SVG `ui/slot_empty_rod_h/v.svg`) + dấu + ở giữa. Hai node `PlateEmpty` (ngang) và `PlateEmptyV` (dọc) cùng tồn tại, `vertical` quyết định node dùng.
 
 ## Kéo bar + Ghost Preview (mockup KD + NA + PA)
 
@@ -57,7 +57,7 @@ Slot không có thanh = thanh nét đứt (9-patch SVG `ui/slot_empty_rod_h/v.sv
 - Bật khi kéo vào ≥ `fire_inward` (24dp; Quick Fire: `quick_fire_distance` 40dp), tắt khi lùi dưới ngưỡng đó trừ `ghost_hysteresis` (8dp) để tay run không nhấp nháy.
 - **Nhả tay khi Ghost đang hiện thì bắn; chưa hiện hoặc đã tắt (thả lại Slot cũ) thì huỷ.** Chỉ chọn Slot (tap) không còn hiện Ghost.
 
-**Bản sao khi kéo** (`BorderSlot.begin_drag/drag_to/end_drag`): thanh gốc mờ đi (`drag_origin_alpha`, `drag_rod_alpha`), bản sao thu nhỏ `drag_proxy_scale` mờ `drag_proxy_alpha` đi theo ngón tay dọc hướng vào Board (không lùi quá Slot). `CrossArena` gọi, kết thúc ở `fire_requested` / `aim_cancelled`.
+**Bản sao khi kéo** (`BorderSlot.begin_drag/drag_to/end_drag`): thanh gốc mờ đi (`drag_origin_alpha`, `drag_rod_alpha`), bản sao giữ nguyên kích thước (`drag_proxy_scale` = 1, chỉnh nhỏ lại được) mờ `drag_proxy_alpha` đi theo ngón tay dọc hướng vào Board (không lùi quá Slot). `CrossArena` gọi, kết thúc ở `fire_requested` / `aim_cancelled`.
 
 **Đường bắn** (`GhostLane`, mockup NA): mỗi làn có khối là một dải bo tròn cao 40dp từ mép Slot tới mép ô đích (ô đáp / ô bị phá / ô đổi màu), nhuộm theo `BlockPalette.path_color_for`, đậm dần về đích, vệt sáng quét lặp. `reveal` + `sweep` do AnimationPlayer điều khiển; `CrossArena` xoay dải theo hướng bắn. Làn bị chặn ngay từ ô đầu không có dải.
 

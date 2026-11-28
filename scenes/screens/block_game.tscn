@@ -32,7 +32,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1]
+"values": [1.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -44,7 +44,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1]
+"values": [1.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -56,7 +56,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1]
+"values": [1.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -68,7 +68,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1]
+"values": [1.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -80,7 +80,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1]
+"values": [1.0]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -92,7 +92,7 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1]
+"values": [1.0]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -104,7 +104,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1]
+"values": [1.0]
 }
 
 [sub_resource type="Animation" id="Animation_enter"]
@@ -120,7 +120,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.08, 0.508),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0, 0, 1]
+"values": [0.0, 0.0, 1.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -132,7 +132,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.48, 1.272),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0, 0, 1]
+"values": [0.0, 0.0, 1.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -144,7 +144,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.96, 1.376),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0, 0, 1]
+"values": [0.0, 0.0, 1.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -156,7 +156,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 1, 1.416),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0, 0, 1]
+"values": [0.0, 0.0, 1.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -168,7 +168,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 1.04, 1.456),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0, 0, 1]
+"values": [0.0, 0.0, 1.0]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -180,7 +180,7 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0, 1.08, 1.496),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0, 0, 1]
+"values": [0.0, 0.0, 1.0]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -192,7 +192,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0, 1.28, 1.704),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0, 0, 1]
+"values": [0.0, 0.0, 1.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_enter"]
@@ -204,6 +204,7 @@ _data = {
 [node name="BlockGame" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 config = ExtResource("3_config")
+use_demo_state = true
 
 [node name="Background" type="TextureRect" parent="UI" index="0"]
 layout_mode = 1
