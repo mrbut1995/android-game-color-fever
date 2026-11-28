@@ -29,7 +29,7 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | ui/icon_dots.svg | scenes/objects/ui/game_hud.tscn SettingsButton icon | 18x18 | center | 1 | placeholder | - |
 | ui/icon_star.svg | scenes/objects/ui/game_hud.tscn LevelChip icon | 24x24 | center | 1 | placeholder | - |
 | ui/icon_lock.svg | scenes/objects/ui/bar_dock.tscn LockIcon | 24x24 | center | 1 | placeholder | - |
-| ui/combo_burst.svg | scenes/objects/ui/game_hud.tscn ComboBurst | 68x68 | center | 1 | placeholder | - |
+| ui/combo_burst.svg | scenes/objects/ui/combo_burst.tscn Badge/Art | 68x68 | center | 1 | placeholder | - |
 | ui/time_segment.svg | scenes/objects/ui/time_segment.tscn Fill | 24x12 | top-left | 1 | placeholder | - |
 | ui/icon_clock.svg | scenes/objects/ui/popups/revive_popup.tscn Badge icon | 38x38 | center | 1 | placeholder | - |
 | ui/icon_play.svg | scenes/objects/ui/popups/revive_popup.tscn ReviveButton icon | 32x32 | center | 1 | placeholder | - |
@@ -43,3 +43,8 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | blocks/ghost_blocked.svg | BlockCell Blocked (khối bắn bị chặn: nền đỏ + ký hiệu cấm) | 44x44 | top-left | 1 | placeholder | - |
 | ui/ghost_lane.svg | GhostLane Body (9-patch, gradient trắng nhuộm theo màu khối) | 40x40 | top-left | 1 | placeholder | - |
 | ui/ghost_sweep.svg | GhostLane Sweep (vệt sáng quét) | 40x40 | top-left | 1 | placeholder | - |
+| ui/icon_play_white.svg | PausePopup ResumeButton icon | 62x62 | center | 1 | placeholder | - |
+| ui/icon_sound_on.svg | PausePopup SoundButton icon (bật) | 28x28 | center | 1 | placeholder | - |
+| ui/icon_sound_off.svg | PausePopup SoundButton icon (tắt) | 28x28 | center | 1 | placeholder | - |
+| ui/icon_haptic_on.svg | PausePopup HapticButton icon (bật) | 28x28 | center | 1 | placeholder | - |
+| ui/icon_haptic_off.svg | PausePopup HapticButton icon (tắt) | 28x28 | center | 1 | placeholder | - |

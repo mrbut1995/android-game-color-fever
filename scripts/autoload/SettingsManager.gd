@@ -29,6 +29,9 @@ func save_settings() -> void:
 
 func apply() -> void:
 	_set_bus_volume(&"Master", data.master_volume)
+	var master_index: int = AudioServer.get_bus_index(&"Master")
+	if master_index != -1:
+		AudioServer.set_bus_mute(master_index, not data.sound_enabled)
 	_set_bus_volume(&"Music", data.music_volume)
 	_set_bus_volume(&"SFX", data.sfx_volume)
 	if data.fullscreen:

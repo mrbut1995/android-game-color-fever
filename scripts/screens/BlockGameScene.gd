@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(InputActions.UI_CANCEL) and not popup_controller.has_open_popup():
-		PopupManager.open(PopupIds.PAUSE)
+		_open_pause()
 		get_viewport().set_input_as_handled()
 
 ## Thua: popup Revive (nếu còn lượt) rồi popup Game Over. Revive chưa nối quảng cáo thật nên hồi sinh miễn phí.
@@ -76,7 +76,13 @@ func _on_actions_game_over(reason: GameActions.Reason) -> void:
 		SceneManager.change_scene(SceneIds.MAIN_MENU)
 
 func _on_hud_pause_requested() -> void:
-	PopupManager.open(PopupIds.PAUSE)
+	_open_pause()
+
+## Popup Pause (mockup PB); Restart thì chạy lại ván.
+func _open_pause() -> void:
+	var action: StringName = await PopupManager.show_pause()
+	if action == PausePopup.ACTION_RESTART:
+		_start_run()
 
 func _on_hud_settings_requested() -> void:
 	PopupManager.open(PopupIds.SETTINGS)

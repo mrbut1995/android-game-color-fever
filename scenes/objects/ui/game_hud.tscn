@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_pause.svg" id="4_pause"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_dots.svg" id="5_dots"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_star.svg" id="6_star"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/combo_burst.svg" id="7_burst"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/combo_burst.tscn" id="99_combo"]
 [ext_resource type="Resource" path="res://data/config/enter/enter_hud_item.tres" id="98_itemp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
@@ -174,41 +174,13 @@ theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
 theme_override_font_sizes/font_size = 20
 text = "1"
 
-[node name="ComboBurst" type="Control" parent="."]
+[node name="ComboBurst" parent="." instance=ExtResource("99_combo")]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 278.0
 offset_top = 130.0
 offset_right = 346.0
 offset_bottom = 198.0
-rotation = 0.174533
-pivot_offset = Vector2(34, 34)
-mouse_filter = 2
-
-[node name="Art" type="TextureRect" parent="ComboBurst"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("7_burst")
-expand_mode = 1
-
-[node name="ComboLabel" type="Label" parent="ComboBurst"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.3529, 0.2275, 0.0627, 1)
-theme_override_font_sizes/font_size = 20
-text = "×1.0"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]

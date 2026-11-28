@@ -57,3 +57,11 @@ func show_game_over(summary: RunSummary) -> StringName:
 	popup.setup(summary)
 	var action: StringName = await popup.chosen
 	return action
+
+## Popup Pause. Trả về PausePopup.ACTION_RESUME hoặc ACTION_RESTART.
+func show_pause() -> StringName:
+	var popup := open(PopupIds.PAUSE) as PausePopup
+	if popup == null:
+		return PausePopup.ACTION_RESUME
+	var action: StringName = await popup.chosen
+	return action

@@ -76,6 +76,14 @@ Mỗi nấc xoay (`GestureTracker.rotated` → `GameActions.rotate`) `CrossArena
 
 ## Tốc độ animation, điểm và đếm ngược
 
-- Khối bắn (`FireLaneFx`) và Incoming Bar bay vào Slot (`ParkLaneFx`) chạy `speed_scale = 1.6` (0.78s → ~0.49s); Slot và Dock `1.4`. Chỉnh trên node `AnimationController` của từng scene.
+- Khối bắn (`FireLaneFx`) và Incoming Bar bay vào Slot (`ParkLaneFx`) chạy `speed_scale = 1.25` (0.78s → ~0.62s); Slot và Dock `1.15`. Chỉnh trên node `AnimationController` của từng scene.
 - Điểm (`GameHud`) đếm tăng dần (`score_min_rate`, `score_catchup`); mỗi chữ số đổi thì nảy lên (`ScoreDigit` animation `pop`). Điểm giảm (ván mới) thì đặt thẳng.
 - Thanh đếm ngược (`TimeSegment`): đoạn vừa cạn phồng lên rồi xẹp (`drain`); còn ≤ `urgent_segments` đoạn thì các đoạn còn lại đổi màu cảnh báo và đoạn cuối đập nhịp (`warn`).
+
+## Combo (mockup CA)
+
+`scenes/objects/ui/combo_burst.tscn` (`ComboBadge`): sticker ×N trong `GameHud`. Hệ số nhân tăng → `ComboBadge.pop(text)` đổi chữ và chạy animation `pop` (0.9s): huy hiệu bật 0.5→1.65→1 kèm lắc nghiêng và ánh cam, 2 vòng sóng, 10 hạt sao toả ra, chữ COMBO! nổi lên rồi mờ. Combo bị ngắt → `reset(text)` về trạng thái đầu; còn lại `show_value(text)` chỉ đổi chữ.
+
+## Popup Pause (mockup PB)
+
+`pause_popup.tscn` (`PausePopup`): HUD vẫn thấy, từ y≈210 trở xuống phủ nền gradient che kín bàn cờ (không dừng giờ để tính nước). Hiện kiểu SB: vòng tròn (shader `assets/shaders/iris_reveal.gdshader`, tham số `radius_px`) mở từ nút Pause che bàn cờ, nội dung nổi lên trễ nhịp (animation `show` ≈1.3s); Resume/ui_cancel chạy `hide` (nội dung thu nhỏ 0.26s, vòng thu về nút 0.6s) rồi mới đóng — `PausePopup.close()` bỏ qua khi chưa hiện xong, game chỉ chạy tiếp sau khi tắt xong. Mascot khối xanh ngủ thở chậm + Zzz nhấp nhô (animation `sleep`, lặp). Nút Resume tròn lớn, Restart, và hai công tắc Sound / Rung (lưu `SettingsData.sound_enabled/haptic_enabled`; Sound tắt thì mute bus Master). Dùng `await PopupManager.show_pause()` → `PausePopup.ACTION_RESUME` hoặc `ACTION_RESTART` (đóng bằng ui_cancel = Resume). `BlockGameScene` chạy lại ván khi Restart. Chưa có đếm ngược 3-2-1 sau Resume và chưa có hàm rung nào đọc `haptic_enabled`.

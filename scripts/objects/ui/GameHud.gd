@@ -35,7 +35,7 @@ const HALF: float = 0.5
 @onready var _digits_box: HBoxContainer = %Digits
 @onready var _segments_box: HBoxContainer = %Segments
 @onready var _turn_label: Label = %TurnLabel
-@onready var _combo_label: Label = %ComboLabel
+@onready var _combo: ComboBadge = %ComboBurst
 
 ## Điểm đếm tăng dần: tốc độ tối thiểu (điểm/giây) và phần chênh còn lại được đuổi kịp mỗi giây.
 @export var score_min_rate: float = 60.0
@@ -46,6 +46,8 @@ const HALF: float = 0.5
 var _state: GameState
 var _shown_score: float = 0.0
 var _shown_int: int = -1
+## Hệ số nhân của lần cập nhật trước (0 = chưa có), để biết combo vừa tăng.
+var _last_multiplier: float = 0.0
 var _digits: Array[ScoreDigit] = []
 var _segments: Array[TimeSegment] = []
 ## Các mảng HUD rơi vào theo thứ tự này, cùng vị trí gốc của chúng.
@@ -78,7 +80,15 @@ func _refresh_stats() -> void:
 		_shown_score = float(_state.score)
 		_show_score(_state.score)
 	_turn_label.text = str(_state.fire_turn)
-	_combo_label.text = "×%.1f" % _state.multiplier()
+	var multiplier: float = _state.multiplier()
+	var combo_text: String = "×%.1f" % multiplier
+	if multiplier > _last_multiplier and _last_multiplier > 0.0:
+		_combo.pop(combo_text)
+	elif multiplier < _last_multiplier:
+		_combo.reset(combo_text)
+	else:
+		_combo.show_value(combo_text)
+	_last_multiplier = multiplier
 
 func _show_score(value: int) -> void:
 	if value == _shown_int:
