@@ -1,0 +1,184 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/objects/ui/popups/RevivePopup.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_clock.svg" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_play.svg" id="4_x"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/stat_tile.tscn" id="5_x"]
+[ext_resource type="Script" path="res://scripts/objects/ui/DigitRow.gd" id="6_x"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/score_digit_large.tscn" id="7_x"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+bg_color = Color(1, 1, 1, 1)
+border_width_bottom = 8
+border_color = Color(0.949, 0.7765, 0.8588, 1)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+content_margin_left = 22
+content_margin_top = 26
+content_margin_right = 22
+content_margin_bottom = 16
+
+[sub_resource type="StyleBoxFlat" id="BadgeOrange"]
+bg_color = Color(1, 0.6039, 0.2392, 1)
+border_width_bottom = 6
+border_color = Color(0.8, 0.46, 0.12, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Green_n"]
+bg_color = Color(0.3098, 0.8157, 0.5412, 1)
+border_width_bottom = 6
+border_color = Color(0.2, 0.6627, 0.4235, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="Green_h"]
+bg_color = Color(0.3498, 0.8557, 0.5812, 1)
+border_width_bottom = 6
+border_color = Color(0.2, 0.6627, 0.4235, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="Green_p"]
+bg_color = Color(0.285, 0.7504, 0.4979, 1)
+border_width_bottom = 2
+border_color = Color(0.2, 0.6627, 0.4235, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+content_margin_left = 0
+content_margin_top = 4
+content_margin_right = 0
+content_margin_bottom = 0
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[node name="RevivePopup" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Dim" parent="." index="0"]
+color = Color(0.2902, 0.1686, 0.3686, 0.58)
+
+[node name="Panel" parent="." index="1"]
+offset_left = -156.0
+offset_top = -10.0
+offset_right = 156.0
+offset_bottom = 10.0
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Content" parent="Panel" index="0"]
+theme_override_constants/separation = 14
+
+[node name="Badge" type="PanelContainer" parent="Panel/Content" index="0"]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("BadgeOrange")
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Badge"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Panel/Content" index="1"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_font_sizes/font_size = 36
+text = "Time's Up!"
+horizontal_alignment = 1
+
+[node name="Digits" type="HBoxContainer" parent="Panel/Content" index="2"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+script = ExtResource("6_x")
+digit_scene = ExtResource("7_x")
+
+[node name="Stats" type="HBoxContainer" parent="Panel/Content" index="3"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BestTile" parent="Panel/Content/Stats" instance=ExtResource("5_x")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TurnsTile" parent="Panel/Content/Stats" instance=ExtResource("5_x")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ReviveButton" type="Button" parent="Panel/Content" index="4"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/normal = SubResource("Green_n")
+theme_override_styles/hover = SubResource("Green_h")
+theme_override_styles/pressed = SubResource("Green_p")
+theme_override_styles/focus = SubResource("Empty")
+
+[node name="Center" type="CenterContainer" parent="Panel/Content/ReviveButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Panel/Content/ReviveButton/Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="PlayIcon" type="TextureRect" parent="Panel/Content/ReviveButton/Center/Row"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texts" type="VBoxContainer" parent="Panel/Content/ReviveButton/Center/Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="ReviveLabel" type="Label" parent="Panel/Content/ReviveButton/Center/Row/Texts"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0549, 0.2902, 0.1686, 1)
+theme_override_font_sizes/font_size = 24
+text = "Revive"
+
+[node name="HintLabel" type="Label" parent="Panel/Content/ReviveButton/Center/Row/Texts"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0549, 0.2902, 0.1686, 0.75)
+theme_override_font_sizes/font_size = 14
+text = "Refill Time"
+
+[node name="NoThanksButton" type="Button" parent="Panel/Content" index="5"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 0.7)
+theme_override_colors/font_hover_color = Color(0.2902, 0.1686, 0.3686, 0.9)
+theme_override_colors/font_pressed_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/focus = SubResource("Empty")
+flat = true
+text = "No Thanks"
+
+[connection signal="pressed" from="Panel/Content/ReviveButton" to="." method="_on_revive_button_pressed"]
+[connection signal="pressed" from="Panel/Content/NoThanksButton" to="." method="_on_no_thanks_button_pressed"]

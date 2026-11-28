@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnterProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/models/definitions/EnterProfile.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+times = PackedFloat32Array(0, 1)
+offset = PackedFloat32Array(0, 0)
+scale_x = PackedFloat32Array(0.2, 1)
+scale_y = PackedFloat32Array(1, 1)

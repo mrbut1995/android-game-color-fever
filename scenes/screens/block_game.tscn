@@ -1,0 +1,255 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/base/base_ui_scene.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/screens/BlockGameScene.gd" id="2_script"]
+[ext_resource type="Resource" path="res://data/config/game_config.tres" id="3_config"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/game_hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/cross_arena.tscn" id="5_arena"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/bar_dock.tscn" id="6_dock"]
+[ext_resource type="Script" path="res://scripts/screens/ScreenEnterAnimationController.gd" id="7_enter"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 0.8667, 0.9255, 1, 1, 0.9529, 0.8627, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+width = 4
+height = 256
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Animation" id="Animation_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UI/Hud:enter_progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI/Arena:enter_progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UI/Arena/TopSlot:enter_progress")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("UI/Arena/RightSlot:enter_progress")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("UI/Arena/BottomSlot:enter_progress")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("UI/Arena/LeftSlot:enter_progress")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("UI/Dock:rise_progress")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_enter"]
+resource_name = "enter"
+length = 1.724
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UI/Hud:enter_progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.508),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI/Arena:enter_progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.48, 1.272),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 0, 1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UI/Arena/TopSlot:enter_progress")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.96, 1.376),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 0, 1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("UI/Arena/RightSlot:enter_progress")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 1.416),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 0, 1]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("UI/Arena/BottomSlot:enter_progress")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.04, 1.456),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 0, 1]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("UI/Arena/LeftSlot:enter_progress")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.08, 1.496),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 0, 1]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("UI/Dock:rise_progress")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.28, 1.704),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_enter"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"enter": SubResource("Animation_enter")
+}
+
+[node name="BlockGame" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+config = ExtResource("3_config")
+
+[node name="Background" type="TextureRect" parent="UI" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_bg")
+expand_mode = 1
+
+[node name="Hud" parent="UI" index="1" instance=ExtResource("4_hud")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Arena" parent="UI" index="2" instance=ExtResource("5_arena")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 208.0
+offset_right = 352.0
+offset_bottom = 552.0
+
+[node name="Dock" parent="UI" index="3" instance=ExtResource("6_dock")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 52.0
+offset_top = 572.0
+offset_right = 308.0
+offset_bottom = 656.0
+
+[node name="AnimationController" type="Node" parent="Controllers" index="2"]
+unique_name_in_owner = true
+script = ExtResource("7_enter")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Controllers/AnimationController" index="0"]
+unique_name_in_owner = true
+root_node = NodePath("../../..")
+libraries = {
+&"": SubResource("AnimationLibrary_enter")
+}
+
+[connection signal="pause_requested" from="UI/Hud" to="." method="_on_hud_pause_requested"]
+[connection signal="settings_requested" from="UI/Hud" to="." method="_on_hud_settings_requested"]
+[connection signal="park_fx_finished" from="UI/Arena" to="." method="_on_arena_park_fx_finished"]
+[connection signal="park_flight_started" from="UI/Arena" to="." method="_on_arena_park_flight_started"]
+[connection signal="animation_finished" from="Controllers/AnimationController/AnimationPlayer" to="Controllers/AnimationController" method="_on_animation_player_animation_finished"]
+[connection signal="animation_finished" from="Controllers/AnimationController" to="." method="_on_enter_controller_animation_finished"]

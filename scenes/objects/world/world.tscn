@@ -1,0 +1,42 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/world/WorldView.gd" id="1_view"]
+[ext_resource type="Script" path="res://scripts/objects/world/WorldController.gd" id="2_ctrl"]
+[ext_resource type="Script" path="res://scripts/components/world/ActorGenerator.gd" id="3_actor_gen"]
+[ext_resource type="Script" path="res://scripts/components/world/ItemGenerator.gd" id="4_item_gen"]
+[ext_resource type="Script" path="res://scripts/components/world/WorldQuery.gd" id="5_query"]
+[ext_resource type="PackedScene" path="res://scenes/objects/world/actor.tscn" id="6_actor"]
+[ext_resource type="PackedScene" path="res://scenes/objects/world/items/static_item.tscn" id="7_static"]
+[ext_resource type="PackedScene" path="res://scenes/objects/world/items/dynamic_item.tscn" id="8_dynamic"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_view")
+
+[node name="Camera" type="Camera2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(640, 360)
+
+[node name="Entities" type="Node2D" parent="."]
+unique_name_in_owner = true
+y_sort_enabled = true
+
+[node name="Controller" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_ctrl")
+
+[node name="Components" type="Node" parent="."]
+
+[node name="WorldQuery" type="Node" parent="Components"]
+unique_name_in_owner = true
+script = ExtResource("5_query")
+
+[node name="ActorGenerator" type="Node" parent="Components"]
+unique_name_in_owner = true
+script = ExtResource("3_actor_gen")
+actor_scene = ExtResource("6_actor")
+
+[node name="ItemGenerator" type="Node" parent="Components"]
+unique_name_in_owner = true
+script = ExtResource("4_item_gen")
+static_item_scene = ExtResource("7_static")
+dynamic_item_scene = ExtResource("8_dynamic")

@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="GameConfig" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/models/GameConfig.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/models/definitions/StageDefinition.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_0"]
+script = ExtResource("2_stage")
+max_turn = 10
+k_low = 1
+k_high = 2
+k_low_weight = 55
+weight_basic = 94
+weight_mixed = 0
+weight_white = 6
+weight_black = 0
+black_cap = 0
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+max_turn = 25
+k_low = 2
+k_high = 3
+k_low_weight = 55
+weight_basic = 76
+weight_mixed = 12
+weight_white = 5
+weight_black = 7
+black_cap = 3
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+max_turn = 50
+k_low = 3
+k_high = 4
+k_low_weight = 55
+weight_basic = 62
+weight_mixed = 20
+weight_white = 5
+weight_black = 13
+black_cap = 5
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+max_turn = 80
+k_low = 4
+k_high = 5
+k_low_weight = 70
+weight_basic = 55
+weight_mixed = 24
+weight_white = 5
+weight_black = 16
+black_cap = 7
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+max_turn = -1
+k_low = 4
+k_high = 5
+k_low_weight = 40
+weight_basic = 50
+weight_mixed = 26
+weight_white = 5
+weight_black = 19
+black_cap = 8
+
+[resource]
+script = ExtResource("1_script")
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_0"), SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4")])

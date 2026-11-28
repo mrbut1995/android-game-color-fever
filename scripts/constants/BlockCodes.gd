@@ -1,0 +1,19 @@
+extends RefCounted
+class_name BlockCodes
+## Mã khối (bitmask 3 màu cơ bản). Khớp GDD 1.3 mục 2.
+
+const EMPTY: int = 0
+const RED: int = 1
+const BLUE: int = 2
+const PURPLE: int = 3
+const YELLOW: int = 4
+const ORANGE: int = 5
+const GREEN: int = 6
+const WHITE: int = 7
+const BLACK: int = 8
+
+static func is_basic(code: int) -> bool:
+	return code == RED or code == BLUE or code == YELLOW
+
+static func is_mixed(code: int) -> bool:
+	return code == PURPLE or code == ORANGE or code == GREEN

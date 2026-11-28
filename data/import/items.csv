@@ -1,0 +1,3 @@
+id,display_name,kind,max_stack,icon
+chest,Chest,STATIC,1,assets/images-placeholder/items/chest.svg
+potion,Health Potion,DYNAMIC,10,assets/images-placeholder/items/potion.svg

@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/objects/ui/popups/ConfirmPopup.gd" id="2_script"]
+
+[node name="ConfirmPopup" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="TitleLabel" type="Label" parent="Panel/Content" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Confirm"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="Panel/Content" index="1"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Are you sure?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content" index="2"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="YesButton" type="Button" parent="Panel/Content/Buttons" index="0"]
+layout_mode = 2
+text = "Yes"
+
+[node name="NoButton" type="Button" parent="Panel/Content/Buttons" index="1"]
+layout_mode = 2
+text = "No"
+
+[connection signal="pressed" from="Panel/Content/Buttons/YesButton" to="." method="_on_yes_button_pressed"]
+[connection signal="pressed" from="Panel/Content/Buttons/NoButton" to="." method="_on_no_button_pressed"]

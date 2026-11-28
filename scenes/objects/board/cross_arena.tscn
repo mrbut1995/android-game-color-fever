@@ -1,0 +1,116 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/board/CrossArena.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="2_cell"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/border_slot.tscn" id="3_slot"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/fire_lane_fx.tscn" id="4_fx"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/park_lane_fx.tscn" id="5_park"]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/board/ghost_lane.tscn" id="8_lane"]
+[ext_resource type="Resource" path="res://data/config/block_palette.tres" id="9_palette"]
+[ext_resource type="Resource" path="res://data/config/enter/enter_board_frame.tres" id="6_framep"]
+[ext_resource type="Resource" path="res://data/config/enter/enter_board_cell.tres" id="7_cellp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(1, 1, 1, 1)
+border_width_bottom = 6
+border_color = Color(0.9490, 0.7765, 0.8588, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="CrossArena" type="Control"]
+custom_minimum_size = Vector2(344, 344)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 344.0
+offset_bottom = 344.0
+mouse_filter = 2
+script = ExtResource("1_script")
+cell_scene = ExtResource("2_cell")
+fire_fx_scene = ExtResource("4_fx")
+park_fx_scene = ExtResource("5_park")
+palette = ExtResource("9_palette")
+ghost_lane_scene = ExtResource("8_lane")
+frame_profile = ExtResource("6_framep")
+cell_profile = ExtResource("7_cellp")
+
+[node name="Frame" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 52.0
+offset_top = 52.0
+offset_right = 292.0
+offset_bottom = 292.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="Board" type="GridContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 56.0
+offset_right = 288.0
+offset_bottom = 288.0
+mouse_filter = 2
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 3
+columns = 5
+
+[node name="GhostLayer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopSlot" parent="." instance=ExtResource("3_slot")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_right = 288.0
+offset_bottom = 44.0
+enter_direction = Vector2(0, -1)
+
+[node name="RightSlot" parent="." instance=ExtResource("3_slot")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 300.0
+offset_top = 56.0
+offset_right = 344.0
+offset_bottom = 288.0
+vertical = true
+enter_direction = Vector2(1, 0)
+
+[node name="BottomSlot" parent="." instance=ExtResource("3_slot")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 300.0
+offset_right = 288.0
+offset_bottom = 344.0
+enter_direction = Vector2(0, 1)
+
+[node name="LeftSlot" parent="." instance=ExtResource("3_slot")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 56.0
+offset_right = 44.0
+offset_bottom = 288.0
+vertical = true
+enter_direction = Vector2(-1, 0)
+
+[node name="FxLayer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 344.0
+offset_bottom = 344.0
+mouse_filter = 2
+[connection signal="empty_cells_shown" from="TopSlot" to="." method="_on_slot_empty_cells_shown"]
+[connection signal="empty_cells_shown" from="RightSlot" to="." method="_on_slot_empty_cells_shown"]
+[connection signal="empty_cells_shown" from="BottomSlot" to="." method="_on_slot_empty_cells_shown"]
+[connection signal="empty_cells_shown" from="LeftSlot" to="." method="_on_slot_empty_cells_shown"]

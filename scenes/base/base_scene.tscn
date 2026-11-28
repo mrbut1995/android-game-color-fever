@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/base/BaseScene.gd" id="1_base"]
+[ext_resource type="Script" path="res://scripts/base/UIController.gd" id="2_ui"]
+[ext_resource type="Script" path="res://scripts/base/PopupController.gd" id="3_popup"]
+
+[node name="BaseScene" type="Node2D"]
+script = ExtResource("1_base")
+
+[node name="Canvas" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="Canvas"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Popup" type="Control" parent="Canvas"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Controllers" type="Node" parent="."]
+
+[node name="UIController" type="Node" parent="Controllers"]
+unique_name_in_owner = true
+script = ExtResource("2_ui")
+
+[node name="PopupController" type="Node" parent="Controllers"]
+unique_name_in_owner = true
+script = ExtResource("3_popup")

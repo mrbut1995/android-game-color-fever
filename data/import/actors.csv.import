@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cy2x2b6c71rbf"
+
+[deps]
+
+files=["res://data/import/actors.display.translation", "res://data/import/actors.max.translation", "res://data/import/actors.move.translation", "res://data/import/actors.faction.translation", "res://data/import/actors.sight.translation", "res://data/import/actors.attack.translation", "res://data/import/actors.attack.translation", "res://data/import/actors.attack.translation", "res://data/import/actors.interact.translation", "res://data/import/actors.default.translation", "res://data/import/actors.sprite.translation"]
+
+source_file="res://data/import/actors.csv"
+dest_files=["res://data/import/actors.display.translation", "res://data/import/actors.max.translation", "res://data/import/actors.move.translation", "res://data/import/actors.faction.translation", "res://data/import/actors.sight.translation", "res://data/import/actors.attack.translation", "res://data/import/actors.attack.translation", "res://data/import/actors.attack.translation", "res://data/import/actors.interact.translation", "res://data/import/actors.default.translation", "res://data/import/actors.sprite.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

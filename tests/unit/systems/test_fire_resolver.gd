@@ -1,0 +1,101 @@
+extends TestCase
+
+func _empty_board() -> PackedInt32Array:
+	var board: PackedInt32Array = PackedInt32Array()
+	board.resize(BoardSpec.CELL_COUNT)
+	return board
+
+func test_block_on_empty_lane_lands_at_far_edge() -> void:
+	var result: FireResult = FireResolver.resolve(GameConfig.new(), _empty_board(), BoardSpec.TOP, PackedInt32Array([1, 0, 0, 0, 0]))
+	assert_false(result.rejected)
+	assert_eq(result.board[20], BlockCodes.RED)
+	assert_eq(result.hits, 0)
+	assert_eq(result.color_blocks, 1)
+	assert_false(result.is_perfect())
+
+func test_same_color_destroys_and_scores() -> void:
+	var board: PackedInt32Array = _empty_board()
+	board[11] = BlockCodes.RED
+	var result: FireResult = FireResolver.resolve(GameConfig.new(), board, BoardSpec.TOP, PackedInt32Array([0, 1, 0, 0, 0]))
+	assert_eq(result.board[11], BlockCodes.EMPTY)
+	assert_eq(result.hit_score, 20)
+	assert_true(result.is_perfect())
+
+func test_strip_layer_scores_25() -> void:
+	var board: PackedInt32Array = _empty_board()
+	board[11] = BlockCodes.PURPLE
+	var result: FireResult = FireResolver.resolve(GameConfig.new(), board, BoardSpec.TOP, PackedInt32Array([0, 1, 0, 0, 0]))
+	assert_eq(result.board[11], BlockCodes.BLUE)
+	assert_eq(result.hit_score, 25)
+
+func test_blocked_block_stops_before_obstacle() -> void:
+	var board: PackedInt32Array = _empty_board()
+	board[11] = BlockCodes.BLUE
+	var result: FireResult = FireResolver.resolve(GameConfig.new(), board, BoardSpec.TOP, PackedInt32Array([0, 1, 0, 0, 0]))
+	assert_eq(result.board[6], BlockCodes.RED)
+	assert_eq(result.board[11], BlockCodes.BLUE)
+	assert_eq(result.hits, 0)
+
+func test_blocked_at_gate_rejects_and_keeps_board() -> void:
+	var board: PackedInt32Array = _empty_board()
+	board[1] = BlockCodes.BLUE
+	var result: FireResult = FireResolver.resolve(GameConfig.new(), board, BoardSpec.TOP, PackedInt32Array([0, 1, 0, 0, 0]))
+	assert_true(result.rejected)
+	assert_eq(result.board, board)
+	assert_eq(result.hit_score, 0)
+
+func test_black_block_is_not_a_color_block() -> void:
+	var result: FireResult = FireResolver.resolve(GameConfig.new(), _empty_board(), BoardSpec.LEFT, PackedInt32Array([8, 0, 0, 0, 0]))
+	assert_eq(result.color_blocks, 0)
+	assert_false(result.is_perfect())
+
+func test_fire_from_right_uses_mirrored_depth() -> void:
+	var board: PackedInt32Array = _empty_board()
+	board[14] = BlockCodes.YELLOW
+	var result: FireResult = FireResolver.resolve(GameConfig.new(), board, BoardSpec.RIGHT, PackedInt32Array([0, 0, 4, 0, 0]))
+	assert_eq(result.board[14], BlockCodes.EMPTY)
+	assert_eq(result.hits, 1)
+
+func test_lane_fx_land_on_empty_lane() -> void:
+	var result: FireResult = FireResolver.resolve(GameConfig.new(), _empty_board(), BoardSpec.TOP, PackedInt32Array([1, 0, 0, 0, 0]))
+	assert_eq(result.lanes.size(), 1)
+	var fx: LaneFx = result.lanes[0]
+	assert_eq(fx.kind, LaneFx.Kind.LAND)
+	assert_eq(fx.stop_depth, BoardSpec.GRID_SIZE - 1)
+	assert_eq(fx.target_depth, -1)
+
+func test_lane_fx_same_color_is_destroy() -> void:
+	var board: PackedInt32Array = _empty_board()
+	board[11] = BlockCodes.RED
+	var result: FireResult = FireResolver.resolve(GameConfig.new(), board, BoardSpec.TOP, PackedInt32Array([0, 1, 0, 0, 0]))
+	var fx: LaneFx = result.lanes[0]
+	assert_eq(fx.kind, LaneFx.Kind.DESTROY)
+	assert_eq(fx.stop_depth, 2)
+	assert_eq(fx.target_depth, 2)
+	assert_eq(fx.result_code, BlockCodes.EMPTY)
+
+func test_lane_fx_strip_keeps_remainder_color() -> void:
+	var board: PackedInt32Array = _empty_board()
+	board[11] = BlockCodes.GREEN
+	var result: FireResult = FireResolver.resolve(GameConfig.new(), board, BoardSpec.TOP, PackedInt32Array([0, 2, 0, 0, 0]))
+	var fx: LaneFx = result.lanes[0]
+	assert_eq(fx.kind, LaneFx.Kind.STRIP)
+	assert_eq(fx.target_code, BlockCodes.GREEN)
+	assert_eq(fx.result_code, BlockCodes.YELLOW)
+
+func test_lane_fx_blocked_stops_one_cell_before_target() -> void:
+	var board: PackedInt32Array = _empty_board()
+	board[11] = BlockCodes.RED
+	var result: FireResult = FireResolver.resolve(GameConfig.new(), board, BoardSpec.TOP, PackedInt32Array([0, 4, 0, 0, 0]))
+	var fx: LaneFx = result.lanes[0]
+	assert_eq(fx.kind, LaneFx.Kind.BLOCKED)
+	assert_eq(fx.stop_depth, 1)
+	assert_eq(fx.target_depth, 2)
+	assert_eq(fx.result_code, BlockCodes.RED)
+
+func test_lane_fx_empty_when_rejected() -> void:
+	var board: PackedInt32Array = _empty_board()
+	board[1] = BlockCodes.RED
+	var result: FireResult = FireResolver.resolve(GameConfig.new(), board, BoardSpec.TOP, PackedInt32Array([0, 4, 0, 0, 0]))
+	assert_true(result.rejected)
+	assert_true(result.lanes.is_empty())

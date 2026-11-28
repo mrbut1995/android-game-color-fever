@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <ellipse cx="32" cy="32" rx="28" ry="28" fill="#4C99FF" stroke="#29548C" stroke-width="2"/>
+  <text x="32" y="35.3333" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#FFFFFF">hero</text>
+</svg>

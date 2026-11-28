@@ -1,0 +1,8 @@
+extends RefCounted
+class_name SceneIds
+## Id của các screen (đăng ký đường dẫn trong SceneManager).
+
+const BOOT: StringName = &"boot"
+const MAIN_MENU: StringName = &"main_menu"
+const GAME: StringName = &"game"
+const BLOCK_GAME: StringName = &"block_game"

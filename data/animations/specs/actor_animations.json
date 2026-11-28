@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "RESET": {"length": 0.001, "tracks": [
+      {"path": ".:modulate", "keys": [[0, "Color(1, 1, 1, 1)"]]},
+      {"path": ".:scale", "keys": [[0, "Vector2(1, 1)"]]}]},
+    "hit": {"length": 0.2, "tracks": [
+      {"path": ".:modulate", "keys": [[0, "Color(1, 0.4, 0.4, 1)"], [0.2, "Color(1, 1, 1, 1)"]]}]},
+    "attack": {"length": 0.15, "tracks": [
+      {"path": ".:scale", "keys": [[0, "Vector2(1, 1)"], [0.07, "Vector2(1.2, 1.2)"], [0.15, "Vector2(1, 1)"]]}]},
+    "death": {"length": 0.4, "tracks": [
+      {"path": ".:modulate", "keys": [[0, "Color(1, 1, 1, 1)"], [0.4, "Color(1, 1, 1, 0)"]]}]}
+  }
+}

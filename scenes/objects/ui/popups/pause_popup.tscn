@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/objects/ui/popups/PausePopup.gd" id="2_script"]
+
+[node name="PausePopup" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="TitleLabel" type="Label" parent="Panel/Content" index="0"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Panel/Content" index="1"]
+layout_mode = 2
+text = "Resume"
+
+[node name="SettingsButton" type="Button" parent="Panel/Content" index="2"]
+layout_mode = 2
+text = "Settings"
+
+[node name="MenuButton" type="Button" parent="Panel/Content" index="3"]
+layout_mode = 2
+text = "Quit to menu"
+
+[connection signal="pressed" from="Panel/Content/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Panel/Content/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Panel/Content/MenuButton" to="." method="_on_menu_button_pressed"]

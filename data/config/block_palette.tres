@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BlockPalette" load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/models/definitions/BlockPalette.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1.svg" id="2_b1"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_2.svg" id="3_b2"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_3.svg" id="4_b3"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_4.svg" id="5_b4"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_5.svg" id="6_b5"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6.svg" id="7_b6"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7.svg" id="8_b7"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8.svg" id="9_b8"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/cell_empty.svg" id="10_empty"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/slot_empty.svg" id="11_slot"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/slot_missing.svg" id="12_missing"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/ghost_beam.svg" id="13_beam"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/ghost_landing.svg" id="14_landing"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/ghost_shift.svg" id="15_shift"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/ghost_destroy.svg" id="16_destroy"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/ghost_warn.svg" id="17_warn"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/ghost_blocked.svg" id="18_blocked"]
+
+[resource]
+script = ExtResource("1_script")
+block_textures = Array[Texture2D]([ExtResource("2_b1"), ExtResource("3_b2"), ExtResource("4_b3"), ExtResource("5_b4"), ExtResource("6_b5"), ExtResource("7_b6"), ExtResource("8_b7"), ExtResource("9_b8")])
+block_colors = Array[Color]([Color(1, 0.3608, 0.4784, 1), Color(0.3098, 0.6392, 1, 1), Color(0.698, 0.4196, 1, 1), Color(1, 0.8471, 0.302, 1), Color(1, 0.6039, 0.2392, 1), Color(0.3098, 0.8157, 0.5412, 1), Color(1, 0.9725, 0.9333, 1), Color(0.2902, 0.2471, 0.3608, 1)])
+board_empty = ExtResource("10_empty")
+slot_empty = ExtResource("11_slot")
+slot_missing = ExtResource("12_missing")
+ghost_beam = ExtResource("13_beam")
+ghost_landing = ExtResource("14_landing")
+ghost_shift = ExtResource("15_shift")
+ghost_destroy = ExtResource("16_destroy")
+ghost_warn = ExtResource("17_warn")
+ghost_blocked = ExtResource("18_blocked")
+path_colors = Array[Color]([Color(1, 0.3608, 0.4784, 1), Color(0.3098, 0.6392, 1, 1), Color(0.698, 0.4196, 1, 1), Color(1, 0.8471, 0.302, 1), Color(1, 0.6039, 0.2392, 1), Color(0.3098, 0.8157, 0.5412, 1), Color(0.9098, 0.6392, 0.2392, 1), Color(0.4784, 0.3529, 0.5412, 1)])

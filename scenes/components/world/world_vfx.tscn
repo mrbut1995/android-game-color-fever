@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/components/world/WorldVFX.gd" id="1_vfx"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/vfx/hit_spark.svg" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/world/WorldVfxAnimationController.gd" id="3_anim"]
+[ext_resource type="AnimationLibrary" path="res://data/animations/world_vfx_animations.tres" id="4_lib"]
+
+[node name="WorldVFX" type="Node2D"]
+script = ExtResource("1_vfx")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_tex")
+
+[node name="AnimationController" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_anim")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimationController"]
+unique_name_in_owner = true
+root_node = NodePath("../..")
+libraries = {
+&"": ExtResource("4_lib")
+}
+
+[connection signal="animation_finished" from="AnimationController/AnimationPlayer" to="AnimationController" method="_on_animation_player_animation_finished"]

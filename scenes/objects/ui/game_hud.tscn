@@ -1,0 +1,214 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/ui/GameHud.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/score_digit.tscn" id="2_digit"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/time_segment.tscn" id="3_segment"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_pause.svg" id="4_pause"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_dots.svg" id="5_dots"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_star.svg" id="6_star"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/combo_burst.svg" id="7_burst"]
+[ext_resource type="Resource" path="res://data/config/enter/enter_hud_item.tres" id="98_itemp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(1, 1, 1, 1)
+border_width_bottom = 5
+border_color = Color(0.9490, 0.7765, 0.8588, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(1, 0.8902, 0.9333, 1)
+border_width_bottom = 5
+border_color = Color(0.9490, 0.7765, 0.8588, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip"]
+bg_color = Color(1, 1, 1, 1)
+border_width_bottom = 5
+border_color = Color(0.9490, 0.7765, 0.8588, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 14.0
+content_margin_right = 14.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="GameHud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+digit_scene = ExtResource("2_digit")
+item_profile = ExtResource("98_itemp")
+
+[node name="PauseButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 22.0
+offset_right = 64.0
+offset_bottom = 66.0
+focus_mode = 0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+icon = ExtResource("4_pause")
+icon_alignment = 1
+
+[node name="SettingsButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 296.0
+offset_top = 22.0
+offset_right = 340.0
+offset_bottom = 66.0
+focus_mode = 0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+icon = ExtResource("5_dots")
+icon_alignment = 1
+
+[node name="Digits" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 68.0
+offset_top = 18.0
+offset_right = 292.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Segments" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 40.0
+offset_top = 98.0
+offset_right = 320.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Segment1" parent="Segments" instance=ExtResource("3_segment")]
+layout_mode = 2
+fill_color = Color(1.0000, 0.3608, 0.4784, 1)
+
+[node name="Segment2" parent="Segments" instance=ExtResource("3_segment")]
+layout_mode = 2
+fill_color = Color(1.0000, 0.6039, 0.2392, 1)
+
+[node name="Segment3" parent="Segments" instance=ExtResource("3_segment")]
+layout_mode = 2
+fill_color = Color(1.0000, 0.8471, 0.3020, 1)
+
+[node name="Segment4" parent="Segments" instance=ExtResource("3_segment")]
+layout_mode = 2
+fill_color = Color(0.3098, 0.8157, 0.5412, 1)
+
+[node name="Segment5" parent="Segments" instance=ExtResource("3_segment")]
+layout_mode = 2
+fill_color = Color(0.3098, 0.6392, 1.0000, 1)
+
+[node name="Segment6" parent="Segments" instance=ExtResource("3_segment")]
+layout_mode = 2
+fill_color = Color(0.6980, 0.4196, 1.0000, 1)
+
+[node name="Segment7" parent="Segments" instance=ExtResource("3_segment")]
+layout_mode = 2
+fill_color = Color(1.0000, 0.6902, 0.1255, 1)
+
+[node name="Segment8" parent="Segments" instance=ExtResource("3_segment")]
+layout_mode = 2
+fill_color = Color(1.0000, 0.4784, 0.6588, 1)
+
+[node name="Segment9" parent="Segments" instance=ExtResource("3_segment")]
+layout_mode = 2
+fill_color = Color(0.3686, 0.8392, 0.6392, 1)
+
+[node name="Segment10" parent="Segments" instance=ExtResource("3_segment")]
+layout_mode = 2
+fill_color = Color(0.4863, 0.7686, 1.0000, 1)
+
+[node name="LevelChip" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 146.0
+offset_right = 20.0
+offset_bottom = 182.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_chip")
+
+[node name="Row" type="HBoxContainer" parent="LevelChip"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="StarIcon" type="TextureRect" parent="LevelChip/Row"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_star")
+expand_mode = 1
+
+[node name="TurnLabel" type="Label" parent="LevelChip/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 20
+text = "1"
+
+[node name="ComboBurst" type="Control" parent="."]
+layout_mode = 0
+offset_left = 278.0
+offset_top = 130.0
+offset_right = 346.0
+offset_bottom = 198.0
+rotation = 0.174533
+pivot_offset = Vector2(34, 34)
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="ComboBurst"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_burst")
+expand_mode = 1
+
+[node name="ComboLabel" type="Label" parent="ComboBurst"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.3529, 0.2275, 0.0627, 1)
+theme_override_font_sizes/font_size = 20
+text = "×1.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]

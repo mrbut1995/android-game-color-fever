@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/score_digit.tscn" id="1_digit"]
+
+[node name="ScoreDigitLarge" instance=ExtResource("1_digit")]
+custom_minimum_size = Vector2(40, 58)
+
+[node name="Label" parent="." index="0"]
+theme_override_font_sizes/font_size = 36

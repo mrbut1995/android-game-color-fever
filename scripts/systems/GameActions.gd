@@ -1,0 +1,205 @@
+extends RefCounted
+class_name GameActions
+## Luật một lượt chơi: Park, chọn Slot, xoay, bắn, game over, hồi sinh (GDD 1.3 mục 5, 6, 8, 9).
+## Chỉ thao tác trên GameState; View/Input gọi vào đây và lắng nghe signal.
+
+## Phát ngay trước khi áp kết quả bắn: View còn thấy board/thanh cũ để dựng animation.
+signal fire_started(side: int, bar: PackedInt32Array, board_before: PackedInt32Array, result: FireResult)
+## Phát ngay trước khi Incoming Bar vào Slot: View còn thấy Dock cũ để dựng animation.
+signal park_started(side: int, bar: PackedInt32Array)
+signal fired(side: int, result: FireResult, line: LineClearResult, gained: int)
+signal rejected(side: int)
+signal game_over(reason: Reason)
+
+enum Reason { TIME_UP, DEADLOCK }
+
+var state: GameState
+var is_over: bool = false
+var last_reason: Reason = Reason.TIME_UP
+var revives_used: int = 0
+var _config: GameConfig
+var _rng: RandomNumberGenerator
+var _aiming: bool = false
+var _coyote_left: float = -1.0
+var _countdown_left: float = 0.0
+
+func _init(p_state: GameState, p_rng: RandomNumberGenerator) -> void:
+	state = p_state
+	_config = p_state.config
+	_rng = p_rng
+	state.time_ran_out.connect(_on_time_ran_out)  # code-connect: model
+
+## Gọi mỗi frame: chạy đồng hồ lượt và ân hạn Coyote.
+func tick(delta: float) -> void:
+	if is_over:
+		return
+	if _countdown_left > 0.0:
+		_countdown_left -= delta
+		if _countdown_left <= 0.0:
+			state.start_clock()
+		return
+	state.advance_time(delta)
+	if _coyote_left >= 0.0:
+		_coyote_left -= delta
+		if _coyote_left < 0.0:
+			_end(Reason.TIME_UP)
+
+## View báo đang giữ tay nhắm bắn (AIM_AND_FIRE / QUICK_FIRE) để áp Coyote Time.
+func set_aiming(aiming: bool) -> void:
+	_aiming = aiming
+
+## Đặt Incoming Bar vào Slot trống, chọn Slot, sinh thanh mới. Trả về false nếu không đặt được.
+func park(side: int) -> bool:
+	if is_over or state.has_bar(side):
+		return false
+	park_started.emit(side, state.dock.duplicate())
+	state.set_slot(side, state.dock)
+	state.set_dock(BarGenerator.generate(_config, state.fire_turn, _black_in_play(), _rng))
+	state.select_slot(side)
+	if not state.clock_started:
+		state.start_clock()
+	_check_deadlock()
+	return true
+
+func toggle_select(side: int) -> void:
+	if is_over or not state.has_bar(side):
+		return
+	state.select_slot(-1 if state.selected_slot == side else side)
+
+## Xoay vòng thanh của Slot, không bắn.
+func rotate(side: int, steps: int) -> void:
+	if is_over or not state.has_bar(side):
+		return
+	state.set_slot(side, LaneRules.rotate_bar(state.slots[side], steps))
+	_check_deadlock()
+
+## Bắn Slot. Trả về false nếu bị Reject (tràn viền) hoặc không bắn được.
+func fire(side: int) -> bool:
+	if is_over or not state.has_bar(side):
+		return false
+	var result: FireResult = FireResolver.resolve(_config, state.board, side, state.slots[side])
+	if result.rejected:
+		state.select_slot(side)
+		rejected.emit(side)
+		if _coyote_left >= 0.0:
+			_end(Reason.TIME_UP)
+		return false
+	fire_started.emit(side, state.slots[side].duplicate(), state.board.duplicate(), result)
+	_coyote_left = -1.0
+	state.set_board(result.board)
+	state.clear_slot(side)
+	var line: LineClearResult = LineClear.scan(_config, state.board)
+	if not line.cleared.is_empty():
+		var cleared_board: PackedInt32Array = state.board.duplicate()
+		for index in line.cleared:
+			cleared_board[index] = BlockCodes.EMPTY
+		state.set_board(cleared_board)
+	var perfect: bool = result.is_perfect()
+	var base: int = result.hit_score + line.bonus
+	if perfect:
+		base += _config.score_perfect_per_block * result.color_blocks
+	var scored: bool = result.hits > 0 or line.lines > 0
+	var new_streak: int = state.streak + 1 if scored else 0
+	state.streak = new_streak
+	state.best_streak = maxi(state.best_streak, new_streak)
+	state.lines_cleared += line.lines
+	var gained: int = roundi(float(base) * state.multiplier())
+	var bonus_sec: float = _config.perfect_sec_per_block * float(result.color_blocks) if perfect else 0.0
+	state.set_progress(state.score + gained, new_streak, state.fire_turn + 1)
+	state.refill_time(bonus_sec)
+	if not state.clock_running:
+		state.start_clock()
+	fired.emit(side, result, line, gained)
+	_check_deadlock()
+	return true
+
+## Huỷ nhắm bắn (kéo trả về). Đang trong Coyote thì thua.
+func cancel_aim() -> void:
+	if _coyote_left >= 0.0:
+		_end(Reason.TIME_UP)
+
+## Hồi sinh (Revive). Giữ điểm, reset streak, nạp lại đồng hồ rồi đếm ngược 3-2-1 mới chạy.
+func revive() -> bool:
+	if not can_revive():
+		return false
+	revives_used += 1
+	is_over = false
+	_coyote_left = -1.0
+	if last_reason == Reason.DEADLOCK:
+		_border_sweep()
+	state.set_progress(state.score, 0, state.fire_turn)
+	state.refill_time(0.0)
+	_countdown_left = _config.revive_countdown_sec
+	return true
+
+func can_revive() -> bool:
+	return is_over and revives_used < _config.revive_max_per_run
+
+## Giây đếm ngược còn lại sau Revive (0 = đồng hồ đang chạy hoặc chưa hồi sinh).
+func countdown_left() -> float:
+	return maxf(0.0, _countdown_left)
+
+## Xoá 16 ô viền ngoài của board, giữ lõi 3x3 và giới hạn ô Đen ở lõi (GDD 1.3 mục 9).
+func _border_sweep() -> void:
+	var cells: PackedInt32Array = state.board.duplicate()
+	var last: int = BoardSpec.GRID_SIZE - 1
+	var core_blacks: Array[int] = []
+	for i in BoardSpec.CELL_COUNT:
+		var row: int = i / BoardSpec.GRID_SIZE
+		var col: int = i % BoardSpec.GRID_SIZE
+		if row == 0 or row == last or col == 0 or col == last:
+			cells[i] = BlockCodes.EMPTY
+		elif cells[i] == BlockCodes.BLACK:
+			core_blacks.append(i)
+	while core_blacks.size() > _config.revive_core_max_black:
+		var pick: int = _rng.randi_range(0, core_blacks.size() - 1)
+		cells[core_blacks[pick]] = BlockCodes.EMPTY
+		core_blacks.remove_at(pick)
+	state.set_board(cells)
+
+## true nếu Slot có ít nhất một vị trí xoay bắn được.
+func has_valid_shot(side: int) -> bool:
+	for offset in BoardSpec.BAR_SIZE:
+		var bar: PackedInt32Array = LaneRules.rotate_bar(state.slots[side], offset)
+		if not FireResolver.resolve(_config, state.board, side, bar).rejected:
+			return true
+	return false
+
+func is_deadlocked() -> bool:
+	if not state.all_slots_full():
+		return false
+	for side in BoardSpec.SLOT_COUNT:
+		if has_valid_shot(side):
+			return false
+	return true
+
+func _check_deadlock() -> void:
+	if not is_over and is_deadlocked():
+		_end(Reason.DEADLOCK)
+
+func _on_time_ran_out() -> void:
+	if is_over:
+		return
+	if _aiming and _config.aim_coyote_sec > 0.0:
+		_coyote_left = _config.aim_coyote_sec
+	else:
+		_end(Reason.TIME_UP)
+
+func _end(reason: Reason) -> void:
+	is_over = true
+	_coyote_left = -1.0
+	_aiming = false
+	last_reason = reason
+	state.clock_running = false
+	game_over.emit(reason)
+
+func _black_in_play() -> int:
+	var count: int = 0
+	for code in state.board:
+		if code == BlockCodes.BLACK:
+			count += 1
+	for side in BoardSpec.SLOT_COUNT:
+		for code in state.slots[side]:
+			if code == BlockCodes.BLACK:
+				count += 1
+	return count

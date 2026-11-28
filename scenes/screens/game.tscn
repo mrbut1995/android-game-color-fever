@@ -1,0 +1,16 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/base/base_scene.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/screens/GameScene.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://scenes/objects/world/world.tscn" id="3_world"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/hud.tscn" id="4_hud"]
+
+[node name="Game" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="World" parent="." index="0" instance=ExtResource("3_world")]
+unique_name_in_owner = true
+
+[node name="HUD" parent="Canvas/UI" index="0" instance=ExtResource("4_hud")]
+unique_name_in_owner = true
+layout_mode = 1

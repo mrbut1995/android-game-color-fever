@@ -1,0 +1,220 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/objects/ui/popups/GameOverPopup.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_trophy.svg" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_replay.svg" id="4_x"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_home.svg" id="5_x"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_share.svg" id="6_x"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/stat_tile.tscn" id="7_x"]
+[ext_resource type="Script" path="res://scripts/objects/ui/DigitRow.gd" id="8_x"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/score_digit_large.tscn" id="9_x"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+bg_color = Color(1, 1, 1, 1)
+border_width_bottom = 8
+border_color = Color(0.949, 0.7765, 0.8588, 1)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+content_margin_left = 22
+content_margin_top = 26
+content_margin_right = 22
+content_margin_bottom = 16
+
+[sub_resource type="StyleBoxFlat" id="BadgeGold"]
+bg_color = Color(1, 0.7608, 0.102, 1)
+border_width_bottom = 8
+border_color = Color(0.72, 0.52, 0.04, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="Pink_n"]
+bg_color = Color(1, 0.3608, 0.5412, 1)
+border_width_bottom = 6
+border_color = Color(0.851, 0.2471, 0.4235, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="Pink_h"]
+bg_color = Color(1, 0.4008, 0.5812, 1)
+border_width_bottom = 6
+border_color = Color(0.851, 0.2471, 0.4235, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="Pink_p"]
+bg_color = Color(0.92, 0.3319, 0.4979, 1)
+border_width_bottom = 2
+border_color = Color(0.851, 0.2471, 0.4235, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+content_margin_left = 0
+content_margin_top = 4
+content_margin_right = 0
+content_margin_bottom = 0
+
+[sub_resource type="StyleBoxFlat" id="Round_n"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.949, 0.7765, 0.8588, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="Round_h"]
+bg_color = Color(1, 0.9451, 0.9647, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.949, 0.7765, 0.8588, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="Round_p"]
+bg_color = Color(1, 0.9451, 0.9647, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0.949, 0.7765, 0.8588, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 0
+content_margin_top = 4
+content_margin_right = 0
+content_margin_bottom = 0
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[node name="GameOverPopup" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Dim" parent="." index="0"]
+color = Color(0.2902, 0.1686, 0.3686, 0.58)
+
+[node name="Panel" parent="." index="1"]
+offset_left = -156.0
+offset_top = -10.0
+offset_right = 156.0
+offset_bottom = 10.0
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Content" parent="Panel" index="0"]
+theme_override_constants/separation = 10
+
+[node name="Badge" type="PanelContainer" parent="Panel/Content" index="0"]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("BadgeGold")
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/Badge"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubtitleLabel" type="Label" parent="Panel/Content" index="1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
+theme_override_font_sizes/font_size = 15
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Digits" type="HBoxContainer" parent="Panel/Content" index="2"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+script = ExtResource("8_x")
+digit_scene = ExtResource("9_x")
+
+[node name="HintLabel" type="Label" parent="Panel/Content" index="3"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
+theme_override_font_sizes/font_size = 15
+text = "0 to beat your best"
+horizontal_alignment = 1
+
+[node name="Stats" type="HBoxContainer" parent="Panel/Content" index="4"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BestTile" parent="Panel/Content/Stats" instance=ExtResource("7_x")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TurnsTile" parent="Panel/Content/Stats" instance=ExtResource("7_x")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ComboTile" parent="Panel/Content/Stats" instance=ExtResource("7_x")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PlayAgainButton" type="Button" parent="Panel/Content" index="5"]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+theme_override_styles/normal = SubResource("Pink_n")
+theme_override_styles/hover = SubResource("Pink_h")
+theme_override_styles/pressed = SubResource("Pink_p")
+theme_override_styles/focus = SubResource("Empty")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/h_separation = 12
+theme_override_font_sizes/font_size = 26
+text = "Play Again"
+icon = ExtResource("4_x")
+
+[node name="BottomRow" type="HBoxContainer" parent="Panel/Content" index="6"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="HomeButton" type="Button" parent="Panel/Content/BottomRow"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+theme_override_styles/normal = SubResource("Round_n")
+theme_override_styles/hover = SubResource("Round_h")
+theme_override_styles/pressed = SubResource("Round_p")
+theme_override_styles/focus = SubResource("Empty")
+icon = ExtResource("5_x")
+icon_alignment = 1
+
+[node name="ShareButton" type="Button" parent="Panel/Content/BottomRow"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+theme_override_styles/normal = SubResource("Round_n")
+theme_override_styles/hover = SubResource("Round_h")
+theme_override_styles/pressed = SubResource("Round_p")
+theme_override_styles/focus = SubResource("Empty")
+icon = ExtResource("6_x")
+icon_alignment = 1
+
+[connection signal="pressed" from="Panel/Content/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
+[connection signal="pressed" from="Panel/Content/BottomRow/HomeButton" to="." method="_on_home_button_pressed"]
+[connection signal="pressed" from="Panel/Content/BottomRow/ShareButton" to="." method="_on_share_button_pressed"]

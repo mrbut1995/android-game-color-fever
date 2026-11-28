@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/base/base_scene.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/screens/MainMenuScene.gd" id="2_script"]
+
+[node name="MainMenu" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Menu" type="VBoxContainer" parent="Canvas/UI" index="0"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -90.0
+offset_right = 100.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Canvas/UI/Menu" index="0"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Godot Template"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Canvas/UI/Menu" index="1"]
+layout_mode = 2
+text = "Play"
+
+[node name="SettingsButton" type="Button" parent="Canvas/UI/Menu" index="2"]
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="Canvas/UI/Menu" index="3"]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="Canvas/UI/Menu/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Canvas/UI/Menu/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Canvas/UI/Menu/QuitButton" to="." method="_on_quit_button_pressed"]

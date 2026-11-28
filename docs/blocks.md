@@ -1,0 +1,71 @@
+# Blocks (dùng lại, đừng viết lại)
+
+Name | path | public API | tests
+---|---|---|---
+BoardSpec / BlockCodes | scripts/constants/ | hằng 5x5, 4 Slot, mã khối 0..8, `is_basic`, `is_mixed` | (hằng số)
+LaneRules | scripts/systems/LaneRules.gd | `resolve(a, b)`, `value_after`, `board_index(side, lane, depth)`, `first_block_depth` | tests/unit/systems/test_lane_rules.gd
+GhostPreview + GhostMap | scripts/systems/GhostPreview.gd, scripts/models/GhostMap.gd | `GhostPreview.build(board, side, bar) -> GhostMap` (kinds, colors, overflow) | tests/unit/systems/test_ghost_preview.gd
+TurnTimer + GameConfig | scripts/systems/TurnTimer.gd, scripts/models/GameConfig.gd | `turn_time(config, turn)`, `refill(config, turn, bonus)` | tests/unit/systems/test_turn_timer.gd
+GameState | scripts/models/GameState.gd | board/slots/dock/score/streak, `advance_time`, `refill_time`, `select_slot`, signal `time_ran_out` | tests/unit/models/test_game_state.gd
+GameStateFactory | scripts/systems/GameStateFactory.gd | `new_run(config, rng)` ván mới (cụm 2x2 giữa), `demo(config)` ván mẫu cho giao diện | tests/unit/systems/test_game_state_factory.gd
+BlockPalette | scripts/models/definitions/BlockPalette.gd | `texture_for`, `color_for`, `path_color_for`, `ghost_texture`, `ghost_blocked` (data/config/block_palette.tres) | tests/unit/models/test_block_palette.gd
+FireResolver + FireResult | scripts/systems/FireResolver.gd | `resolve(config, board, side, bar) -> FireResult` (board mới, rejected, hit_score, `is_perfect()`) | tests/unit/systems/test_fire_resolver.gd
+LineClear + LineClearResult | scripts/systems/LineClear.gd | `scan(config, board)` -> ô cần xoá, bonus 250/400 | tests/unit/systems/test_line_clear.gd
+BarGenerator + StageDefinition | scripts/systems/BarGenerator.gd, scripts/models/definitions/StageDefinition.gd | `generate(config, fire_turn, black_in_play, rng)`; bảng giai đoạn ở data/config/game_config.tres | tests/unit/systems/test_bar_generator.gd
+GameActions | scripts/systems/GameActions.gd | `park`, `toggle_select`, `rotate`, `fire`, `cancel_aim`, `set_aiming`, `tick`, `revive`, signals `fired/rejected/game_over` | tests/unit/systems/test_game_actions.gd
+GestureTracker | scripts/systems/GestureTracker.gd | `press/drag/release/cancel` toạ độ arena -> signals `park_requested, select_toggled, rotated, aim_started, fire_requested, aim_cancelled` | tests/unit/systems/test_gesture_tracker.gd
+RunSummary | scripts/models/RunSummary.gd | `build(state, title, previous_best)`, `gap_to_best()`, `share_text()` | tests/unit/models/test_run_summary.gd
+NumberFormat | scripts/utils/NumberFormat.gd | `with_commas(int)` | tests/unit/utils/test_number_format.gd
+RevivePopup / GameOverPopup | scripts/objects/ui/popups/ | `PopupManager.show_revive(summary) -> bool`, `PopupManager.show_game_over(summary) -> action` (mockup AH, AL) | (view)
+DigitRow, StatTile | scripts/objects/ui/ | `DigitRow.set_value(int)`, `StatTile.set_values(caption, value, show_star)` | (view)
+
+## Animation bắn (DF Streak + FA / GA / HB)
+
+- `FireResolver` ghi `FireResult.lanes` (`LaneFx`: LAND / DESTROY / STRIP / BLOCKED, ô dừng, ô bị va, màu sau va chạm). Luật không đổi.
+- `GameActions.fire_started(side, bar, board_before, result)` phát ngay trước khi áp kết quả. `CrossArena` giữ board cũ (đã bỏ khối bị va) và để Slot đang bắn trống cho tới khi mọi làn xong, rồi `_refresh()` sang board mới. Điểm/HUD cập nhật ngay.
+- `fire_lane_fx.tscn` (một làn): khối bay tăng tốc có kéo giãn + vệt tàn ảnh (DF), rồi 4 animation trong AnimationPlayer: `run_land`, `run_destroy` (FA: flash + 12 mảnh vỡ), `run_blocked` (GA: ép dẹt, bật lò xo, bụi, khối bị va rung), `run_strip` (HB: khối nuốt, khối mới bật lên, vòng màu, 3 mảnh văng).
+- Các làn lệch nhau `lane_stagger_sec` (CrossArena). Chỉnh tốc độ qua `speed_scale` của `AnimationController`; chỉnh hình dạng bằng export của `FireLaneFx`.
+- Placeholder: `assets/images-placeholder/vfx/fire_particle.svg` (hạt/mảnh, tô màu bằng code).
+
+## Animation Upcoming → Slot (IC "hút nam châm")
+
+Trình tự khi đặt Incoming Bar vào Slot trống:
+1. `GameActions.park_started(side, bar)` phát trước khi đổi state. `BlockGameScene` gọi `BarDock.hold()` (Dock vẫn hiện thanh cũ) và `CrossArena.play_park_fx()`.
+2. **Hiện ô trống:** `BorderSlot.play_show_empty()` — 5 ô trống của Slot lần lượt bật ra (animation `show_empty`, thuộc tính `cells_reveal`). Slot rảnh bình thường chỉ có thanh nét đứt + dấu +, không có ô.
+3. **Bay vào:** khi `empty_cells_shown` phát, `CrossArena` phát `park_flight_started` (Dock giấu thanh cũ) và tạo một `ParkLaneFx` cho mỗi khối: lùi đà → lao nhanh dần theo hướng Dock→Slot (khối xoay + kéo giãn, vệt tàn ảnh) → ép dẹt khi chạm ô → vòng sóng hồng + 6 hạt màu khối. Khối gần Slot đi trước `park_stagger_sec`.
+4. **Dock hiện thanh mới kiểu IC:** `park_fx_finished` → `BarDock.release()` chạy `enter`: từng ô rơi từ trên xuống, nảy nhẹ, ô bên phải rơi trước (thuộc tính `enter_progress` + `enter_*`). Chỉ chạy sau Park; vào màn dùng animation JA bên dưới.
+5. **Bắn:** `CrossArena` gọi `BorderSlot.play_release()` — khối rời Slot (FireLaneFx vẽ khối bay), các ô trống còn lại ẩn dần (`hide_empty`) rồi Slot về trạng thái rảnh.
+- Logic (Slot/Dock/đồng hồ) vẫn cập nhật ngay; chỉ phần hiển thị trễ. Bắn/Park tiếp giữa chừng sẽ dọn animation cũ ngay và Dock hiện thanh hiện tại.
+
+## Animation vào màn (JA "rơi lần lượt")
+
+`BlockGameScene._start_run()` (ván mới và Play Again) chạy `AnimationController.play_enter()`; trong lúc chạy `_entering = true`: không nhận cử chỉ, đồng hồ chưa trừ. Một AnimationPlayer của màn chơi (animation `enter`, ~1.7s) điều khiển bốn thuộc tính tiến độ 0→1, mỗi View tự rải trễ giữa các phần tử của nó:
+1. **HUD** (`GameHud.enter_progress`, từ 0.08s): Pause, Settings, điểm, thanh giờ, chip lượt rơi từ trên xuống, nảy nhẹ, lần lượt (`item_*`).
+2. **Board** (`CrossArena.enter_progress`, từ 0.48s): khung nở ra rồi từng ô rơi gợn theo đường chéo (`cell_ripple_units`).
+3. **Slot** (`BorderSlot.enter_progress` ở bốn Slot, từ 0.96s, trễ 0.04s mỗi Slot): thanh nở dọc theo chiều dài, các khối trượt vào từ mép (`enter_direction`). Slot rảnh chỉ nở thanh nét đứt + dấu +.
+4. **Dock** (`BarDock.rise_progress`, từ 1.28s): từng ô trồi từ dưới lên, ô bên phải trước.
+- Hình dạng từng chuyển động nằm ở `data/config/enter/*.tres` (`EnterProfile`: lệch, co giãn theo mốc; alpha tăng theo `alpha_gain`). `BlockCell.set_enter_pose()` áp lên ô mà không đụng vị trí do Container quản lý.
+- Thời gian trong View tính theo "đơn vị" = 1% vòng lặp mockup (0.04s ở game). Chỉnh nhanh/chậm cả màn bằng `speed_scale` của `AnimationController`.
+
+## Slot rảnh
+
+Slot không có thanh = thanh nét đứt (9-patch SVG `ui/slot_empty_rod_h/v.svg`, lặp nét theo chiều dài) + dấu +; không có ô nào. Hai node `PlateEmpty` (ngang) và `PlateEmptyV` (dọc) cùng tồn tại, `vertical` quyết định node dùng.
+
+## Kéo bar + Ghost Preview (mockup KD + NA + PA)
+
+**Cử chỉ** (`GestureTracker`): kéo từ Slot vào Board phát `aim_moved(side, offset)` mỗi lần di chuyển; Ghost Preview bật/tắt qua `ghost_changed(side, is_visible)`.
+- Bật khi kéo vào ≥ `fire_inward` (24dp; Quick Fire: `quick_fire_distance` 40dp), tắt khi lùi dưới ngưỡng đó trừ `ghost_hysteresis` (8dp) để tay run không nhấp nháy.
+- **Nhả tay khi Ghost đang hiện thì bắn; chưa hiện hoặc đã tắt (thả lại Slot cũ) thì huỷ.** Chỉ chọn Slot (tap) không còn hiện Ghost.
+
+**Bản sao khi kéo** (`BorderSlot.begin_drag/drag_to/end_drag`): thanh gốc mờ đi (`drag_origin_alpha`, `drag_rod_alpha`), bản sao thu nhỏ `drag_proxy_scale` mờ `drag_proxy_alpha` đi theo ngón tay dọc hướng vào Board (không lùi quá Slot). `CrossArena` gọi, kết thúc ở `fire_requested` / `aim_cancelled`.
+
+**Đường bắn** (`GhostLane`, mockup NA): mỗi làn có khối là một dải bo tròn cao 40dp từ mép Slot tới mép ô đích (ô đáp / ô bị phá / ô đổi màu), nhuộm theo `BlockPalette.path_color_for`, đậm dần về đích, vệt sáng quét lặp. `reveal` + `sweep` do AnimationPlayer điều khiển; `CrossArena` xoay dải theo hướng bắn. Làn bị chặn ngay từ ô đầu không có dải.
+
+**Khối ma** (`BlockCell.set_ghost`, mockup PA, không có khối bắn mờ phía trước):
+- LANDING: khối bắn trong suốt (`landing_alpha`) + viền trắng.
+- SHIFT: khối màu mới trong suốt (`shift_alpha`) + viền trắng.
+- DESTROY: khối đích hiện nguyên hình (`destroy_alpha`) + vết nứt trắng.
+- WARN: viền đỏ nét đứt quanh khối chặn; khối bắn của làn đó trên bản sao đỏ + ký hiệu cấm (`BlockCell.set_blocked`).
+- BEAM không vẽ gì trên ô (đã có GhostLane).
+
+Mockup KD còn có dây nối Slot–bản sao và vạch ngưỡng; chưa làm trong Godot.

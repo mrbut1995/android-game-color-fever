@@ -1,0 +1,12 @@
+{
+  "animations": {
+    "RESET": {"length": 0.001, "tracks": [
+      {"path": "Sprite:visible", "update": "discrete", "keys": [[0, false]]},
+      {"path": "Sprite:scale", "keys": [[0, "Vector2(1, 1)"]]},
+      {"path": "Sprite:modulate", "keys": [[0, "Color(1, 1, 1, 1)"]]}]},
+    "effect": {"length": 0.3, "tracks": [
+      {"path": "Sprite:visible", "update": "discrete", "keys": [[0, true], [0.3, false]]},
+      {"path": "Sprite:scale", "keys": [[0, "Vector2(0.5, 0.5)"], [0.3, "Vector2(1.5, 1.5)"]]},
+      {"path": "Sprite:modulate", "keys": [[0, "Color(1, 1, 1, 1)"], [0.3, "Color(1, 1, 1, 0)"]]}]}
+  }
+}

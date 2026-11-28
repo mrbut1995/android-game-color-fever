@@ -1,0 +1,257 @@
+extends Control
+class_name BorderSlot
+## View: một Border Slot (1x5) kiểu mockup AY: các khối xâu trên một thanh mảnh. Ba trạng thái: trống (mockup CA: thanh nét đứt (9-patch SVG lặp nét), dấu + ở giữa), có thanh, đang SELECTED (thanh hồng đậm).
+##
+## Scene contract
+## Exports:  cell_scene (BlockCell), vertical (Slot trái/phải xếp dọc), rod_thickness, rod_overhang, reveal_*, cells_reveal, enter_* + enter_progress (AnimationPlayer điều khiển), drag_* (bản sao khi kéo)
+## Emits:    empty_cells_shown
+## Handlers wired in scene: _on_animation_controller_animation_finished
+## Subscribes in code (EventBus/Model): (none)
+
+## Phát khi animation hiện các ô trống xong (Incoming Bar bắt đầu bay vào).
+signal empty_cells_shown
+
+## Điểm giữa theo tỉ lệ neo và nửa độ dày thanh.
+const HALF: float = 0.5
+## Độ nhanh hiện alpha của ô so với tiến độ.
+const REVEAL_ALPHA_GAIN: float = 2.0
+
+@export var cell_scene: PackedScene
+@export var vertical: bool = false
+## Độ dày thanh (dp) và phần thanh nhô ra mỗi đầu so với hàng ô (dp).
+@export var rod_thickness: float = 8.0
+@export var rod_overhang: float = 4.0
+@export_group("Reveal ô trống")
+## Độ lệch giữa các ô khi hiện/ẩn (tỉ lệ của tiến độ).
+@export var reveal_stagger: float = 0.12
+@export var reveal_min_scale: float = 0.4
+@export var reveal_overshoot: float = 0.15
+## 0 = mọi ô ẩn, 1 = mọi ô hiện; do AnimationPlayer điều khiển.
+@export var cells_reveal: float = 1.0:
+	set(value):
+		cells_reveal = value
+		_apply_reveal()
+
+@export_group("Kéo bar (mockup KD)")
+## Bản sao đi theo ngón tay: độ mờ và hệ số thu nhỏ. Thanh gốc tại Slot mờ đi theo hai độ mờ dưới.
+@export_range(0.0, 1.0, 0.05) var drag_proxy_alpha: float = 0.55
+@export_range(0.3, 1.0, 0.02) var drag_proxy_scale: float = 0.72
+@export_range(0.0, 1.0, 0.05) var drag_origin_alpha: float = 0.3
+@export_range(0.0, 1.0, 0.05) var drag_rod_alpha: float = 0.5
+
+@export_group("Enter (mockup JA: thanh nở ra, khối trượt vào từ mép)")
+@export var rod_profile: EnterProfile
+@export var cell_profile: EnterProfile
+## Hướng ra phía ngoài (đơn vị) và quãng khối trượt vào (dp).
+@export var enter_direction: Vector2 = Vector2.UP
+@export var enter_distance: float = 36.0
+## Thời gian theo "đơn vị" (1 đơn vị = 1% vòng lặp mockup): thanh nở, khối đầu bắt đầu, độ lệch giữa các khối, thời lượng mỗi khối.
+@export var rod_duration_units: float = 5.0
+@export var cell_start_units: float = 2.0
+@export var cell_gap_units: float = 0.6
+@export var cell_duration_units: float = 6.0
+## 0 = Slot chưa hiện, 1 = đã ổn định; do AnimationPlayer điều khiển.
+@export var enter_progress: float = 1.0:
+	set(value):
+		enter_progress = value
+		_apply_enter()
+
+@onready var _cells_box: BoxContainer = %Cells
+@onready var _proxy: Control = %Proxy
+@onready var _proxy_box: BoxContainer = %ProxyCells
+@onready var _plate: Control = %Plate
+@onready var _plate_selected: Control = %PlateSelected
+@onready var _plate_empty_h: Control = %PlateEmpty
+@onready var _plate_empty_v: Control = %PlateEmptyV
+@onready var _plus_label: Control = %PlusLabel
+@onready var _anim: SlotAnimationController = %AnimationController
+
+var _cells: Array[BlockCell] = []
+var _occupied: bool = false
+var _bar: PackedInt32Array = PackedInt32Array()
+var _proxy_cells: Array[BlockCell] = []
+var _dragging: bool = false
+var _rods: Array[Control] = []
+## Thanh nét đứt đang dùng (ngang hay dọc tuỳ Slot).
+var _plate_empty: Control
+
+func _ready() -> void:
+	_plate_empty = _plate_empty_v if vertical else _plate_empty_h
+	_rods = [_plate, _plate_selected, _plate_empty_h, _plate_empty_v]
+	_apply_rod_layout()
+	_cells_box.vertical = vertical
+	for i in BoardSpec.BAR_SIZE:
+		var cell: BlockCell = cell_scene.instantiate() as BlockCell
+		cell.is_slot_cell = true
+		_cells_box.add_child(cell)
+		_cells.append(cell)
+	_proxy_box.vertical = vertical
+	for i in BoardSpec.BAR_SIZE:
+		var proxy_cell: BlockCell = cell_scene.instantiate() as BlockCell
+		proxy_cell.is_slot_cell = true
+		_proxy_box.add_child(proxy_cell)
+		_proxy_cells.append(proxy_cell)
+	show_empty()
+
+## Slot rảnh: chỉ còn thanh nét đứt và dấu +, các ô trống đã ẩn.
+func show_empty() -> void:
+	_occupied = false
+	_plate.visible = false
+	_plate_selected.visible = false
+	_plate_empty.visible = true
+	_plus_label.visible = true
+	cells_reveal = 0.0
+
+func show_bar(bar: PackedInt32Array) -> void:
+	_occupied = true
+	_bar = bar.duplicate()
+	_plate.visible = true
+	_plate_empty.visible = false
+	_plus_label.visible = false
+	cells_reveal = 1.0
+	for i in BoardSpec.BAR_SIZE:
+		_cells[i].set_code(bar[i])
+
+## Park: các ô trống lần lượt hiện ra; xong thì phát empty_cells_shown.
+func play_show_empty() -> void:
+	_occupied = false
+	_show_rod_only()
+	for cell in _cells:
+		cell.set_code(BlockCodes.EMPTY)
+	cells_reveal = 0.0
+	_anim.play_show_empty()
+
+## Bắn: khối đã rời đi (View khác vẽ khối bay), các ô trống còn lại ẩn dần rồi về trạng thái rảnh.
+func play_release() -> void:
+	_occupied = false
+	_show_rod_only()
+	for cell in _cells:
+		cell.set_code(BlockCodes.EMPTY)
+	cells_reveal = 1.0
+	_anim.play_hide_empty()
+
+## Ô thứ `lane` của thanh (View dùng để lấy vị trí xuất phát khi bắn).
+func cell_at(lane: int) -> BlockCell:
+	return _cells[lane]
+
+func set_selected(selected: bool) -> void:
+	_plate_selected.visible = selected and _occupied
+
+## Bắt đầu kéo: thanh gốc mờ đi, bản sao thu nhỏ hiện ra chồng lên nó.
+func begin_drag() -> void:
+	if _dragging or not _occupied:
+		return
+	_dragging = true
+	for i in BoardSpec.BAR_SIZE:
+		_proxy_cells[i].set_code(_bar[i])
+		_proxy_cells[i].modulate.a = 0.0 if _bar[i] == BlockCodes.EMPTY else 1.0
+		_proxy_cells[i].set_blocked(false)
+	_proxy.pivot_offset = _proxy.size * HALF
+	_proxy.scale = Vector2(drag_proxy_scale, drag_proxy_scale)
+	_proxy.modulate.a = drag_proxy_alpha
+	_proxy.position = Vector2.ZERO
+	_proxy.visible = true
+	_apply_reveal()
+	_set_rod_alpha(drag_rod_alpha)
+
+## Bản sao đi theo ngón tay: `offset` tính từ chỗ Slot (dp).
+func drag_to(offset: Vector2) -> void:
+	_proxy.position = offset
+
+## Kết thúc kéo (bắn hoặc thả lại): bản sao biến mất, thanh gốc sáng lại.
+func end_drag() -> void:
+	if not _dragging:
+		return
+	_dragging = false
+	_proxy.visible = false
+	_proxy.position = Vector2.ZERO
+	for cell in _proxy_cells:
+		cell.set_blocked(false)
+	_apply_reveal()
+	_set_rod_alpha(1.0)
+
+func is_dragging() -> bool:
+	return _dragging
+
+## Làn `lane` của bản sao bị chặn (khối bắn không vào được Board).
+func set_lane_blocked(lane: int, blocked: bool) -> void:
+	_proxy_cells[lane].set_blocked(blocked)
+
+## Rung thanh khi bắn bị Reject (UI Spec 1.3: shake 180ms). Animation nằm trong AnimationPlayer của scene.
+func shake() -> void:
+	_anim.play_shake(vertical)
+
+## Thanh nằm giữa hàng ô, dài hơn hàng ô `rod_overhang` mỗi đầu.
+func _apply_rod_layout() -> void:
+	var half: float = rod_thickness * HALF
+	for rod in _rods:
+		if vertical:
+			rod.anchor_left = HALF
+			rod.anchor_right = HALF
+			rod.anchor_top = 0.0
+			rod.anchor_bottom = 1.0
+			rod.offset_left = -half
+			rod.offset_right = half
+			rod.offset_top = -rod_overhang
+			rod.offset_bottom = rod_overhang
+		else:
+			rod.anchor_left = 0.0
+			rod.anchor_right = 1.0
+			rod.anchor_top = HALF
+			rod.anchor_bottom = HALF
+			rod.offset_left = -rod_overhang
+			rod.offset_right = rod_overhang
+			rod.offset_top = -half
+			rod.offset_bottom = half
+
+func _set_rod_alpha(alpha: float) -> void:
+	for rod in _rods:
+		rod.modulate.a = alpha
+
+func _show_rod_only() -> void:
+	_plate.visible = false
+	_plate_selected.visible = false
+	_plate_empty.visible = true
+	_plus_label.visible = false
+
+func _apply_reveal() -> void:
+	if not is_node_ready() or _cells.is_empty():
+		return
+	var span: float = 1.0 - float(BoardSpec.BAR_SIZE - 1) * reveal_stagger
+	for i in _cells.size():
+		var progress: float = clampf((cells_reveal - float(i) * reveal_stagger) / span, 0.0, 1.0)
+		var cell: BlockCell = _cells[i]
+		cell.modulate.a = minf(1.0, progress * REVEAL_ALPHA_GAIN) * (drag_origin_alpha if _dragging else 1.0)
+		var cell_scale: float = lerpf(reveal_min_scale, 1.0, progress) + reveal_overshoot * sin(PI * progress)
+		cell.scale = Vector2(cell_scale, cell_scale)
+		cell.pivot_offset = cell.size * HALF
+
+## Tổng thời gian (đơn vị) của animation Enter.
+func _enter_span_units() -> float:
+	return cell_start_units + float(BoardSpec.BAR_SIZE - 1) * cell_gap_units + cell_duration_units
+
+func _apply_enter() -> void:
+	if not is_node_ready() or _cells.is_empty() or rod_profile == null or cell_profile == null:
+		return
+	var units: float = enter_progress * _enter_span_units()
+	var rod_progress: float = clampf(units / rod_duration_units, 0.0, 1.0)
+	var axis_scale: float = rod_profile.scale_at(rod_progress).x
+	var rod_scale: Vector2 = Vector2(1.0, axis_scale) if vertical else Vector2(axis_scale, 1.0)
+	var rod_alpha: float = rod_profile.alpha_at(rod_progress)
+	for rod in _rods:
+		rod.pivot_offset = rod.size * HALF
+		rod.scale = rod_scale
+		rod.modulate.a = rod_alpha
+	_plus_label.modulate.a = rod_alpha
+	if not _occupied:
+		return
+	var origin: Vector2 = enter_direction * enter_distance
+	for i in _cells.size():
+		var progress: float = clampf((units - cell_start_units - float(i) * cell_gap_units) / cell_duration_units, 0.0, 1.0)
+		_cells[i].set_enter_pose(origin * cell_profile.offset_at(progress), cell_profile.scale_at(progress), cell_profile.alpha_at(progress))
+
+func _on_animation_controller_animation_finished(animation_name: StringName) -> void:
+	if _anim.is_show_empty(animation_name):
+		empty_cells_shown.emit()
+	elif _anim.is_hide_empty(animation_name) and not _occupied:
+		show_empty()
