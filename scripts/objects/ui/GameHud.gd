@@ -3,7 +3,7 @@ class_name GameHud
 ## View: HUD màn chơi (mockup AG): điểm dạng ô chữ số, thanh đếm ngược 10 đoạn, sticker combo, chip lượt bắn, nút Pause/Settings.
 ##
 ## Scene contract
-## Exports:  digit_scene (ScoreDigit), item_profile, enter_* + enter_progress (AnimationPlayer điều khiển)
+## Exports:  digit_scene (ScoreDigit), score_min_rate, score_catchup, urgent_segments, item_profile, enter_* + enter_progress (AnimationPlayer điều khiển)
 ## Emits:    pause_requested, settings_requested
 ## Handlers wired in scene: _on_pause_button_pressed, _on_settings_button_pressed
 ## Subscribes in code (EventBus/Model): GameState.hud_changed, GameState.time_changed
@@ -37,7 +37,15 @@ const HALF: float = 0.5
 @onready var _turn_label: Label = %TurnLabel
 @onready var _combo_label: Label = %ComboLabel
 
+## Điểm đếm tăng dần: tốc độ tối thiểu (điểm/giây) và phần chênh còn lại được đuổi kịp mỗi giây.
+@export var score_min_rate: float = 60.0
+@export var score_catchup: float = 7.0
+## Còn từng này đoạn trở xuống thì thanh đếm ngược chuyển màu cảnh báo.
+@export var urgent_segments: int = 3
+
 var _state: GameState
+var _shown_score: float = 0.0
+var _shown_int: int = -1
 var _digits: Array[ScoreDigit] = []
 var _segments: Array[TimeSegment] = []
 ## Các mảng HUD rơi vào theo thứ tự này, cùng vị trí gốc của chúng.
@@ -58,13 +66,28 @@ func bind(state: GameState) -> void:
 	_refresh_stats()
 	_on_state_time_changed(_state.time_ratio())
 
+func _process(delta: float) -> void:
+	if _state == null or _shown_score >= float(_state.score):
+		return
+	var gap: float = float(_state.score) - _shown_score
+	_shown_score = minf(float(_state.score), _shown_score + maxf(score_min_rate, gap * score_catchup) * delta)
+	_show_score(int(_shown_score))
+
 func _refresh_stats() -> void:
-	var text: String = str(_state.score)
+	if float(_state.score) < _shown_score or _shown_int < 0:
+		_shown_score = float(_state.score)
+		_show_score(_state.score)
+	_turn_label.text = str(_state.fire_turn)
+	_combo_label.text = "×%.1f" % _state.multiplier()
+
+func _show_score(value: int) -> void:
+	if value == _shown_int:
+		return
+	_shown_int = value
+	var text: String = str(value)
 	_resize_digits(text.length())
 	for i in text.length():
 		_digits[i].set_digit(text.unicode_at(i) - "0".unicode_at(0))
-	_turn_label.text = str(_state.fire_turn)
-	_combo_label.text = "×%.1f" % _state.multiplier()
 
 func _resize_digits(count: int) -> void:
 	while _digits.size() < count:
@@ -77,8 +100,9 @@ func _resize_digits(count: int) -> void:
 
 func _on_state_time_changed(ratio: float) -> void:
 	var filled: int = ceili(ratio * float(_segments.size()))
+	var urgent: bool = filled > 0 and filled <= urgent_segments
 	for i in _segments.size():
-		_segments[i].set_filled(i < filled)
+		_segments[i].set_filled(i < filled, urgent, urgent and i == filled - 1)
 
 func _on_pause_button_pressed() -> void:
 	pause_requested.emit()

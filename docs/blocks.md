@@ -73,3 +73,9 @@ Mockup KD còn có dây nối Slot–bản sao và vạch ngưỡng; chưa làm 
 ## Xoay vòng thanh (mockup RD)
 
 Mỗi nấc xoay (`GestureTracker.rotated` → `GameActions.rotate`) `CrossArena` gọi `BorderSlot.play_rotate(steps)`. Mã khối đã đổi ngay; View chỉ phát lại chuyển động: mọi khối bắt đầu ở chỗ cũ (lệch `-steps` bước), trượt về chỗ mới theo `rotate_profile` (`data/config/enter/rotate_slot.tres`: offset 1→0 có vọt nhẹ qua đích = snap đàn hồi, `scale_x/scale_y` = kéo giãn dọc/ngang thanh khi trượt). Khối vòng qua mép (nguồn nằm ngoài thanh) hiện dần theo alpha. AnimationPlayer (`rotate`, 0.26s) điều khiển `rotate_progress`; xoay lúc đang chạy thì chạy lại từ đầu.
+
+## Tốc độ animation, điểm và đếm ngược
+
+- Khối bắn (`FireLaneFx`) và Incoming Bar bay vào Slot (`ParkLaneFx`) chạy `speed_scale = 1.6` (0.78s → ~0.49s); Slot và Dock `1.4`. Chỉnh trên node `AnimationController` của từng scene.
+- Điểm (`GameHud`) đếm tăng dần (`score_min_rate`, `score_catchup`); mỗi chữ số đổi thì nảy lên (`ScoreDigit` animation `pop`). Điểm giảm (ván mới) thì đặt thẳng.
+- Thanh đếm ngược (`TimeSegment`): đoạn vừa cạn phồng lên rồi xẹp (`drain`); còn ≤ `urgent_segments` đoạn thì các đoạn còn lại đổi màu cảnh báo và đoạn cuối đập nhịp (`warn`).
