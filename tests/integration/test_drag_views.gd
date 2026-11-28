@@ -116,3 +116,26 @@ func test_cell_blocked_overlay_toggles() -> void:
 	cell.set_blocked(false)
 	assert_false(blocked.visible)
 	cell.free()
+
+func test_slot_rotate_starts_at_the_old_positions_and_settles() -> void:
+	var slot_node: Node = await _spawn("res://scenes/objects/board/border_slot.tscn")
+	var slot: BorderSlot = slot_node as BorderSlot
+	slot.show_bar(PackedInt32Array(BAR))
+	slot.play_rotate(1)
+	var cell: BlockCell = slot.cell_at(1)
+	assert_true(cell.get_node("%Art").position.x < 0.0)
+	assert_almost_eq(slot.cell_at(0).modulate.a, 0.0)
+	assert_almost_eq(cell.modulate.a, 1.0)
+	slot.rotate_progress = 1.0
+	assert_eq(cell.get_node("%Art").position, Vector2.ZERO)
+	assert_eq(cell.scale, Vector2.ONE)
+	assert_almost_eq(slot.cell_at(0).modulate.a, 1.0)
+	slot.free()
+
+func test_slot_without_bar_ignores_rotate() -> void:
+	var slot_node: Node = await _spawn("res://scenes/objects/board/border_slot.tscn")
+	var slot: BorderSlot = slot_node as BorderSlot
+	slot.show_empty()
+	slot.play_rotate(1)
+	assert_almost_eq(slot.rotate_progress, 1.0)
+	slot.free()

@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 
-config/name="GodotTemplate"
+config/name="Color Fever"
 run/main_scene="res://scenes/screens/boot.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"

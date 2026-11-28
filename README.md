@@ -3,7 +3,7 @@
 Template project Godot 4.x (2D). Mở bằng Godot 4.4 trở lên, nhấn F5 để chạy thử.
 Chạy thử: Boot -> Main Menu -> Play. Di chuyển **WASD**, tương tác/nhặt **E**, tấn công **Space**, pause **Esc**, FPS **F3**.
 
-## Block Color: màn chơi
+## Color Fever: màn chơi
 Play ở Main Menu mở `scenes/screens/block_game.tscn` (nền `BaseUIScene`, thiết kế dọc 360x780). Hiện hiển thị ván mẫu (`GameStateFactory.demo`)
 theo mockup AG: HUD (`game_hud.tscn`), `cross_arena.tscn` (Board 5x5 + 4 Border Slot + Ghost Preview), `bar_dock.tscn` (Incoming Bar).
 Đồng hồ lượt chạy thật (`TurnTimer`, thông số ở `data/config/game_config.tres`); hết giờ tạm thời nạp lại (export `loop_demo_timer`).

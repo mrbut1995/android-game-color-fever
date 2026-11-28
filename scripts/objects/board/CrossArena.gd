@@ -236,6 +236,7 @@ func _on_gestures_select_toggled(side: int) -> void:
 
 func _on_gestures_rotated(side: int, steps: int) -> void:
 	_actions.rotate(side, steps)
+	_slot_views[side].play_rotate(steps)
 
 func _on_gestures_aim_started(side: int) -> void:
 	_actions.set_aiming(true)

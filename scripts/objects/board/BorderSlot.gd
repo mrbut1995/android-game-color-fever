@@ -3,7 +3,7 @@ class_name BorderSlot
 ## View: một Border Slot (1x5) kiểu mockup AY: các khối xâu trên một thanh mảnh. Ba trạng thái: trống (mockup CA: thanh nét đứt (9-patch SVG lặp nét), dấu + ở giữa), có thanh, đang SELECTED (thanh hồng đậm).
 ##
 ## Scene contract
-## Exports:  cell_scene (BlockCell), vertical (Slot trái/phải xếp dọc), rod_thickness, rod_overhang, reveal_*, cells_reveal, enter_* + enter_progress (AnimationPlayer điều khiển), drag_* (bản sao khi kéo)
+## Exports:  cell_scene (BlockCell), vertical (Slot trái/phải xếp dọc), rod_thickness, rod_overhang, reveal_*, cells_reveal, enter_* + enter_progress, rotate_profile + rotate_progress (AnimationPlayer điều khiển), drag_* (bản sao khi kéo)
 ## Emits:    empty_cells_shown
 ## Handlers wired in scene: _on_animation_controller_animation_finished
 ## Subscribes in code (EventBus/Model): (none)
@@ -39,6 +39,15 @@ const REVEAL_ALPHA_GAIN: float = 2.0
 @export_range(0.0, 1.0, 0.05) var drag_origin_alpha: float = 0.3
 @export_range(0.0, 1.0, 0.05) var drag_rod_alpha: float = 0.5
 
+@export_group("Xoay vòng (mockup RD: guồng quay, snap đàn hồi)")
+## Đường cong một nấc: offset = phần quãng còn lại (1 → 0, vọt nhẹ qua đích), scale_x/scale_y = kéo giãn dọc/ngang thanh.
+@export var rotate_profile: EnterProfile
+## 0 = các khối còn ở chỗ cũ, 1 = đã vào chỗ mới; do AnimationPlayer điều khiển.
+@export var rotate_progress: float = 1.0:
+	set(value):
+		rotate_progress = value
+		_apply_rotate()
+
 @export_group("Enter (mockup JA: thanh nở ra, khối trượt vào từ mép)")
 @export var rod_profile: EnterProfile
 @export var cell_profile: EnterProfile
@@ -72,6 +81,8 @@ var _bar: PackedInt32Array = PackedInt32Array()
 var _proxy_cells: Array[BlockCell] = []
 var _dragging: bool = false
 var _rods: Array[Control] = []
+## Số nấc của lần xoay đang chạy (0 = không xoay).
+var _rotate_steps: int = 0
 ## Thanh nét đứt đang dùng (ngang hay dọc tuỳ Slot).
 var _plate_empty: Control
 
@@ -179,6 +190,14 @@ func is_dragging() -> bool:
 func set_lane_blocked(lane: int, blocked: bool) -> void:
 	_proxy_cells[lane].set_blocked(blocked)
 
+## Thanh vừa đổi thứ tự `steps` nấc (View đã nhận mã mới): khối trượt từ chỗ cũ, khối vòng qua mép hiện dần.
+func play_rotate(steps: int) -> void:
+	if not _occupied or steps == 0 or rotate_profile == null:
+		return
+	_rotate_steps = steps
+	rotate_progress = 0.0
+	_anim.play_rotate()
+
 ## Rung thanh khi bắn bị Reject (UI Spec 1.3: shake 180ms). Animation nằm trong AnimationPlayer của scene.
 func shake() -> void:
 	_anim.play_shake(vertical)
@@ -227,6 +246,26 @@ func _apply_reveal() -> void:
 		var cell_scale: float = lerpf(reveal_min_scale, 1.0, progress) + reveal_overshoot * sin(PI * progress)
 		cell.scale = Vector2(cell_scale, cell_scale)
 		cell.pivot_offset = cell.size * HALF
+
+func _apply_rotate() -> void:
+	if not is_node_ready() or _cells.is_empty() or rotate_profile == null or _rotate_steps == 0:
+		return
+	if rotate_progress >= 1.0:
+		_rotate_steps = 0
+		for cell in _cells:
+			cell.set_enter_pose(Vector2.ZERO, Vector2.ONE, 1.0)
+		_apply_reveal()
+		return
+	var axis: Vector2 = Vector2.DOWN if vertical else Vector2.RIGHT
+	var pitch: float = (_cells[0].size.y if vertical else _cells[0].size.x) + float(_cells_box.get_theme_constant("separation"))
+	var travel: float = rotate_profile.offset_at(rotate_progress)
+	var stretch: Vector2 = rotate_profile.scale_at(rotate_progress)
+	var pose_scale: Vector2 = Vector2(stretch.y, stretch.x) if vertical else stretch
+	var alpha: float = rotate_profile.alpha_at(rotate_progress)
+	for i in _cells.size():
+		var source: int = i - _rotate_steps
+		var wrapped: bool = source < 0 or source >= BoardSpec.BAR_SIZE
+		_cells[i].set_enter_pose(axis * (-float(_rotate_steps) * pitch * travel), pose_scale, alpha if wrapped else 1.0)
 
 ## Tổng thời gian (đơn vị) của animation Enter.
 func _enter_span_units() -> float:

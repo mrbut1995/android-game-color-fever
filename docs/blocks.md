@@ -69,3 +69,7 @@ Slot không có thanh (mockup CA) = 5 khung ô nét đứt (`BlockCell.set_missi
 - BEAM không vẽ gì trên ô (đã có GhostLane).
 
 Mockup KD còn có dây nối Slot–bản sao và vạch ngưỡng; chưa làm trong Godot.
+
+## Xoay vòng thanh (mockup RD)
+
+Mỗi nấc xoay (`GestureTracker.rotated` → `GameActions.rotate`) `CrossArena` gọi `BorderSlot.play_rotate(steps)`. Mã khối đã đổi ngay; View chỉ phát lại chuyển động: mọi khối bắt đầu ở chỗ cũ (lệch `-steps` bước), trượt về chỗ mới theo `rotate_profile` (`data/config/enter/rotate_slot.tres`: offset 1→0 có vọt nhẹ qua đích = snap đàn hồi, `scale_x/scale_y` = kéo giãn dọc/ngang thanh khi trượt). Khối vòng qua mép (nguồn nằm ngoài thanh) hiện dần theo alpha. AnimationPlayer (`rotate`, 0.26s) điều khiển `rotate_progress`; xoay lúc đang chạy thì chạy lại từ đầu.
