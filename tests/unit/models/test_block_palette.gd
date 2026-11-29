@@ -35,3 +35,18 @@ func test_white_and_black_paths_are_not_their_block_colors() -> void:
 func test_palette_has_blocked_texture() -> void:
 	var palette: BlockPalette = load(PALETTE_PATH) as BlockPalette
 	assert_not_null(palette.ghost_blocked)
+
+func test_palette_has_damaged_texture_for_every_block() -> void:
+	var palette: BlockPalette = load(PALETTE_PATH) as BlockPalette
+	for code in range(BlockCodes.RED, BlockCodes.BLACK + 1):
+		assert_not_null(palette.damaged_texture_for(code), "damaged texture for code %d" % code)
+	assert_null(palette.damaged_texture_for(BlockCodes.EMPTY))
+
+
+func test_palette_has_body_and_eyes_for_every_block() -> void:
+	var palette: BlockPalette = load(PALETTE_PATH) as BlockPalette
+	for code in range(BlockCodes.RED, BlockCodes.BLACK + 1):
+		assert_not_null(palette.body_texture_for(code), "body texture for code %d" % code)
+		assert_not_null(palette.eyes_texture_for(code), "eyes texture for code %d" % code)
+	assert_null(palette.body_texture_for(BlockCodes.EMPTY))
+	assert_null(palette.eyes_texture_for(BlockCodes.EMPTY))

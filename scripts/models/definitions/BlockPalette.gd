@@ -6,6 +6,11 @@ class_name BlockPalette
 @export var block_textures: Array[Texture2D] = []
 ## Màu đại diện của mã 1..8 (dùng để nhuộm lớp ghost), cùng thứ tự.
 @export var block_colors: Array[Color] = []
+## Texture hư hại (nứt, méo, một mắt nheo) của mã 1..8, cùng thứ tự: dùng cho khối đích bị phá.
+@export var damaged_textures: Array[Texture2D] = []
+## Thân block không mắt và lớp mắt riêng của mã 1..8, cùng thứ tự: BlockCell ghép lại để chớp mắt và rung jelly.
+@export var body_textures: Array[Texture2D] = []
+@export var eye_textures: Array[Texture2D] = []
 @export var board_empty: Texture2D
 @export var slot_empty: Texture2D
 @export var slot_missing: Texture2D
@@ -23,6 +28,21 @@ func texture_for(code: int) -> Texture2D:
 	if code < BlockCodes.RED or code > BlockCodes.BLACK:
 		return null
 	return block_textures[code - 1]
+
+func damaged_texture_for(code: int) -> Texture2D:
+	if code < BlockCodes.RED or code > BlockCodes.BLACK or damaged_textures.size() < BlockCodes.BLACK:
+		return null
+	return damaged_textures[code - 1]
+
+func body_texture_for(code: int) -> Texture2D:
+	if code < BlockCodes.RED or code > BlockCodes.BLACK or body_textures.size() < BlockCodes.BLACK:
+		return null
+	return body_textures[code - 1]
+
+func eyes_texture_for(code: int) -> Texture2D:
+	if code < BlockCodes.RED or code > BlockCodes.BLACK or eye_textures.size() < BlockCodes.BLACK:
+		return null
+	return eye_textures[code - 1]
 
 func color_for(code: int) -> Color:
 	if code < BlockCodes.RED or code > BlockCodes.BLACK:

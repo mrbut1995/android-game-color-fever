@@ -14,6 +14,8 @@ signal finished
 
 ## Điểm giữa theo tỉ lệ kích thước.
 const HALF: float = 0.5
+## Ngưỡng `hurt` để đổi sang ảnh hư hại.
+const HURT_THRESHOLD: float = 0.5
 
 @export var palette: BlockPalette
 ## Màu thay cho khối Trắng khi tô hiệu ứng (trắng trên nền sáng không nhìn thấy).
@@ -75,6 +77,11 @@ const HALF: float = 0.5
 	set(value):
 		streak_len = value
 		_apply()
+## 0 = khối đích còn nguyên, >= 0.5 = đã bị va trúng nên hiện ảnh hư hại (animation bật ngay lúc va chạm).
+@export var hurt: float = 0.0:
+	set(value):
+		hurt = value
+		_apply_hurt()
 ## Tiến độ hạt văng ra, 0..1.
 @export var burst: float = 0.0:
 	set(value):
@@ -91,6 +98,7 @@ const HALF: float = 0.5
 @onready var _particles: Control = %Particles
 @onready var _anim: FireLaneAnimationController = %AnimationController
 
+var _target_code: int = BlockCodes.EMPTY
 var _kind: LaneFx.Kind = LaneFx.Kind.LAND
 var _start: Vector2 = Vector2.ZERO
 var _stop: Vector2 = Vector2.ZERO
@@ -156,6 +164,7 @@ func _setup_art(fx: LaneFx) -> void:
 	_target.visible = has_target
 	if has_target:
 		_target.texture = palette.texture_for(fx.target_code)
+		_target_code = fx.target_code
 	_result.visible = fx.kind == LaneFx.Kind.STRIP
 	if _result.visible:
 		_result.texture = palette.texture_for(fx.result_code)
@@ -225,6 +234,15 @@ func _effect_color(code: int) -> Color:
 	if code == BlockCodes.WHITE:
 		return white_tint
 	return palette.color_for(code)
+
+func _apply_hurt() -> void:
+	if not is_node_ready() or _target_code == BlockCodes.EMPTY:
+		return
+	var damaged: Texture2D = palette.damaged_texture_for(_target_code)
+	if hurt >= HURT_THRESHOLD and damaged != null:
+		_target.texture = damaged
+	else:
+		_target.texture = palette.texture_for(_target_code)
 
 func _apply() -> void:
 	if not _configured or not is_node_ready():

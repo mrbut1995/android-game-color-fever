@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BlockPalette" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="BlockPalette" load_steps=43 format=3]
 
 [ext_resource type="Script" path="res://scripts/models/definitions/BlockPalette.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1.svg" id="2_b1"]
@@ -18,6 +18,30 @@
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/ghost_destroy.svg" id="16_destroy"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/ghost_warn.svg" id="17_warn"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/ghost_blocked.svg" id="18_blocked"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1_dmg.svg" id="21_d1"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_2_dmg.svg" id="22_d2"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_3_dmg.svg" id="23_d3"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_4_dmg.svg" id="24_d4"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_5_dmg.svg" id="25_d5"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6_dmg.svg" id="26_d6"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7_dmg.svg" id="27_d7"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8_dmg.svg" id="28_d8"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1_body.svg" id="31_b1"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_2_body.svg" id="32_b2"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_3_body.svg" id="33_b3"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_4_body.svg" id="34_b4"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_5_body.svg" id="35_b5"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6_body.svg" id="36_b6"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7_body.svg" id="37_b7"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8_body.svg" id="38_b8"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1_eyes.svg" id="41_e1"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_2_eyes.svg" id="42_e2"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_3_eyes.svg" id="43_e3"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_4_eyes.svg" id="44_e4"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_5_eyes.svg" id="45_e5"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6_eyes.svg" id="46_e6"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7_eyes.svg" id="47_e7"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8_eyes.svg" id="48_e8"]
 
 [resource]
 script = ExtResource("1_script")
@@ -33,3 +57,6 @@ ghost_destroy = ExtResource("16_destroy")
 ghost_warn = ExtResource("17_warn")
 ghost_blocked = ExtResource("18_blocked")
 path_colors = Array[Color]([Color(1, 0.3608, 0.4784, 1), Color(0.3098, 0.6392, 1, 1), Color(0.698, 0.4196, 1, 1), Color(1, 0.8471, 0.302, 1), Color(1, 0.6039, 0.2392, 1), Color(0.3098, 0.8157, 0.5412, 1), Color(0.9098, 0.6392, 0.2392, 1), Color(0.4784, 0.3529, 0.5412, 1)])
+damaged_textures = Array[Texture2D]([ExtResource("21_d1"), ExtResource("22_d2"), ExtResource("23_d3"), ExtResource("24_d4"), ExtResource("25_d5"), ExtResource("26_d6"), ExtResource("27_d7"), ExtResource("28_d8")])
+body_textures = Array[Texture2D]([ExtResource("31_b1"), ExtResource("32_b2"), ExtResource("33_b3"), ExtResource("34_b4"), ExtResource("35_b5"), ExtResource("36_b6"), ExtResource("37_b7"), ExtResource("38_b8")])
+eye_textures = Array[Texture2D]([ExtResource("41_e1"), ExtResource("42_e2"), ExtResource("43_e3"), ExtResource("44_e4"), ExtResource("45_e5"), ExtResource("46_e6"), ExtResource("47_e7"), ExtResource("48_e8")])

@@ -9,14 +9,38 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | items/chest.svg | data/items/chest.tres icon | 32x32 | center | 1 | placeholder | - |
 | items/potion.svg | data/items/potion.tres icon | 32x32 | center | 1 | placeholder | - |
 | vfx/hit_spark.svg | scenes/components/world/world_vfx.tscn Sprite | 32x32 | center | 1 | placeholder | - |
-| blocks/block_1.svg | data/config/block_palette.tres block_textures[0] (Red) | 44x44 | top-left | 1 | placeholder | - |
-| blocks/block_2.svg | data/config/block_palette.tres block_textures[1] (Blue) | 44x44 | top-left | 1 | placeholder | - |
-| blocks/block_3.svg | data/config/block_palette.tres block_textures[2] (Purple) | 44x44 | top-left | 1 | placeholder | - |
-| blocks/block_4.svg | data/config/block_palette.tres block_textures[3] (Yellow) | 44x44 | top-left | 1 | placeholder | - |
-| blocks/block_5.svg | data/config/block_palette.tres block_textures[4] (Orange) | 44x44 | top-left | 1 | placeholder | - |
-| blocks/block_6.svg | data/config/block_palette.tres block_textures[5] (Green) | 44x44 | top-left | 1 | placeholder | - |
-| blocks/block_7.svg | data/config/block_palette.tres block_textures[6] (White joker, 4-point star) | 44x44 | top-left | 1 | placeholder | - |
-| blocks/block_8.svg | data/config/block_palette.tres block_textures[7] (Black obstacle, diagonal stripes) | 44x44 | top-left | 1 | placeholder | - |
+| blocks/block_1.svg | data/config/block_palette.tres block_textures[0] (Red) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_2.svg | data/config/block_palette.tres block_textures[1] (Blue) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_3.svg | data/config/block_palette.tres block_textures[2] (Purple) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_4.svg | data/config/block_palette.tres block_textures[3] (Yellow) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_5.svg | data/config/block_palette.tres block_textures[4] (Orange) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_6.svg | data/config/block_palette.tres block_textures[5] (Green) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_7.svg | data/config/block_palette.tres block_textures[6] (White joker, 4-point star) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_8.svg | data/config/block_palette.tres block_textures[7] (Black obstacle, diagonal stripes) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_1_dmg.svg | data/config/block_palette.tres damaged_textures[0] (Red, hư hại JD2-A) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_2_dmg.svg | data/config/block_palette.tres damaged_textures[1] (Blue, hư hại JD2-A) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_3_dmg.svg | data/config/block_palette.tres damaged_textures[2] (Purple, hư hại JD2-A) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_4_dmg.svg | data/config/block_palette.tres damaged_textures[3] (Yellow, hư hại JD2-A) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_5_dmg.svg | data/config/block_palette.tres damaged_textures[4] (Orange, hư hại JD2-A) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_6_dmg.svg | data/config/block_palette.tres damaged_textures[5] (Green, hư hại JD2-A) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_7_dmg.svg | data/config/block_palette.tres damaged_textures[6] (White joker, hư hại JD2-A) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_8_dmg.svg | data/config/block_palette.tres damaged_textures[7] (Black obstacle, hư hại JD2-A) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_1_body.svg | data/config/block_palette.tres body_textures[0] (Red, thân không mắt) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_1_eyes.svg | data/config/block_palette.tres eye_textures[0] (Red, lớp mắt chớp) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_2_body.svg | data/config/block_palette.tres body_textures[1] (Blue, thân không mắt) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_2_eyes.svg | data/config/block_palette.tres eye_textures[1] (Blue, lớp mắt chớp) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_3_body.svg | data/config/block_palette.tres body_textures[2] (Purple, thân không mắt) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_3_eyes.svg | data/config/block_palette.tres eye_textures[2] (Purple, lớp mắt chớp) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_4_body.svg | data/config/block_palette.tres body_textures[3] (Yellow, thân không mắt) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_4_eyes.svg | data/config/block_palette.tres eye_textures[3] (Yellow, lớp mắt chớp) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_5_body.svg | data/config/block_palette.tres body_textures[4] (Orange, thân không mắt) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_5_eyes.svg | data/config/block_palette.tres eye_textures[4] (Orange, lớp mắt chớp) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_6_body.svg | data/config/block_palette.tres body_textures[5] (Green, thân không mắt) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_6_eyes.svg | data/config/block_palette.tres eye_textures[5] (Green, lớp mắt chớp) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_7_body.svg | data/config/block_palette.tres body_textures[6] (White joker, thân không mắt) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_7_eyes.svg | data/config/block_palette.tres eye_textures[6] (White joker, lớp mắt chớp) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_8_body.svg | data/config/block_palette.tres body_textures[7] (Black obstacle, thân không mắt) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_8_eyes.svg | data/config/block_palette.tres eye_textures[7] (Black obstacle, lớp mắt chớp) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
 | blocks/cell_empty.svg | data/config/block_palette.tres board_empty | 44x44 | top-left | 1 | placeholder | - |
 | blocks/slot_empty.svg | data/config/block_palette.tres slot_empty | 44x44 | top-left | 1 | placeholder | - |
 | blocks/slot_missing.svg | data/config/block_palette.tres slot_missing (dashed, EMPTY slot) | 44x44 | top-left | 1 | placeholder | - |

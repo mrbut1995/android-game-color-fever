@@ -87,3 +87,10 @@ Mỗi nấc xoay (`GestureTracker.rotated` → `GameActions.rotate`) `CrossArena
 ## Popup Pause (mockup PB)
 
 `pause_popup.tscn` (`PausePopup`): HUD vẫn thấy, từ y≈210 trở xuống phủ nền gradient che kín bàn cờ (không dừng giờ để tính nước). Hiện kiểu SB: vòng tròn (shader `assets/shaders/iris_reveal.gdshader`, tham số `radius_px`) mở từ nút Pause che bàn cờ, nội dung nổi lên trễ nhịp (animation `show` ≈1.3s); Resume/ui_cancel chạy `hide` (nội dung thu nhỏ 0.26s, vòng thu về nút 0.6s) rồi mới đóng — `PausePopup.close()` bỏ qua khi chưa hiện xong, game chỉ chạy tiếp sau khi tắt xong. Mascot khối xanh ngủ thở chậm + Zzz nhấp nhô (animation `sleep`, lặp). Nút Resume tròn lớn, Restart, và hai công tắc Sound / Rung (lưu `SettingsData.sound_enabled/haptic_enabled`; Sound tắt thì mute bus Master). Dùng `await PopupManager.show_pause()` → `PausePopup.ACTION_RESUME` hoặc `ACTION_RESTART` (đóng bằng ui_cancel = Resume). `BlockGameScene` chạy lại ván khi Restart. Chưa có đếm ngược 3-2-1 sau Resume và chưa có hàm rung nào đọc `haptic_enabled`.
+
+## Block nhân vật jelly (JD2-A)
+- 8 block đã đổi thành nhân vật jelly mắt hạt đậu, không miệng, không bong bóng: `blocks/block_N.svg` (88x88, viewBox 44).
+- Trạng thái hư hại (vết nứt, thân bị ép méo, một mắt nheo): `blocks/block_N_dmg.svg`, nằm trong `BlockPalette.damaged_textures`, lấy bằng `damaged_texture_for(code)`.
+- `FireLaneFx` dùng bản hư hại cho khối đích của hiệu ứng `LaneFx.Kind.DESTROY`.
+- Idle: `BlockCell` ghép `block_N_body.svg` + lớp mắt `block_N_eyes.svg` (`BlockPalette.body_texture_for/eyes_texture_for`). Animation `idle` (4.4s, lặp) rung jelly quanh đáy ô (`jig_x/jig_y/jig_rot`) và chớp mắt (`blink`), lệch pha ngẫu nhiên mỗi ô; ô trống/ô thiếu thanh tắt mắt + dừng idle. Điều khiển qua `BlockCellAnimationController.play_idle/stop_idle`.
+- Hư hại chỉ hiện SAU va chạm: `FireLaneFx.hurt` (0 -> 1 ở 0.4s, đúng lúc viên bắn chạm khối đích trong run_destroy/run_blocked/run_strip) đổi khối đích sang ảnh hư hại, rồi mới chạy tiếp animation vỡ/ép dẹt/đổi màu.
