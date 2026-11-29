@@ -80,6 +80,7 @@ var _occupied: bool = false
 var _bar: PackedInt32Array = PackedInt32Array()
 var _proxy_cells: Array[BlockCell] = []
 var _dragging: bool = false
+var _happy: bool = false
 var _rods: Array[Control] = []
 ## Số nấc của lần xoay đang chạy (0 = không xoay).
 var _rotate_steps: int = 0
@@ -111,7 +112,9 @@ func show_empty() -> void:
 	_plate_selected.visible = false
 	_plate_empty.visible = true
 	_plus_label.visible = true
+	_happy = false
 	for cell in _cells:
+		cell.set_mood(BlockCell.Mood.NORMAL)
 		cell.set_missing()
 	cells_reveal = 1.0
 
@@ -147,8 +150,18 @@ func play_release() -> void:
 func cell_at(lane: int) -> BlockCell:
 	return _cells[lane]
 
+## Chọn thanh: các khối vui và nhảy thấp lần lượt theo thứ tự ô; bỏ chọn thì về bình thường. Gọi lặp lại cùng trạng thái thì không làm gì thêm.
 func set_selected(selected: bool) -> void:
 	_plate_selected.visible = selected and _occupied
+	var happy: bool = selected and _occupied
+	if happy == _happy:
+		return
+	_happy = happy
+	for i in _cells.size():
+		if happy:
+			_cells[i].set_mood(BlockCell.Mood.HAPPY, float(i) * _cells[i].happy_stagger)
+		else:
+			_cells[i].set_mood(BlockCell.Mood.NORMAL)
 
 ## Bắt đầu kéo: thanh gốc mờ đi, bản sao thu nhỏ hiện ra chồng lên nó.
 func begin_drag() -> void:

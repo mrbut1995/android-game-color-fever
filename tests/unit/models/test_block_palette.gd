@@ -50,3 +50,9 @@ func test_palette_has_body_and_eyes_for_every_block() -> void:
 		assert_not_null(palette.eyes_texture_for(code), "eyes texture for code %d" % code)
 	assert_null(palette.body_texture_for(BlockCodes.EMPTY))
 	assert_null(palette.eyes_texture_for(BlockCodes.EMPTY))
+
+func test_palette_has_happy_and_scared_eyes_for_every_block() -> void:
+	var palette: BlockPalette = load(PALETTE_PATH) as BlockPalette
+	for code in range(BlockCodes.RED, BlockCodes.BLACK + 1):
+		assert_not_null(palette.happy_eyes_texture_for(code), "happy eyes for code %d" % code)
+		assert_not_null(palette.scared_eyes_texture_for(code), "scared eyes for code %d" % code)

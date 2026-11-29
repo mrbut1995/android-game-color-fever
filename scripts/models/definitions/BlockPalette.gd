@@ -11,6 +11,9 @@ class_name BlockPalette
 ## Thân block không mắt và lớp mắt riêng của mã 1..8, cùng thứ tự: BlockCell ghép lại để chớp mắt và rung jelly.
 @export var body_textures: Array[Texture2D] = []
 @export var eye_textures: Array[Texture2D] = []
+## Mắt vui (^ ^) và mắt sợ (to + giọt mồ hôi) của mã 1..8, cùng thứ tự.
+@export var happy_eye_textures: Array[Texture2D] = []
+@export var scared_eye_textures: Array[Texture2D] = []
 @export var board_empty: Texture2D
 @export var slot_empty: Texture2D
 @export var slot_missing: Texture2D
@@ -43,6 +46,16 @@ func eyes_texture_for(code: int) -> Texture2D:
 	if code < BlockCodes.RED or code > BlockCodes.BLACK or eye_textures.size() < BlockCodes.BLACK:
 		return null
 	return eye_textures[code - 1]
+
+func happy_eyes_texture_for(code: int) -> Texture2D:
+	if code < BlockCodes.RED or code > BlockCodes.BLACK or happy_eye_textures.size() < BlockCodes.BLACK:
+		return null
+	return happy_eye_textures[code - 1]
+
+func scared_eyes_texture_for(code: int) -> Texture2D:
+	if code < BlockCodes.RED or code > BlockCodes.BLACK or scared_eye_textures.size() < BlockCodes.BLACK:
+		return null
+	return scared_eye_textures[code - 1]
 
 func color_for(code: int) -> Color:
 	if code < BlockCodes.RED or code > BlockCodes.BLACK:

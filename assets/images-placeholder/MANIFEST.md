@@ -41,6 +41,22 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | blocks/block_7_eyes.svg | data/config/block_palette.tres eye_textures[6] (White joker, lớp mắt chớp) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
 | blocks/block_8_body.svg | data/config/block_palette.tres body_textures[7] (Black obstacle, thân không mắt) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
 | blocks/block_8_eyes.svg | data/config/block_palette.tres eye_textures[7] (Black obstacle, lớp mắt chớp) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_1_eyes_happy.svg | data/config/block_palette.tres happy_eye_textures[0] (Red, mắt vui) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_1_eyes_scared.svg | data/config/block_palette.tres scared_eye_textures[0] (Red, mắt sợ + mồ hôi) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_2_eyes_happy.svg | data/config/block_palette.tres happy_eye_textures[1] (Blue, mắt vui) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_2_eyes_scared.svg | data/config/block_palette.tres scared_eye_textures[1] (Blue, mắt sợ + mồ hôi) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_3_eyes_happy.svg | data/config/block_palette.tres happy_eye_textures[2] (Purple, mắt vui) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_3_eyes_scared.svg | data/config/block_palette.tres scared_eye_textures[2] (Purple, mắt sợ + mồ hôi) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_4_eyes_happy.svg | data/config/block_palette.tres happy_eye_textures[3] (Yellow, mắt vui) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_4_eyes_scared.svg | data/config/block_palette.tres scared_eye_textures[3] (Yellow, mắt sợ + mồ hôi) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_5_eyes_happy.svg | data/config/block_palette.tres happy_eye_textures[4] (Orange, mắt vui) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_5_eyes_scared.svg | data/config/block_palette.tres scared_eye_textures[4] (Orange, mắt sợ + mồ hôi) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_6_eyes_happy.svg | data/config/block_palette.tres happy_eye_textures[5] (Green, mắt vui) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_6_eyes_scared.svg | data/config/block_palette.tres scared_eye_textures[5] (Green, mắt sợ + mồ hôi) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_7_eyes_happy.svg | data/config/block_palette.tres happy_eye_textures[6] (White joker, mắt vui) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_7_eyes_scared.svg | data/config/block_palette.tres scared_eye_textures[6] (White joker, mắt sợ + mồ hôi) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_8_eyes_happy.svg | data/config/block_palette.tres happy_eye_textures[7] (Black obstacle, mắt vui) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
+| blocks/block_8_eyes_scared.svg | data/config/block_palette.tres scared_eye_textures[7] (Black obstacle, mắt sợ + mồ hôi) | 88x88 (viewBox 44) | top-left | 1 | placeholder | - |
 | blocks/cell_empty.svg | data/config/block_palette.tres board_empty | 44x44 | top-left | 1 | placeholder | - |
 | blocks/slot_empty.svg | data/config/block_palette.tres slot_empty | 44x44 | top-left | 1 | placeholder | - |
 | blocks/slot_missing.svg | data/config/block_palette.tres slot_missing (dashed, EMPTY slot) | 44x44 | top-left | 1 | placeholder | - |
