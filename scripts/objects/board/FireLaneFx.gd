@@ -29,7 +29,7 @@ const HURT_THRESHOLD: float = 0.5
 @export var shard_count: int = 12
 @export var shard_radius: float = 26.0
 @export var shard_radius_step: float = 11.0
-@export var shard_gravity: float = 24.0
+@export var shard_gravity: float = 60.0
 @export var shard_size_min: float = 11.0
 @export var shard_size_step: float = 5.0
 @export var shard_phase: float = 0.3
@@ -172,16 +172,17 @@ func _setup_art(fx: LaneFx) -> void:
 func _setup_static_nodes(fx: LaneFx) -> void:
 	_flier.size = _cell_size
 	_flier.pivot_offset = _cell_size * HALF
-	_target.size = _cell_size
-	_target.pivot_offset = _cell_size * HALF
-	_result.size = _cell_size
-	_result.pivot_offset = _cell_size * HALF
+	_art.offset_top = -palette.body_extra_height
+	_target.size = _body_size()
+	_target.pivot_offset = _body_size() * HALF
+	_result.size = _body_size()
+	_result.pivot_offset = _body_size() * HALF
 	_ring.size = _cell_size
 	_ring.pivot_offset = _cell_size * HALF
 	_ring.position = _impact - _cell_size * HALF
 	_flash.pivot_offset = _flash.size * HALF
 	_flash.position = _impact - _flash.size * HALF
-	_result.position = _target_pos - _cell_size * HALF
+	_result.position = _target_pos - _cell_size * HALF - _body_lift()
 	var ring_color: Color = _effect_color(fx.result_code if fx.kind == LaneFx.Kind.STRIP else fx.code)
 	_ring.modulate = Color(ring_color.r, ring_color.g, ring_color.b, _ring.modulate.a)
 
@@ -230,6 +231,13 @@ func _setup_particles(fx: LaneFx) -> void:
 		if node is TextureRect:
 			(node as TextureRect).self_modulate = color
 
+## Khối cao hơn ô `body_extra_height` px về phía trên (khớp BlockCell).
+func _body_lift() -> Vector2:
+	return Vector2(0.0, palette.body_extra_height)
+
+func _body_size() -> Vector2:
+	return _cell_size + _body_lift()
+
 func _effect_color(code: int) -> Color:
 	if code == BlockCodes.WHITE:
 		return white_tint
@@ -254,7 +262,7 @@ func _apply() -> void:
 	_streak.pivot_offset = Vector2(0.0, streak_height * HALF)
 	_streak.position = center - _streak.pivot_offset
 	_streak.rotation = (-_dir).angle()
-	_target.position = _target_pos - _cell_size * HALF + _dir * target_shake
+	_target.position = _target_pos - _cell_size * HALF - _body_lift() + _dir * target_shake
 	for i in _burst_angles.size():
 		var node: Control = _burst_nodes[i]
 		var offset: Vector2 = Vector2.from_angle(_burst_angles[i]) * _burst_radii[i] * burst

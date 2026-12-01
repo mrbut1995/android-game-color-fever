@@ -1,26 +1,31 @@
 extends Control
 class_name BorderSlot
-## View: một Border Slot (1x5) kiểu mockup AY: các khối xâu trên một thanh mảnh. Ba trạng thái: trống (mockup CA: thanh nét đứt (9-patch SVG lặp nét), dấu + ở giữa), có thanh, đang SELECTED (thanh hồng đậm).
+## View: một Border Slot (1x5) kiểu mockup BAR-H: các khối nằm trong một thẻ trắng bo tròn có mũi nhọn chỉ về Board. Ba trạng thái: trống (thẻ + 5 ô trống), có thanh, đang SELECTED (thẻ hồng, viền hồng đậm).
 ##
 ## Scene contract
-## Exports:  cell_scene (BlockCell), vertical (Slot trái/phải xếp dọc), rod_thickness, rod_overhang, reveal_*, cells_reveal, enter_* + enter_progress, rotate_profile + rotate_progress (AnimationPlayer điều khiển), drag_* (bản sao khi kéo)
+## Exports:  cell_scene (BlockCell), vertical (Slot trái/phải xếp dọc), card_padding, notch_texture, notch_selected_texture, reveal_*, cells_reveal, enter_* + enter_progress, rotate_profile + rotate_progress (AnimationPlayer điều khiển), drag_* (bản sao khi kéo)
 ## Emits:    empty_cells_shown
-## Handlers wired in scene: _on_animation_controller_animation_finished
+## Handlers wired in scene: _on_animation_controller_animation_finished, _on_resized
 ## Subscribes in code (EventBus/Model): (none)
 
 ## Phát khi animation hiện các ô trống xong (Incoming Bar bắt đầu bay vào).
 signal empty_cells_shown
 
-## Điểm giữa theo tỉ lệ neo và nửa độ dày thanh.
+## Điểm giữa theo tỉ lệ neo.
 const HALF: float = 0.5
+## Mũi nhọn: kích thước (dp) và phần chồng lên viền thẻ (dp) để che đường viền chỗ nối.
+const NOTCH_SIZE: Vector2 = Vector2(24.0, 11.0)
+const NOTCH_OVERLAP: float = 3.0
 ## Độ nhanh hiện alpha của ô so với tiến độ.
 const REVEAL_ALPHA_GAIN: float = 2.0
 
 @export var cell_scene: PackedScene
 @export var vertical: bool = false
-## Độ dày thanh (dp) và phần thanh nhô ra mỗi đầu so với hàng ô (dp).
-@export var rod_thickness: float = 8.0
-@export var rod_overhang: float = 4.0
+## Thẻ nhô ra quanh hàng ô bao nhiêu dp (mọi phía).
+@export var card_padding: float = 4.0
+## Mũi nhọn của thẻ (bình thường / khi chọn); mũi hướng về Board (ngược `enter_direction`).
+@export var notch_texture: Texture2D
+@export var notch_selected_texture: Texture2D
 @export_group("Reveal ô trống")
 ## Độ lệch giữa các ô khi hiện/ẩn (tỉ lệ của tiến độ).
 @export var reveal_stagger: float = 0.12
@@ -73,6 +78,7 @@ const REVEAL_ALPHA_GAIN: float = 2.0
 @onready var _plate_empty_h: Control = %PlateEmpty
 @onready var _plate_empty_v: Control = %PlateEmptyV
 @onready var _plus_label: Control = %PlusLabel
+@onready var _notch: TextureRect = %Notch
 @onready var _anim: SlotAnimationController = %AnimationController
 
 var _cells: Array[BlockCell] = []
@@ -89,8 +95,9 @@ var _plate_empty: Control
 
 func _ready() -> void:
 	_plate_empty = _plate_empty_v if vertical else _plate_empty_h
-	_rods = [_plate, _plate_selected, _plate_empty_h, _plate_empty_v]
+	_rods = [_plate, _plate_selected]
 	_apply_rod_layout()
+	_layout_notch()
 	_cells_box.vertical = vertical
 	for i in BoardSpec.BAR_SIZE:
 		var cell: BlockCell = cell_scene.instantiate() as BlockCell
@@ -105,25 +112,20 @@ func _ready() -> void:
 		_proxy_cells.append(proxy_cell)
 	show_empty()
 
-## Slot rảnh (mockup CA): 5 khung ô nét đứt, thanh mảnh nét đứt xuyên qua và dấu + ở giữa.
+## Slot rảnh: thẻ + 5 ô trống y như ô trống trong thanh đã có khối (không nét đứt, không dấu +).
 func show_empty() -> void:
 	_occupied = false
-	_plate.visible = false
-	_plate_selected.visible = false
-	_plate_empty.visible = true
-	_plus_label.visible = true
+	_show_cells_only()
 	_happy = false
 	for cell in _cells:
 		cell.set_mood(BlockCell.Mood.NORMAL)
-		cell.set_missing()
+		cell.set_code(BlockCodes.EMPTY)
 	cells_reveal = 1.0
 
 func show_bar(bar: PackedInt32Array) -> void:
 	_occupied = true
 	_bar = bar.duplicate()
-	_plate.visible = true
-	_plate_empty.visible = false
-	_plus_label.visible = false
+	_show_cells_only()
 	cells_reveal = 1.0
 	for i in BoardSpec.BAR_SIZE:
 		_cells[i].set_code(bar[i])
@@ -131,7 +133,7 @@ func show_bar(bar: PackedInt32Array) -> void:
 ## Park: các ô trống lần lượt hiện ra; xong thì phát empty_cells_shown.
 func play_show_empty() -> void:
 	_occupied = false
-	_show_rod_only()
+	_show_cells_only()
 	for cell in _cells:
 		cell.set_code(BlockCodes.EMPTY)
 	cells_reveal = 0.0
@@ -140,7 +142,7 @@ func play_show_empty() -> void:
 ## Bắn: khối đã rời đi (View khác vẽ khối bay), các ô trống còn lại ẩn dần rồi về trạng thái rảnh.
 func play_release() -> void:
 	_occupied = false
-	_show_rod_only()
+	_show_cells_only()
 	for cell in _cells:
 		cell.set_code(BlockCodes.EMPTY)
 	cells_reveal = 1.0
@@ -153,6 +155,7 @@ func cell_at(lane: int) -> BlockCell:
 ## Chọn thanh: các khối vui và nhảy thấp lần lượt theo thứ tự ô; bỏ chọn thì về bình thường. Gọi lặp lại cùng trạng thái thì không làm gì thêm.
 func set_selected(selected: bool) -> void:
 	_plate_selected.visible = selected and _occupied
+	_notch.texture = notch_selected_texture if selected and _occupied else notch_texture
 	var happy: bool = selected and _occupied
 	if happy == _happy:
 		return
@@ -215,38 +218,46 @@ func play_rotate(steps: int) -> void:
 func shake() -> void:
 	_anim.play_shake(vertical)
 
-## Thanh nằm giữa hàng ô, dài hơn hàng ô `rod_overhang` mỗi đầu.
+## Thẻ phủ cả hàng ô, nhô ra `card_padding` mỗi phía.
 func _apply_rod_layout() -> void:
-	var half: float = rod_thickness * HALF
 	for rod in _rods:
-		if vertical:
-			rod.anchor_left = HALF
-			rod.anchor_right = HALF
-			rod.anchor_top = 0.0
-			rod.anchor_bottom = 1.0
-			rod.offset_left = -half
-			rod.offset_right = half
-			rod.offset_top = -rod_overhang
-			rod.offset_bottom = rod_overhang
-		else:
-			rod.anchor_left = 0.0
-			rod.anchor_right = 1.0
-			rod.anchor_top = HALF
-			rod.anchor_bottom = HALF
-			rod.offset_left = -rod_overhang
-			rod.offset_right = rod_overhang
-			rod.offset_top = -half
-			rod.offset_bottom = half
+		rod.anchor_left = 0.0
+		rod.anchor_right = 1.0
+		rod.anchor_top = 0.0
+		rod.anchor_bottom = 1.0
+		rod.offset_left = -card_padding
+		rod.offset_right = card_padding
+		rod.offset_top = -card_padding
+		rod.offset_bottom = card_padding
+
+## Mũi nhọn nằm giữa cạnh thẻ quay về Board (ngược hướng `enter_direction`), xoay theo hướng đó.
+func _layout_notch() -> void:
+	var facing: Vector2 = -enter_direction.normalized()
+	var half_extent: float = size.x * HALF if absf(facing.x) > absf(facing.y) else size.y * HALF
+	var edge: float = half_extent + card_padding
+	var centre: Vector2 = size * HALF + facing * (edge - NOTCH_OVERLAP + NOTCH_SIZE.y * HALF)
+	_notch.size = NOTCH_SIZE
+	_notch.pivot_offset = NOTCH_SIZE * HALF
+	_notch.position = centre - NOTCH_SIZE * HALF
+	_notch.rotation = facing.angle() - Vector2.DOWN.angle()
+
+func _on_resized() -> void:
+	if is_node_ready():
+		_layout_notch()
 
 func _set_rod_alpha(alpha: float) -> void:
 	for rod in _rods:
 		rod.modulate.a = alpha
+	_notch.modulate.a = alpha
 
-func _show_rod_only() -> void:
-	_plate.visible = false
+## Chỉ còn thẻ thường (không chọn) + mũi nhọn; các ô bên trong là ô trống.
+func _show_cells_only() -> void:
+	_plate.visible = true
 	_plate_selected.visible = false
-	_plate_empty.visible = true
+	_plate_empty.visible = false
 	_plus_label.visible = false
+	_notch.visible = true
+	_notch.texture = notch_texture
 
 func _apply_reveal() -> void:
 	if not is_node_ready() or _cells.is_empty():
@@ -297,6 +308,7 @@ func _apply_enter() -> void:
 		rod.scale = rod_scale
 		rod.modulate.a = rod_alpha
 	_plus_label.modulate.a = rod_alpha
+	_notch.modulate.a = rod_alpha
 	var origin: Vector2 = enter_direction * enter_distance
 	for i in _cells.size():
 		var progress: float = clampf((units - cell_start_units - float(i) * cell_gap_units) / cell_duration_units, 0.0, 1.0)

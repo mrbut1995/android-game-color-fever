@@ -129,3 +129,37 @@ func test_happy_plays_three_waves_once_and_does_not_restart_on_redraw() -> void:
 	cell.set_code(BlockCodes.RED)
 	assert_false(player.is_playing(), "redraw must not replay the happy waves")
 	cell.queue_free()
+
+func test_blocks_are_taller_than_the_cell_but_empty_cells_are_not() -> void:
+	var cell: BlockCell = _make_cell()
+	cell.set_code(BlockCodes.RED)
+	var art: TextureRect = cell.get_node("%Art") as TextureRect
+	assert_almost_eq(art.offset_top, -cell.palette.body_extra_height, 0.001)
+	cell.set_code(BlockCodes.EMPTY)
+	assert_almost_eq(art.offset_top, 0.0, 0.001)
+	cell.queue_free()
+
+func test_leaving_happy_midway_resets_hop_and_squash() -> void:
+	var cell: BlockCell = _make_cell()
+	cell.set_code(BlockCodes.RED)
+	cell.set_mood(BlockCell.Mood.HAPPY)
+	_player(cell).seek(0.3, true)
+	assert_almost_eq(cell.hop, 10.0, 0.01)
+	cell.set_mood(BlockCell.Mood.NORMAL)
+	assert_almost_eq(cell.hop, 0.0, 0.001)
+	assert_almost_eq(cell.squash, 1.0, 0.001)
+	assert_eq(_player(cell).current_animation, "idle")
+	cell.queue_free()
+
+func test_happy_hop_stays_within_a_sane_range() -> void:
+	var cell: BlockCell = _make_cell()
+	cell.set_code(BlockCodes.RED)
+	cell.set_mood(BlockCell.Mood.HAPPY)
+	var player: AnimationPlayer = _player(cell)
+	var t: float = 0.0
+	while t < player.current_animation_length:
+		player.seek(t, true)
+		assert_true(cell.hop >= -0.01 and cell.hop <= 10.01, "hop out of range at %.2f" % t)
+		assert_true(cell.squash >= 0.85 and cell.squash <= 1.1, "squash out of range at %.2f" % t)
+		t += 0.05
+	cell.queue_free()

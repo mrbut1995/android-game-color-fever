@@ -14,6 +14,8 @@ class_name BlockPalette
 ## Mắt vui (^ ^) và mắt sợ (to + giọt mồ hôi) của mã 1..8, cùng thứ tự.
 @export var happy_eye_textures: Array[Texture2D] = []
 @export var scared_eye_textures: Array[Texture2D] = []
+## Khối cao hơn ô bao nhiêu px (kéo dài lên phía trên, đáy giữ nguyên); ô trống không bị ảnh hưởng.
+@export var body_extra_height: float = 2.0
 @export var board_empty: Texture2D
 @export var slot_empty: Texture2D
 @export var slot_missing: Texture2D

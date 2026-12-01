@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/objects/board/FireLaneFx.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/objects/board/FireLaneAnimationController.gd" id="2_anim"]
 [ext_resource type="Resource" path="res://data/config/block_palette.tres" id="3_palette"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/vfx/fire_particle.svg" id="4_particle"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/vfx/jelly_drop.svg" id="4_particle"]
 
 [sub_resource type="Gradient" id="Gradient_streak"]
 offsets = PackedFloat32Array(0, 0.45, 1)

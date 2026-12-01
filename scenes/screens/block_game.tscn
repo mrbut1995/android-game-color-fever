@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_ui_scene.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/screens/BlockGameScene.gd" id="2_script"]
@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/board/cross_arena.tscn" id="5_arena"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ui/bar_dock.tscn" id="6_dock"]
 [ext_resource type="Script" path="res://scripts/screens/ScreenEnterAnimationController.gd" id="7_enter"]
+[ext_resource type="PackedScene" path="res://scenes/objects/fx/ambient_bubbles.tscn" id="8_bubbles"]
+[ext_resource type="PackedScene" path="res://scenes/objects/fx/score_stamp.tscn" id="9_stamp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/fx/clear_celebration.tscn" id="10_celebration"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
 offsets = PackedFloat32Array(0, 1)
@@ -205,6 +208,8 @@ _data = {
 script = ExtResource("2_script")
 config = ExtResource("3_config")
 use_demo_state = true
+stamp_scene = ExtResource("9_stamp")
+celebration_scene = ExtResource("10_celebration")
 
 [node name="Background" type="TextureRect" parent="UI" index="0"]
 layout_mode = 1
@@ -217,11 +222,14 @@ mouse_filter = 2
 texture = SubResource("GradientTexture2D_bg")
 expand_mode = 1
 
-[node name="Hud" parent="UI" index="1" instance=ExtResource("4_hud")]
+[node name="Bubbles" parent="UI" index="1" instance=ExtResource("8_bubbles")]
+layout_mode = 1
+
+[node name="Hud" parent="UI" index="2" instance=ExtResource("4_hud")]
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="Arena" parent="UI" index="2" instance=ExtResource("5_arena")]
+[node name="Arena" parent="UI" index="3" instance=ExtResource("5_arena")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -229,13 +237,23 @@ offset_top = 208.0
 offset_right = 352.0
 offset_bottom = 552.0
 
-[node name="Dock" parent="UI" index="3" instance=ExtResource("6_dock")]
+[node name="Dock" parent="UI" index="4" instance=ExtResource("6_dock")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 52.0
 offset_top = 572.0
 offset_right = 308.0
 offset_bottom = 656.0
+
+[node name="FxLayer" type="Control" parent="UI" index="5"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="AnimationController" type="Node" parent="Controllers" index="2"]
 unique_name_in_owner = true
@@ -250,6 +268,7 @@ libraries = {
 
 [connection signal="pause_requested" from="UI/Hud" to="." method="_on_hud_pause_requested"]
 [connection signal="settings_requested" from="UI/Hud" to="." method="_on_hud_settings_requested"]
+[connection signal="fire_fx_finished" from="UI/Arena" to="." method="_on_arena_fire_fx_finished"]
 [connection signal="park_fx_finished" from="UI/Arena" to="." method="_on_arena_park_fx_finished"]
 [connection signal="park_flight_started" from="UI/Arena" to="." method="_on_arena_park_flight_started"]
 [connection signal="animation_finished" from="Controllers/AnimationController/AnimationPlayer" to="Controllers/AnimationController" method="_on_animation_player_animation_finished"]

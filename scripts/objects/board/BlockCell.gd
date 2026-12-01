@@ -73,6 +73,9 @@ var _mood: Mood = Mood.NORMAL
 var _pending_mood: Mood = Mood.NORMAL
 ## Cảm xúc đã bắt đầu phát animation (-1 = chưa): animation vui chỉ chạy lại khi đổi cảm xúc, không chạy lại mỗi lần vẽ lại ô.
 var _applied_mood: int = -1
+var _body_extra: float = 0.0
+var _ghost_extra: float = 0.0
+var _missing: bool = false
 var _pose_offset: Vector2 = Vector2.ZERO
 @onready var _ghost: TextureRect = %Ghost
 @onready var _ghost_mark: TextureRect = %GhostMark
@@ -81,6 +84,7 @@ var _pose_offset: Vector2 = Vector2.ZERO
 ## Hiển thị khối `code` (0 = ô trống).
 func set_code(code: int) -> void:
 	_code = code
+	_missing = false
 	if code == BlockCodes.EMPTY:
 		_art.texture = palette.slot_empty if is_slot_cell else palette.board_empty
 		_show_face(false)
@@ -96,6 +100,7 @@ func set_code(code: int) -> void:
 ## Ô của Slot chưa có thanh: khung nét đứt.
 func set_missing() -> void:
 	_code = BlockCodes.EMPTY
+	_missing = true
 	_art.texture = palette.slot_missing
 	_show_face(false)
 
@@ -115,7 +120,7 @@ func get_mood() -> Mood:
 ## Tư thế khi xuất hiện: lệch hình (Art/Ghost, không đụng vị trí do Container quản lý), co giãn quanh tâm và độ mờ của cả ô.
 func set_enter_pose(offset: Vector2, pose_scale: Vector2, alpha: float) -> void:
 	_pose_offset = offset
-	_ghost.position = offset
+	_ghost.position = offset + Vector2(0.0, -_ghost_extra)
 	_apply_pose()
 	pivot_offset = size * HALF
 	scale = pose_scale
@@ -126,6 +131,7 @@ func set_enter_pose(offset: Vector2, pose_scale: Vector2, alpha: float) -> void:
 func set_ghost(kind: GhostMap.Kind, color_code: int) -> void:
 	_ghost.visible = false
 	_ghost_mark.visible = false
+	_ghost_extra = 0.0
 	_react_to_ghost(kind)
 	match kind:
 		GhostMap.Kind.LANDING:
@@ -151,11 +157,20 @@ func _react_to_ghost(kind: GhostMap.Kind) -> void:
 ## Có mắt thì bật lớp mắt + animation theo cảm xúc; không có thì tắt và về tư thế gốc.
 func _show_face(has_eyes: bool) -> void:
 	_eye_rig.visible = has_eyes
+	_layout_body(has_eyes)
 	if has_eyes:
 		_refresh_face()
 	else:
 		_applied_mood = -1
 		_anim.stop_idle()
+
+## Khối cao hơn ô (kéo lên trên); ô trống giữ đúng kích thước ô.
+func _layout_body(has_body: bool) -> void:
+	_body_extra = palette.body_extra_height if has_body else 0.0
+	_art.offset_top = -_body_extra
+	_eye_rig.offset_top = -_body_extra
+	_on_resized()
+	_apply_pose()
 
 func _refresh_face() -> void:
 	if _code == BlockCodes.EMPTY or not _eye_rig.visible:
@@ -180,8 +195,9 @@ func _apply_pose() -> void:
 	var body_y: float = squash * breathe
 	var squash_scale: Vector2 = Vector2(1.0 + (1.0 - squash) * HALF, body_y)
 	var offset: Vector2 = _pose_offset + Vector2(shake, -hop)
-	_art.position = offset
-	_eye_rig.position = offset
+	var body_offset: Vector2 = offset + Vector2(0.0, -_body_extra)
+	_art.position = body_offset
+	_eye_rig.position = body_offset
 	_art.scale = squash_scale
 	_eye_rig.scale = squash_scale
 	_eyes.scale = Vector2(1.0, blink)
@@ -201,16 +217,20 @@ func _on_mood_timer_timeout() -> void:
 func _on_resized() -> void:
 	if not is_node_ready():
 		return
-	var bottom: Vector2 = Vector2(size.x * HALF, size.y)
+	var body_size: Vector2 = Vector2(size.x, size.y + _body_extra)
+	var bottom: Vector2 = Vector2(body_size.x * HALF, body_size.y)
 	_art.pivot_offset = bottom
 	_eye_rig.pivot_offset = bottom
-	_eyes.pivot_offset = size * HALF
+	_eyes.pivot_offset = body_size * HALF
 	for node in [_art, _eyes]:
 		var mat: ShaderMaterial = (node as TextureRect).material as ShaderMaterial
 		if mat != null:
 			mat.set_shader_parameter("span", size.x)
 
 func _show_ghost_block(color_code: int, alpha: float, kind: GhostMap.Kind) -> void:
+	_ghost_extra = palette.body_extra_height
+	_ghost.offset_top = -_ghost_extra
+	_ghost.position = _pose_offset + Vector2(0.0, -_ghost_extra)
 	_ghost.texture = palette.texture_for(color_code)
 	_ghost.modulate = Color(1.0, 1.0, 1.0, alpha)
 	_ghost.visible = true

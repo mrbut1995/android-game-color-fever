@@ -78,3 +78,4 @@ body_textures = Array[Texture2D]([ExtResource("31_b1"), ExtResource("32_b2"), Ex
 eye_textures = Array[Texture2D]([ExtResource("41_e1"), ExtResource("42_e2"), ExtResource("43_e3"), ExtResource("44_e4"), ExtResource("45_e5"), ExtResource("46_e6"), ExtResource("47_e7"), ExtResource("48_e8")])
 happy_eye_textures = Array[Texture2D]([ExtResource("51_h1"), ExtResource("52_h2"), ExtResource("53_h3"), ExtResource("54_h4"), ExtResource("55_h5"), ExtResource("56_h6"), ExtResource("57_h7"), ExtResource("58_h8")])
 scared_eye_textures = Array[Texture2D]([ExtResource("61_s1"), ExtResource("62_s2"), ExtResource("63_s3"), ExtResource("64_s4"), ExtResource("65_s5"), ExtResource("66_s6"), ExtResource("67_s7"), ExtResource("68_s8")])
+body_extra_height = 2.0

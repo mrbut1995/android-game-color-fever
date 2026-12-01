@@ -49,7 +49,7 @@ Trình tự khi đặt Incoming Bar vào Slot trống:
 
 ## Slot rảnh
 
-Slot không có thanh (mockup CA) = 5 khung ô nét đứt (`BlockCell.set_missing`) + thanh nét đứt mảnh xuyên qua (9-patch SVG `ui/slot_empty_rod_h/v.svg`) + dấu + ở giữa. Hai node `PlateEmpty` (ngang) và `PlateEmptyV` (dọc) cùng tồn tại, `vertical` quyết định node dùng.
+Slot không có thanh: xem mục BAR-H bên dưới (thẻ + 5 ô trống thật; thay cho mockup CA nét đứt cũ).
 
 ## Kéo bar + Ghost Preview (mockup KD + NA + PA)
 
@@ -92,8 +92,20 @@ Mỗi nấc xoay (`GestureTracker.rotated` → `GameActions.rotate`) `CrossArena
 - 8 block đã đổi thành nhân vật jelly mắt hạt đậu, không miệng, không bong bóng: `blocks/block_N.svg` (88x88, viewBox 44).
 - Trạng thái hư hại (vết nứt, thân bị ép méo, một mắt nheo): `blocks/block_N_dmg.svg`, nằm trong `BlockPalette.damaged_textures`, lấy bằng `damaged_texture_for(code)`.
 - `FireLaneFx` dùng bản hư hại cho khối đích của hiệu ứng `LaneFx.Kind.DESTROY`.
-- Idle (mockup IDLE-C, "thở + liếc mắt"): `BlockCell` ghép `block_N_body.svg` + lớp mắt `block_N_eyes.svg`. Animation `idle` (18s, lặp, lệch pha ngẫu nhiên mỗi ô): đỉnh nghiêng ±1.8° (`lean`, shader `block_sway.gdshader`, đáy đứng yên) + phồng/xẹp nhẹ 2.5% (`breathe`) mỗi 4.5s; mắt liếc trái rồi phải (`glance`, ±5.9% bề rộng ô) CHỈ MỘT lần mỗi 18s (đứng yên 13.5s đầu); chớp mắt (`blink`) 2 lần mỗi 18s, khép/mở ~0.36s. Ô trống/ô thiếu thanh tắt mắt + dừng animation.
-- Cảm xúc (`BlockCell.set_mood`, `Mood.NORMAL/HAPPY/SCARED`): HAPPY (mockup HAPPY-C) = mắt `^ ^` + animation `happy` (4.1s, không lặp): 3 đợt nhảy thấp 3px (`hop`/`squash`) cách nhau 1.8s, giữa các đợt đứng yên, sau đó giữ mặt cười đứng yên; animation chỉ chạy lại khi đổi cảm xúc; SCARED = mắt to + giọt mồ hôi + animation `scared` rung nhẹ (`shake`). Mắt lấy từ `BlockPalette.happy_eyes_texture_for/scared_eyes_texture_for`.
+- Idle (mockup IDLE-C, "thở + liếc mắt"): `BlockCell` ghép `block_N_body.svg` + lớp mắt `block_N_eyes.svg`. Animation `idle` (18s, lặp, lệch pha ngẫu nhiên mỗi ô): đỉnh nghiêng ±1.8° (`lean`, shader `block_sway.gdshader`, đáy đứng yên) + phồng/xẹp nhẹ 2.5% (`breathe`) mỗi 4.5s; mắt liếc trái rồi phải (`glance`, ±5.9% bề rộng ô) CHỈ MỘT lần mỗi 18s: mắt nhìn thẳng suốt 14s đầu, rồi liếc NHANH (0.15s mỗi chuyển, giữ 0.65s); chớp mắt (`blink`) 2 lần mỗi 18s, khép/mở ~0.36s. Ô trống/ô thiếu thanh tắt mắt + dừng animation.
+- Cảm xúc (`BlockCell.set_mood`, `Mood.NORMAL/HAPPY/SCARED`): HAPPY (mockup HAPPY-C) = mắt `^ ^` + animation `happy` (4.32s, không lặp): 3 đợt nhảy 10px kiểu FX-4 (`hop`/`squash`, nội suy tuyến tính + easing, KHÔNG dùng cubic vì vọt quá làm block méo) cách nhau 1.8s, giữa các đợt đứng yên, sau đó giữ mặt cười đứng yên; animation chỉ chạy lại khi đổi cảm xúc; SCARED = mắt to + giọt mồ hôi + animation `scared` rung nhẹ (`shake`). Mắt lấy từ `BlockPalette.happy_eyes_texture_for/scared_eyes_texture_for`.
 - Chọn thanh ở Slot (`BorderSlot.set_selected`): các khối của thanh chuyển HAPPY lần lượt theo thứ tự ô, cách nhau `happy_stagger` (0.12s), tạo sóng nhảy từ trái sang phải; bỏ chọn thì về NORMAL.
 - Ghost Preview: ô board có Kind.DESTROY (khối có thể nổ) chuyển SCARED, không phủ khối ma lên (chỉ giữ viền + vết nứt); hết preview thì về NORMAL.
 - Hư hại chỉ hiện SAU va chạm: `FireLaneFx.hurt` (0 -> 1 ở 0.4s, đúng lúc viên bắn chạm khối đích trong run_destroy/run_blocked/run_strip) đổi khối đích sang ảnh hư hại, rồi mới chạy tiếp animation vỡ/ép dẹt/đổi màu.
+
+## Slot bar kiểu BAR-H (thẻ mũi tên) + block cao hơn
+- Mỗi Slot là một thẻ trắng bo tròn (`Plate`, viền hồng nhạt 2px) phủ cả hàng ô, nhô ra `card_padding` = 4dp mỗi phía, kèm một mũi nhọn (`Notch`, `ui/bar_notch.svg`) ở giữa cạnh quay về Board (hướng = ngược `enter_direction`, tự xoay cho 4 phía). Chọn thanh: thẻ chuyển hồng (`PlateSelected`: nền #FFD3E3, viền #FF6FA3 3px) và mũi nhọn đổi sang `bar_notch_selected.svg`, đồng thời các khối chuyển HAPPY.
+- Slot không có thanh = thẻ thường + 5 ô trống thật (cùng `slot_empty` như ô trống trong thanh), không nét đứt, không dấu +. Các node `PlateEmpty`, `PlateEmptyV`, `PlusLabel` còn trong scene nhưng luôn ẩn.
+- Thẻ và mũi nhọn đi theo animation Enter (thẻ nở ra theo trục, mũi nhọn mờ dần), kéo bar (mờ đi) như thanh cũ.
+- Đã bỏ kiểu gối đệm (BAR-3): gối của ô sau từng đè lên khối của ô trước.
+- Block cao hơn ô: `BlockPalette.body_extra_height` (2px; khe dọc giữa các hàng là 3px nên 4px làm các hàng chạm nhau). Thân + mắt kéo lên phía trên, đáy giữ nguyên nên lưới 44px không đổi; `FireLaneFx` (khối bay, khối đích, khối kết quả), `ParkLaneFx` và khối ma của Ghost Preview dùng cùng giá trị để khớp. Ô trống không bị ảnh hưởng.
+
+## Khử răng cưa
+- `project.godot`: `rendering/anti_aliasing/quality/msaa_2d = 2` (4x) làm mịn mép sprite khi block xoay/nghiêng/co giãn lúc idle; `default_texture_filter = 3` (Linear Mipmap); `[importer_defaults] texture` bật `mipmaps/generate` và `svg/scale = 2.0` (SVG nạp ở độ phân giải gấp đôi, thu nhỏ bằng mipmap nên nét hơn trên màn hình mật độ cao). Cần chạy lại import (`godot --headless --path . --import`).
+
+- Đổi cảm xúc giữa chừng: `BlockCellAnimationController` luôn chạy RESET trước animation mới, nên hop/squash/shake không bị kẹt lại làm block lệch. Mắt không còn chấm sáng.

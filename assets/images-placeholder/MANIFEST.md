@@ -77,7 +77,9 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | ui/icon_replay.svg | scenes/objects/ui/popups/game_over_popup.tscn PlayAgainButton icon | 30x30 | center | 1 | placeholder | - |
 | ui/icon_home.svg | scenes/objects/ui/popups/game_over_popup.tscn HomeButton icon | 26x26 | center | 1 | placeholder | - |
 | ui/icon_share.svg | scenes/objects/ui/popups/game_over_popup.tscn ShareButton icon | 24x24 | center | 1 | placeholder | - |
-| vfx/fire_particle.svg | scenes/objects/board/fire_lane_fx.tscn Particles | 16x16 | center | 1 | placeholder | - |
+| vfx/fire_particle.svg | scenes/objects/board/park_lane_fx.tscn Particles | 16x16 | center | 1 | placeholder | - |
+| ui/bar_notch.svg | scenes/objects/board/border_slot.tscn Notch (mũi nhọn của thẻ thanh, hướng về board) | 24x11 (viewBox) | top-left | 1 | placeholder | - |
+| ui/bar_notch_selected.svg | scenes/objects/board/border_slot.tscn BorderSlot.notch_selected_texture (khi chọn) | 24x11 (viewBox) | top-left | 1 | placeholder | - |
 | ui/slot_empty_rod_h.svg | scenes/objects/board/border_slot.tscn PlateEmpty texture (9-patch, tile) | 20x8 | top-left | 1 | placeholder | - |
 | ui/slot_empty_rod_v.svg | scenes/objects/board/border_slot.tscn PlateEmptyV texture (9-patch, tile) | 8x20 | top-left | 1 | placeholder | - |
 | blocks/ghost_blocked.svg | BlockCell Blocked (khối bắn bị chặn: nền đỏ + ký hiệu cấm) | 44x44 | top-left | 1 | placeholder | - |
@@ -88,3 +90,5 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | ui/icon_sound_off.svg | PausePopup SoundButton icon (tắt) | 28x28 | center | 1 | placeholder | - |
 | ui/icon_haptic_on.svg | PausePopup HapticButton icon (bật) | 28x28 | center | 1 | placeholder | - |
 | ui/icon_haptic_off.svg | PausePopup HapticButton icon (tắt) | 28x28 | center | 1 | placeholder | - |
+| vfx/jelly_drop.svg | scenes/objects/board/fire_lane_fx.tscn Particles (FX-1 A giọt jelly) | 32x32 (viewBox 16) | center | 1 | placeholder | - |
+| vfx/bubble.svg | scenes/objects/board/ambient_bubbles.tscn Bubbles texture (FX-3 A) | 64x64 (viewBox 32) | center | 1 | placeholder | - |

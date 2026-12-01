@@ -139,3 +139,44 @@ func test_slot_without_bar_ignores_rotate() -> void:
 	slot.play_rotate(1)
 	assert_almost_eq(slot.rotate_progress, 1.0)
 	slot.free()
+
+
+func test_empty_slot_shows_card_notch_and_five_empty_cells() -> void:
+	var slot_node: Node = await _spawn("res://scenes/objects/board/border_slot.tscn")
+	var slot: BorderSlot = slot_node as BorderSlot
+	slot.show_empty()
+	assert_true((slot.get_node("%Plate") as Control).visible)
+	assert_false((slot.get_node("%PlateSelected") as Control).visible)
+	assert_false((slot.get_node("%PlateEmpty") as Control).visible)
+	assert_false((slot.get_node("%PlateEmptyV") as Control).visible)
+	assert_false((slot.get_node("%PlusLabel") as Control).visible)
+	var notch: TextureRect = slot.get_node("%Notch") as TextureRect
+	assert_true(notch.visible)
+	assert_eq(notch.texture, slot.notch_texture)
+	for i in BoardSpec.BAR_SIZE:
+		var art: TextureRect = slot.cell_at(i).get_node("%Art") as TextureRect
+		assert_eq(art.texture, slot.cell_at(i).palette.slot_empty, "cell %d is a real empty cell" % i)
+	slot.free()
+
+func test_selecting_a_bar_turns_card_and_notch_pink() -> void:
+	var slot_node: Node = await _spawn("res://scenes/objects/board/border_slot.tscn")
+	var slot: BorderSlot = slot_node as BorderSlot
+	slot.show_bar(PackedInt32Array([1, 2, 4, 6, 7]))
+	slot.set_selected(true)
+	assert_true((slot.get_node("%PlateSelected") as Control).visible)
+	assert_eq((slot.get_node("%Notch") as TextureRect).texture, slot.notch_selected_texture)
+	slot.set_selected(false)
+	assert_false((slot.get_node("%PlateSelected") as Control).visible)
+	assert_eq((slot.get_node("%Notch") as TextureRect).texture, slot.notch_texture)
+	slot.free()
+
+func test_notch_faces_the_board_on_every_side() -> void:
+	var cases: Array = [[Vector2.UP, 0.0], [Vector2.DOWN, PI], [Vector2.RIGHT, PI / 2.0], [Vector2.LEFT, -PI / 2.0]]
+	for entry in cases:
+		var slot_node: Node = await _spawn("res://scenes/objects/board/border_slot.tscn")
+		var slot: BorderSlot = slot_node as BorderSlot
+		slot.enter_direction = entry[0]
+		slot._layout_notch()
+		var notch: TextureRect = slot.get_node("%Notch") as TextureRect
+		assert_almost_eq(wrapf(notch.rotation, -PI, PI), wrapf(float(entry[1]), -PI, PI), 0.01, "enter %s" % str(entry[0]))
+		slot.free()

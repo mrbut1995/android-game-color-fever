@@ -85,6 +85,7 @@ func setup(code: int, start: Vector2, stop: Vector2, cell_size: Vector2) -> void
 	_streak.modulate = Color(tint.r, tint.g, tint.b, _streak.modulate.a)
 	_ring.modulate = Color(ring_color.r, ring_color.g, ring_color.b, _ring.modulate.a)
 	_flier.size = cell_size
+	_art.offset_top = -palette.body_extra_height
 	_flier.pivot_offset = cell_size * HALF
 	_ring.size = cell_size
 	_ring.pivot_offset = cell_size * HALF

@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/board/BorderSlot.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="2_cell"]
@@ -7,27 +7,33 @@
 [ext_resource type="Resource" path="res://data/config/enter/enter_slot_cell.tres" id="7_cellp"]
 [ext_resource type="Resource" path="res://data/config/enter/rotate_slot.tres" id="8_rotp"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/slot_empty_rod_h.svg" id="4_rod_h"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/bar_notch.svg" id="9_notch"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/bar_notch_selected.svg" id="10_notchs"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/slot_empty_rod_v.svg" id="5_rod_v"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plate"]
-bg_color = Color(0.9216, 0.7882, 0.8588, 1)
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.851, 0.6627, 0.7608, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+border_color = Color(0.9412, 0.7725, 0.8471, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_selected"]
-bg_color = Color(0.8784, 0.2706, 0.4824, 1)
+bg_color = Color(1, 0.8275, 0.8902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.7216, 0.1882, 0.3686, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-shadow_color = Color(0.8784, 0.2706, 0.4824, 0.2)
-shadow_size = 4
+border_color = Color(1, 0.4353, 0.6392, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [sub_resource type="Animation" id="Animation_reset"]
 resource_name = "RESET"
@@ -171,6 +177,8 @@ cell_scene = ExtResource("2_cell")
 rod_profile = ExtResource("6_rodp")
 cell_profile = ExtResource("7_cellp")
 rotate_profile = ExtResource("8_rotp")
+notch_texture = ExtResource("9_notch")
+notch_selected_texture = ExtResource("10_notchs")
 
 [node name="Plate" type="Panel" parent="."]
 unique_name_in_owner = true
@@ -224,6 +232,15 @@ texture = ExtResource("5_rod_v")
 patch_margin_top = 4
 patch_margin_bottom = 4
 axis_stretch_vertical = 2
+
+[node name="Notch" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 11.0
+mouse_filter = 2
+texture = ExtResource("9_notch")
+expand_mode = 1
 
 [node name="Cells" type="BoxContainer" parent="."]
 unique_name_in_owner = true
@@ -290,3 +307,4 @@ libraries = {
 
 [connection signal="animation_finished" from="AnimationController/AnimationPlayer" to="AnimationController" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="AnimationController" to="." method="_on_animation_controller_animation_finished"]
+[connection signal="resized" from="." to="." method="_on_resized"]

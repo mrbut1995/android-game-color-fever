@@ -17,20 +17,26 @@ func _required_animations() -> Array[StringName]:
 func play_idle(phase: float) -> void:
 	if _is_running(ANIM_IDLE):
 		return
-	_play(ANIM_IDLE)
+	_start(ANIM_IDLE)
 	_player.seek(phase * _player.current_animation_length, true)
 
 ## Nhảy thấp lặp lại (mắt vui do BlockCell đổi).
 func play_happy() -> void:
 	if _is_running(ANIM_HAPPY):
 		return
-	_play(ANIM_HAPPY)
+	_start(ANIM_HAPPY)
 
 ## Rung nhẹ liên tục (sắp nổ).
 func play_scared() -> void:
 	if _is_running(ANIM_SCARED):
 		return
-	_play(ANIM_SCARED)
+	_start(ANIM_SCARED)
+
+## Về tư thế gốc trước khi chạy animation mới: tránh hop/squash/shake còn kẹt lại làm block lệch khi đổi trạng thái giữa chừng.
+func _start(animation_name: StringName) -> void:
+	_player.play(ANIM_RESET)
+	_player.advance(0.0)
+	_play(animation_name)
 
 func stop_idle() -> void:
 	_player.stop()

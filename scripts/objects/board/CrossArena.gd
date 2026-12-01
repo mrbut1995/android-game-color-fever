@@ -5,7 +5,7 @@ class_name CrossArena
 ##
 ## Scene contract
 ## Exports:  cell_scene (BlockCell), fire_fx_scene (FireLaneFx), park_fx_scene (ParkLaneFx), lane_stagger_sec, park_stagger_sec, palette, ghost_lane_*, enter_* + enter_progress (AnimationPlayer điều khiển)
-## Emits:    (none)
+## Emits:    park_flight_started, park_fx_finished, fire_fx_finished
 ## Handlers wired in scene: _on_slot_empty_cells_shown
 ## Subscribes in code (EventBus/Model): GameState.board_changed, GameState.slots_changed, GameActions.rejected / fire_started, FireLaneFx.finished, GestureTracker.*
 
@@ -13,6 +13,8 @@ class_name CrossArena
 signal park_flight_started
 ## Animation Park xong (hoặc bị huỷ): Dock hiện Incoming Bar mới.
 signal park_fx_finished
+## Animation bắn xong (khối đã va chạm, board đã cập nhật).
+signal fire_fx_finished
 
 @export var cell_scene: PackedScene
 ## Animation bắn một làn (khối bay + va chạm).
@@ -317,9 +319,12 @@ func _on_lane_fx_finished() -> void:
 		_end_fx()
 
 func _end_fx() -> void:
+	var was_fire: bool = _fx_active and not _fx_is_park
 	_clear_fx()
 	if _state != null:
 		_refresh()
+	if was_fire:
+		fire_fx_finished.emit()
 
 func _clear_fx() -> void:
 	var was_park: bool = _fx_is_park

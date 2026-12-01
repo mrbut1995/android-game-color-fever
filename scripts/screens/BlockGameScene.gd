@@ -3,33 +3,48 @@ class_name BlockGameScene
 ## Màn chơi Block Color: HUD + CrossArena + BarDock, vào màn bằng animation JA. Chạy ván thật: cử chỉ cảm ứng → GameActions → GameState. Game Over tạm dùng hộp thoại xác nhận.
 ##
 ## Scene contract
-## Exports:  config (GameConfig), use_demo_state (ván mẫu của mockup để duyệt giao diện), seed_value (0 = ngẫu nhiên)
+## Exports:  config (GameConfig), use_demo_state (ván mẫu của mockup để duyệt giao diện), seed_value (0 = ngẫu nhiên), stamp_scene (ScoreStamp), celebration_scene (ClearCelebration)
 ## Emits:    (none)
-## Handlers wired in scene: _on_hud_pause_requested, _on_hud_settings_requested, _on_arena_park_flight_started, _on_arena_park_fx_finished, _on_enter_controller_animation_finished
-## Subscribes in code (EventBus/Model): GameActions.game_over / park_started, PopupManager.show_revive / show_game_over
+## Handlers wired in scene: _on_hud_pause_requested, _on_hud_settings_requested, _on_arena_park_flight_started, _on_arena_park_fx_finished, _on_arena_fire_fx_finished, _on_enter_controller_animation_finished
+## Subscribes in code (EventBus/Model): GameActions.game_over / park_started / fired, ScoreStamp.shaken, PopupManager.show_revive / show_game_over
+
+## Điểm giữa theo tỉ lệ kích thước.
+const HALF: float = 0.5
+## Pháo giấy nổ cao hơn tâm board bao nhiêu phần chiều cao.
+const CELEBRATION_LIFT: float = 0.3
 
 @export var config: GameConfig
 ## Bắt đầu bằng ván mẫu AG thay vì ván mới (chỉ để duyệt giao diện).
 @export var use_demo_state: bool = false
 ## Seed ngẫu nhiên cố định cho debug, 0 = ngẫu nhiên.
 @export var seed_value: int = 0
+## Điểm "+N" đóng dấu sau mỗi cú bắn ăn điểm (FX-2 C).
+@export var stamp_scene: PackedScene
+## Ăn mừng khi dọn hàng (FX-4 A).
+@export var celebration_scene: PackedScene
 
 @onready var _hud: GameHud = %Hud
 @onready var _arena: CrossArena = %Arena
 @onready var _dock: BarDock = %Dock
 @onready var _enter: ScreenEnterAnimationController = %AnimationController
+@onready var _fx_layer: Control = %FxLayer
 
 var _state: GameState
 var _actions: GameActions
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## Đang chạy animation vào màn (JA): chưa nhận cử chỉ, đồng hồ chưa chạy.
 var _entering: bool = false
+## Điểm và hàng dọn của cú bắn vừa rồi, chờ animation bắn xong mới hiện hiệu ứng.
+var _pending_gained: int = 0
+var _pending_cleared: bool = false
+var _arena_home: Vector2 = Vector2.ZERO
 
 func _on_scene_ready() -> void:
 	if seed_value != 0:
 		_rng.seed = seed_value
 	else:
 		_rng.randomize()
+	_arena_home = _arena.position
 	SaveManager.load_profile()
 	_start_run()
 
@@ -38,6 +53,9 @@ func _start_run() -> void:
 	_actions = GameActions.new(_state, _rng)
 	_actions.game_over.connect(_on_actions_game_over)  # code-connect: model
 	_actions.park_started.connect(_on_actions_park_started)  # code-connect: model
+	_actions.fired.connect(_on_actions_fired)  # code-connect: model
+	_pending_gained = 0
+	_pending_cleared = false
 	_hud.bind(_state)
 	_arena.bind(_state, _actions)
 	_dock.bind(_state)
@@ -101,3 +119,27 @@ func _on_arena_park_flight_started() -> void:
 
 func _on_arena_park_fx_finished() -> void:
 	_dock.release()
+
+func _on_actions_fired(_side: int, _result: FireResult, line: LineClearResult, gained: int) -> void:
+	_pending_gained = gained
+	_pending_cleared = line.lines > 0
+
+## Khối đã va chạm xong: điểm đóng dấu giữa board, dọn hàng thì thêm pháo giấy.
+func _on_arena_fire_fx_finished() -> void:
+	var centre: Vector2 = _fx_layer.get_global_transform().affine_inverse() * (_arena.global_position + _arena.size * HALF)
+	if _pending_cleared and celebration_scene != null:
+		var celebration: ClearCelebration = celebration_scene.instantiate() as ClearCelebration
+		_fx_layer.add_child(celebration)
+		celebration.position = centre + Vector2(0.0, -_arena.size.y * CELEBRATION_LIFT)
+		celebration.play()
+	if _pending_gained > 0 and stamp_scene != null:
+		var stamp: ScoreStamp = stamp_scene.instantiate() as ScoreStamp
+		_fx_layer.add_child(stamp)
+		stamp.position = centre
+		stamp.shaken.connect(_on_stamp_shaken)  # code-connect: runtime
+		stamp.show_score(_pending_gained)
+	_pending_gained = 0
+	_pending_cleared = false
+
+func _on_stamp_shaken(offset: Vector2) -> void:
+	_arena.position = _arena_home + offset
