@@ -51,8 +51,24 @@ func test_palette_has_body_and_eyes_for_every_block() -> void:
 	assert_null(palette.body_texture_for(BlockCodes.EMPTY))
 	assert_null(palette.eyes_texture_for(BlockCodes.EMPTY))
 
-func test_palette_has_happy_and_scared_eyes_for_every_block() -> void:
+func test_palette_has_face_layers_for_every_block() -> void:
 	var palette: BlockPalette = load(PALETTE_PATH) as BlockPalette
 	for code in range(BlockCodes.RED, BlockCodes.BLACK + 1):
-		assert_not_null(palette.happy_eyes_texture_for(code), "happy eyes for code %d" % code)
-		assert_not_null(palette.scared_eyes_texture_for(code), "scared eyes for code %d" % code)
+		assert_not_null(palette.face_texture_for(code), "face for code %d" % code)
+		assert_not_null(palette.happy_face_texture_for(code), "happy face for code %d" % code)
+		assert_not_null(palette.scared_face_texture_for(code), "scared face for code %d" % code)
+	assert_null(palette.face_texture_for(BlockCodes.EMPTY))
+	assert_null(palette.happy_face_texture_for(BlockCodes.EMPTY))
+	assert_null(palette.scared_face_texture_for(BlockCodes.EMPTY))
+
+func test_block_layers_share_one_square_viewbox() -> void:
+	var palette: BlockPalette = load(PALETTE_PATH) as BlockPalette
+	var size: Vector2 = palette.texture_for(BlockCodes.RED).get_size()
+	assert_eq(size.x, size.y, "block texture must be square to fit the cell")
+	for code in range(BlockCodes.RED, BlockCodes.BLACK + 1):
+		assert_eq(palette.body_texture_for(code).get_size(), size)
+		assert_eq(palette.face_texture_for(code).get_size(), size)
+		assert_eq(palette.happy_face_texture_for(code).get_size(), size)
+		assert_eq(palette.scared_face_texture_for(code).get_size(), size)
+		assert_eq(palette.eyes_texture_for(code).get_size(), size)
+		assert_eq(palette.damaged_texture_for(code).get_size(), size)

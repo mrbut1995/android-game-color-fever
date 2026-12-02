@@ -8,14 +8,15 @@ class_name BlockPalette
 @export var block_colors: Array[Color] = []
 ## Texture hư hại (nứt, méo, một mắt nheo) của mã 1..8, cùng thứ tự: dùng cho khối đích bị phá.
 @export var damaged_textures: Array[Texture2D] = []
-## Thân block không mắt và lớp mắt riêng của mã 1..8, cùng thứ tự: BlockCell ghép lại để chớp mắt và rung jelly.
+## Các lớp của mã 1..8, cùng thứ tự, chung một viewBox vuông để xếp khít trong ô (BlockCell ghép lại để chớp mắt, liếc và nghiêng đầu):
+## thân (không mặt), mắt chấm riêng (chớp/liếc), mặt bình thường (lông mày + miệng), mặt vui đầy đủ, mặt sợ đầy đủ (có giọt mồ hôi).
 @export var body_textures: Array[Texture2D] = []
 @export var eye_textures: Array[Texture2D] = []
-## Mắt vui (^ ^) và mắt sợ (to + giọt mồ hôi) của mã 1..8, cùng thứ tự.
-@export var happy_eye_textures: Array[Texture2D] = []
-@export var scared_eye_textures: Array[Texture2D] = []
+@export var face_textures: Array[Texture2D] = []
+@export var happy_face_textures: Array[Texture2D] = []
+@export var scared_face_textures: Array[Texture2D] = []
 ## Khối cao hơn ô bao nhiêu px (kéo dài lên phía trên, đáy giữ nguyên); ô trống không bị ảnh hưởng.
-@export var body_extra_height: float = 2.0
+@export var body_extra_height: float = 0.0
 @export var board_empty: Texture2D
 @export var slot_empty: Texture2D
 @export var slot_missing: Texture2D
@@ -49,15 +50,20 @@ func eyes_texture_for(code: int) -> Texture2D:
 		return null
 	return eye_textures[code - 1]
 
-func happy_eyes_texture_for(code: int) -> Texture2D:
-	if code < BlockCodes.RED or code > BlockCodes.BLACK or happy_eye_textures.size() < BlockCodes.BLACK:
+func face_texture_for(code: int) -> Texture2D:
+	if code < BlockCodes.RED or code > BlockCodes.BLACK or face_textures.size() < BlockCodes.BLACK:
 		return null
-	return happy_eye_textures[code - 1]
+	return face_textures[code - 1]
 
-func scared_eyes_texture_for(code: int) -> Texture2D:
-	if code < BlockCodes.RED or code > BlockCodes.BLACK or scared_eye_textures.size() < BlockCodes.BLACK:
+func happy_face_texture_for(code: int) -> Texture2D:
+	if code < BlockCodes.RED or code > BlockCodes.BLACK or happy_face_textures.size() < BlockCodes.BLACK:
 		return null
-	return scared_eye_textures[code - 1]
+	return happy_face_textures[code - 1]
+
+func scared_face_texture_for(code: int) -> Texture2D:
+	if code < BlockCodes.RED or code > BlockCodes.BLACK or scared_face_textures.size() < BlockCodes.BLACK:
+		return null
+	return scared_face_textures[code - 1]
 
 func color_for(code: int) -> Color:
 	if code < BlockCodes.RED or code > BlockCodes.BLACK:

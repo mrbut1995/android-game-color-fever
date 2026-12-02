@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BlockPalette" load_steps=59 format=3]
+[gd_resource type="Resource" script_class="BlockPalette" load_steps=67 format=3]
 
 [ext_resource type="Script" path="res://scripts/models/definitions/BlockPalette.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1.svg" id="2_b1"]
@@ -42,22 +42,30 @@
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6_eyes.svg" id="46_e6"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7_eyes.svg" id="47_e7"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8_eyes.svg" id="48_e8"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1_eyes_happy.svg" id="51_h1"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_2_eyes_happy.svg" id="52_h2"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_3_eyes_happy.svg" id="53_h3"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_4_eyes_happy.svg" id="54_h4"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_5_eyes_happy.svg" id="55_h5"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6_eyes_happy.svg" id="56_h6"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7_eyes_happy.svg" id="57_h7"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8_eyes_happy.svg" id="58_h8"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1_eyes_scared.svg" id="61_s1"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_2_eyes_scared.svg" id="62_s2"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_3_eyes_scared.svg" id="63_s3"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_4_eyes_scared.svg" id="64_s4"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_5_eyes_scared.svg" id="65_s5"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6_eyes_scared.svg" id="66_s6"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7_eyes_scared.svg" id="67_s7"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8_eyes_scared.svg" id="68_s8"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1_face.svg" id="71_f1"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_2_face.svg" id="72_f2"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_3_face.svg" id="73_f3"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_4_face.svg" id="74_f4"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_5_face.svg" id="75_f5"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6_face.svg" id="76_f6"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7_face.svg" id="77_f7"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8_face.svg" id="78_f8"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1_face_happy.svg" id="81_h1"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_2_face_happy.svg" id="82_h2"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_3_face_happy.svg" id="83_h3"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_4_face_happy.svg" id="84_h4"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_5_face_happy.svg" id="85_h5"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6_face_happy.svg" id="86_h6"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7_face_happy.svg" id="87_h7"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8_face_happy.svg" id="88_h8"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1_face_scared.svg" id="91_s1"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_2_face_scared.svg" id="92_s2"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_3_face_scared.svg" id="93_s3"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_4_face_scared.svg" id="94_s4"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_5_face_scared.svg" id="95_s5"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6_face_scared.svg" id="96_s6"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7_face_scared.svg" id="97_s7"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8_face_scared.svg" id="98_s8"]
 
 [resource]
 script = ExtResource("1_script")
@@ -76,6 +84,7 @@ path_colors = Array[Color]([Color(1, 0.3608, 0.4784, 1), Color(0.3098, 0.6392, 1
 damaged_textures = Array[Texture2D]([ExtResource("21_d1"), ExtResource("22_d2"), ExtResource("23_d3"), ExtResource("24_d4"), ExtResource("25_d5"), ExtResource("26_d6"), ExtResource("27_d7"), ExtResource("28_d8")])
 body_textures = Array[Texture2D]([ExtResource("31_b1"), ExtResource("32_b2"), ExtResource("33_b3"), ExtResource("34_b4"), ExtResource("35_b5"), ExtResource("36_b6"), ExtResource("37_b7"), ExtResource("38_b8")])
 eye_textures = Array[Texture2D]([ExtResource("41_e1"), ExtResource("42_e2"), ExtResource("43_e3"), ExtResource("44_e4"), ExtResource("45_e5"), ExtResource("46_e6"), ExtResource("47_e7"), ExtResource("48_e8")])
-happy_eye_textures = Array[Texture2D]([ExtResource("51_h1"), ExtResource("52_h2"), ExtResource("53_h3"), ExtResource("54_h4"), ExtResource("55_h5"), ExtResource("56_h6"), ExtResource("57_h7"), ExtResource("58_h8")])
-scared_eye_textures = Array[Texture2D]([ExtResource("61_s1"), ExtResource("62_s2"), ExtResource("63_s3"), ExtResource("64_s4"), ExtResource("65_s5"), ExtResource("66_s6"), ExtResource("67_s7"), ExtResource("68_s8")])
-body_extra_height = 2.0
+face_textures = Array[Texture2D]([ExtResource("71_f1"), ExtResource("72_f2"), ExtResource("73_f3"), ExtResource("74_f4"), ExtResource("75_f5"), ExtResource("76_f6"), ExtResource("77_f7"), ExtResource("78_f8")])
+happy_face_textures = Array[Texture2D]([ExtResource("81_h1"), ExtResource("82_h2"), ExtResource("83_h3"), ExtResource("84_h4"), ExtResource("85_h5"), ExtResource("86_h6"), ExtResource("87_h7"), ExtResource("88_h8")])
+scared_face_textures = Array[Texture2D]([ExtResource("91_s1"), ExtResource("92_s2"), ExtResource("93_s3"), ExtResource("94_s4"), ExtResource("95_s5"), ExtResource("96_s6"), ExtResource("97_s7"), ExtResource("98_s8")])
+body_extra_height = 0.0

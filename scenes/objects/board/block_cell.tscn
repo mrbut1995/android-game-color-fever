@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/board/BlockCell.gd" id="1_script"]
 [ext_resource type="Resource" path="res://data/config/block_palette.tres" id="2_palette"]
@@ -6,6 +6,12 @@
 [ext_resource type="Shader" path="res://assets/shaders/block_sway.gdshader" id="4_sway"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_art"]
+resource_local_to_scene = true
+shader = ExtResource("4_sway")
+shader_parameter/lean = 0.0
+shader_parameter/span = 44.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_face"]
 resource_local_to_scene = true
 shader = ExtResource("4_sway")
 shader_parameter/lean = 0.0
@@ -363,6 +369,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Face" type="TextureRect" parent="EyeRig"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_face")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
 
 [node name="Eyes" type="TextureRect" parent="EyeRig"]
 unique_name_in_owner = true

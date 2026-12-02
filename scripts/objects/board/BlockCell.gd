@@ -10,6 +10,13 @@ class_name BlockCell
 
 ## Điểm giữa theo tỉ lệ kích thước.
 const HALF: float = 0.5
+## Ngưỡng cảnh báo méo hình (debug): tích squash*breathe ngoài khoảng này, hoặc scale/size của ô lệch quá nhiều.
+const DISTORT_MIN: float = 0.8
+const DISTORT_MAX: float = 1.2
+## Mỗi ô chỉ cảnh báo tối đa một lần mỗi chừng này mili giây.
+const DISTORT_WARN_GAP_MSEC: int = 1000
+## Cao độ tâm hai mắt theo tỉ lệ chiều cao ô (khớp SVG block: mắt ở y 35.5 trên 83.17), làm trục chớp mắt.
+const EYE_CENTER_Y: float = 0.427
 
 @export var palette: BlockPalette
 @export var is_slot_cell: bool = false
@@ -61,6 +68,7 @@ const HALF: float = 0.5
 
 @onready var _art: TextureRect = %Art
 @onready var _eye_rig: Control = %EyeRig
+@onready var _face: TextureRect = %Face
 @onready var _eyes: TextureRect = %Eyes
 @onready var _anim: BlockCellAnimationController = %AnimationController
 @onready var _mood_timer: Timer = %MoodTimer
@@ -72,6 +80,7 @@ var _code: int = BlockCodes.EMPTY
 var _mood: Mood = Mood.NORMAL
 var _pending_mood: Mood = Mood.NORMAL
 ## Cảm xúc đã bắt đầu phát animation (-1 = chưa): animation vui chỉ chạy lại khi đổi cảm xúc, không chạy lại mỗi lần vẽ lại ô.
+var _last_warn_msec: int = -DISTORT_WARN_GAP_MSEC
 var _applied_mood: int = -1
 var _body_extra: float = 0.0
 var _ghost_extra: float = 0.0
@@ -90,7 +99,7 @@ func set_code(code: int) -> void:
 		_show_face(false)
 		return
 	var body: Texture2D = palette.body_texture_for(code)
-	if body == null or palette.eyes_texture_for(code) == null:
+	if body == null or palette.eyes_texture_for(code) == null or palette.face_texture_for(code) == null:
 		_art.texture = palette.texture_for(code)
 		_show_face(false)
 		return
@@ -106,6 +115,11 @@ func set_missing() -> void:
 
 ## Đổi cảm xúc sau `delay` giây (ô lần lượt nhảy theo thứ tự). Gọi lại sẽ huỷ lần chờ trước.
 func set_mood(mood: Mood, delay: float = 0.0) -> void:
+	var waiting: bool = not _mood_timer.is_stopped()
+	if delay > 0.0 and waiting and _pending_mood == mood:
+		return
+	if not waiting and mood == _mood and _applied_mood == int(mood):
+		return
 	_mood_timer.stop()
 	if delay <= 0.0:
 		_mood = mood
@@ -125,6 +139,8 @@ func set_enter_pose(offset: Vector2, pose_scale: Vector2, alpha: float) -> void:
 	pivot_offset = size * HALF
 	scale = pose_scale
 	modulate.a = alpha
+	if _code != BlockCodes.EMPTY and (pose_scale.x < DISTORT_MIN or pose_scale.y < DISTORT_MIN):
+		_warn_distortion("set_enter_pose scale=%s" % str(pose_scale))
 
 ## Phủ Ghost Preview (mockup PA): khối ma trong suốt của `color_code` + dấu hiệu (viền trắng, vết nứt, viền đỏ nét đứt).
 ## BEAM không vẽ gì trên ô: đường bắn do GhostLane vẽ.
@@ -162,7 +178,21 @@ func _show_face(has_eyes: bool) -> void:
 		_refresh_face()
 	else:
 		_applied_mood = -1
+		if not _mood_timer.is_stopped():
+			_mood_timer.stop()
+			_mood = _pending_mood
 		_anim.stop_idle()
+		_neutral_pose()
+
+## Ô trống/ô thiếu luôn ở tư thế gốc, không để hop/squash/shake của animation cũ còn kẹt lại.
+func _neutral_pose() -> void:
+	lean = 0.0
+	blink = 1.0
+	hop = 0.0
+	shake = 0.0
+	breathe = 1.0
+	glance = 0.0
+	squash = 1.0
 
 ## Khối cao hơn ô (kéo lên trên); ô trống giữ đúng kích thước ô.
 func _layout_body(has_body: bool) -> void:
@@ -177,24 +207,30 @@ func _refresh_face() -> void:
 		return
 	var changed: bool = _applied_mood != int(_mood)
 	_applied_mood = int(_mood)
+	# Vui/sợ: mặt đầy đủ (mắt nằm trong mặt) nên ẩn lớp mắt chấm; bình thường: mặt + mắt chấm để chớp/liếc.
+	_eyes.visible = _mood == Mood.NORMAL
 	match _mood:
 		Mood.HAPPY:
-			_eyes.texture = palette.happy_eyes_texture_for(_code)
+			_face.texture = palette.happy_face_texture_for(_code)
 			if changed:
 				_anim.play_happy()
 		Mood.SCARED:
-			_eyes.texture = palette.scared_eyes_texture_for(_code)
+			_face.texture = palette.scared_face_texture_for(_code)
 			_anim.play_scared()
 		_:
+			_face.texture = palette.face_texture_for(_code)
 			_eyes.texture = palette.eyes_texture_for(_code)
 			_anim.play_idle(randf())
 
 func _apply_pose() -> void:
 	if not is_node_ready():
 		return
-	var body_y: float = squash * breathe
-	var squash_scale: Vector2 = Vector2(1.0 + (1.0 - squash) * HALF, body_y)
-	var offset: Vector2 = _pose_offset + Vector2(shake, -hop)
+	var live: bool = _code != BlockCodes.EMPTY
+	var body_y: float = squash * breathe if live else 1.0
+	if live and (body_y < DISTORT_MIN or body_y > DISTORT_MAX):
+		_warn_distortion("squash*breathe=%.3f (squash=%.3f breathe=%.3f hop=%.2f)" % [body_y, squash, breathe, hop])
+	var squash_scale: Vector2 = Vector2(1.0 + (1.0 - squash) * HALF, body_y) if live else Vector2.ONE
+	var offset: Vector2 = _pose_offset + (Vector2(shake, -hop) if live else Vector2.ZERO)
 	var body_offset: Vector2 = offset + Vector2(0.0, -_body_extra)
 	_art.position = body_offset
 	_eye_rig.position = body_offset
@@ -203,7 +239,16 @@ func _apply_pose() -> void:
 	_eyes.scale = Vector2(1.0, blink)
 	_eyes.position = Vector2(glance * size.x, 0.0)
 	_set_lean(_art, lean)
+	_set_lean(_face, lean)
 	_set_lean(_eyes, lean)
+
+## Debug: ghi cảnh báo (Output/Debugger) khi một ô bị méo, kèm animation đang chạy để lần ra nguyên nhân.
+func _warn_distortion(what: String) -> void:
+	var now: int = Time.get_ticks_msec()
+	if now - _last_warn_msec < DISTORT_WARN_GAP_MSEC:
+		return
+	_last_warn_msec = now
+	push_warning("BlockCell méo hình: %s | code=%d mood=%d anim=%s scale=%s size=%s path=%s" % [what, _code, int(_mood), _anim.debug_state(), str(scale), str(size), str(get_path())])
 
 func _set_lean(node: TextureRect, amount: float) -> void:
 	var mat: ShaderMaterial = node.material as ShaderMaterial
@@ -218,11 +263,13 @@ func _on_resized() -> void:
 	if not is_node_ready():
 		return
 	var body_size: Vector2 = Vector2(size.x, size.y + _body_extra)
+	if _code != BlockCodes.EMPTY and size.y < custom_minimum_size.y * DISTORT_MIN:
+		_warn_distortion("ô bị ép thấp: size=%s" % str(size))
 	var bottom: Vector2 = Vector2(body_size.x * HALF, body_size.y)
 	_art.pivot_offset = bottom
 	_eye_rig.pivot_offset = bottom
-	_eyes.pivot_offset = body_size * HALF
-	for node in [_art, _eyes]:
+	_eyes.pivot_offset = Vector2(body_size.x * HALF, body_size.y * EYE_CENTER_Y)
+	for node in [_art, _face, _eyes]:
 		var mat: ShaderMaterial = (node as TextureRect).material as ShaderMaterial
 		if mat != null:
 			mat.set_shader_parameter("span", size.x)
