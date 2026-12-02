@@ -305,6 +305,12 @@ libraries = {
 &"": SubResource("AnimationLibrary_shake")
 }
 
+[node name="SettleTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.4
+one_shot = true
+
+[connection signal="timeout" from="SettleTimer" to="." method="_settle_rotate"]
 [connection signal="animation_finished" from="AnimationController/AnimationPlayer" to="AnimationController" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="AnimationController" to="." method="_on_animation_controller_animation_finished"]
 [connection signal="resized" from="." to="." method="_on_resized"]

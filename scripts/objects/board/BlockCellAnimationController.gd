@@ -44,7 +44,3 @@ func stop_idle() -> void:
 
 func _is_running(animation_name: StringName) -> bool:
 	return _player.is_playing() and _player.current_animation == animation_name
-
-## Debug: tên animation đang chạy và vị trí hiện tại.
-func debug_state() -> String:
-	return "%s@%.2f" % [_player.current_animation, _player.current_animation_position]

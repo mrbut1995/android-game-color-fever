@@ -5,7 +5,7 @@ class_name BorderSlot
 ## Scene contract
 ## Exports:  cell_scene (BlockCell), vertical (Slot trái/phải xếp dọc), card_padding, notch_texture, notch_selected_texture, reveal_*, cells_reveal, enter_* + enter_progress, rotate_profile + rotate_progress (AnimationPlayer điều khiển), drag_* (bản sao khi kéo)
 ## Emits:    empty_cells_shown
-## Handlers wired in scene: _on_animation_controller_animation_finished, _on_resized
+## Handlers wired in scene: _on_animation_controller_animation_finished, _on_resized, _settle_rotate
 ## Subscribes in code (EventBus/Model): (none)
 
 ## Phát khi animation hiện các ô trống xong (Incoming Bar bắt đầu bay vào).
@@ -16,6 +16,8 @@ const HALF: float = 0.5
 ## Mũi nhọn: kích thước (dp) và phần chồng lên viền thẻ (dp) để che đường viền chỗ nối.
 const NOTCH_SIZE: Vector2 = Vector2(24.0, 11.0)
 const NOTCH_OVERLAP: float = 3.0
+## Sau chừng này giây kể từ lúc xoay mà animation đã dừng thì ép kết thúc xoay.
+const ROTATE_SETTLE_SEC: float = 0.4
 ## Độ nhanh hiện alpha của ô so với tiến độ.
 const REVEAL_ALPHA_GAIN: float = 2.0
 
@@ -80,6 +82,7 @@ const REVEAL_ALPHA_GAIN: float = 2.0
 @onready var _plus_label: Control = %PlusLabel
 @onready var _notch: TextureRect = %Notch
 @onready var _anim: SlotAnimationController = %AnimationController
+@onready var _settle_timer: Timer = %SettleTimer
 
 var _cells: Array[BlockCell] = []
 var _occupied: bool = false
@@ -89,6 +92,8 @@ var _dragging: bool = false
 var _rods: Array[Control] = []
 ## Số nấc của lần xoay đang chạy (0 = không xoay).
 var _rotate_steps: int = 0
+## Lần cuối đã ghi log trạng thái chọn (tránh ghi lặp khi _refresh gọi liên tục).
+var _logged_selected: bool = false
 ## Thanh nét đứt đang dùng (ngang hay dọc tuỳ Slot).
 var _plate_empty: Control
 
@@ -113,6 +118,8 @@ func _ready() -> void:
 
 ## Slot rảnh: thẻ + 5 ô trống y như ô trống trong thanh đã có khối (không nét đứt, không dấu +).
 func show_empty() -> void:
+	GameLog.info("slot", "%s show_empty" % name)
+	_cancel_rotate()
 	_occupied = false
 	_show_cells_only()
 	for cell in _cells:
@@ -121,6 +128,7 @@ func show_empty() -> void:
 	cells_reveal = 1.0
 
 func show_bar(bar: PackedInt32Array) -> void:
+	GameLog.info("slot", "%s show_bar %s" % [name, str(bar)])
 	_occupied = true
 	_bar = bar.duplicate()
 	_show_cells_only()
@@ -130,6 +138,8 @@ func show_bar(bar: PackedInt32Array) -> void:
 
 ## Park: các ô trống lần lượt hiện ra; xong thì phát empty_cells_shown.
 func play_show_empty() -> void:
+	GameLog.info("slot", "%s play_show_empty (Park: hiện ô trống)" % name)
+	_cancel_rotate()
 	_occupied = false
 	_show_cells_only()
 	for cell in _cells:
@@ -139,6 +149,8 @@ func play_show_empty() -> void:
 
 ## Bắn: khối đã rời đi (View khác vẽ khối bay), các ô trống còn lại ẩn dần rồi về trạng thái rảnh.
 func play_release() -> void:
+	GameLog.info("slot", "%s play_release (bắn: ẩn ô)" % name)
+	_cancel_rotate()
 	_occupied = false
 	_show_cells_only()
 	for cell in _cells:
@@ -152,6 +164,9 @@ func cell_at(lane: int) -> BlockCell:
 
 ## Chọn thanh: các khối vui và nhảy thấp lần lượt theo thứ tự ô; bỏ chọn thì về bình thường. Gọi lặp lại cùng trạng thái thì không làm gì thêm (BlockCell.set_mood tự bỏ qua).
 func set_selected(selected: bool) -> void:
+	if selected != _plate_selected.visible or selected != _logged_selected:
+		GameLog.info("slot", "%s set_selected %s (occupied=%s)" % [name, str(selected), str(_occupied)])
+	_logged_selected = selected
 	_plate_selected.visible = selected and _occupied
 	_notch.texture = notch_selected_texture if selected and _occupied else notch_texture
 	var happy: bool = selected and _occupied
@@ -165,8 +180,10 @@ func set_selected(selected: bool) -> void:
 func begin_drag() -> void:
 	if _dragging or not _occupied:
 		return
+	GameLog.info("slot", "%s begin_drag" % name)
 	_dragging = true
 	for i in BoardSpec.BAR_SIZE:
+		_proxy_cells[i].set_mood(_cells[i].get_mood())
 		_proxy_cells[i].set_code(_bar[i])
 		_proxy_cells[i].modulate.a = 0.0 if _bar[i] == BlockCodes.EMPTY else 1.0
 		_proxy_cells[i].set_blocked(false)
@@ -186,6 +203,7 @@ func drag_to(offset: Vector2) -> void:
 func end_drag() -> void:
 	if not _dragging:
 		return
+	GameLog.info("slot", "%s end_drag" % name)
 	_dragging = false
 	_proxy.visible = false
 	_proxy.position = Vector2.ZERO
@@ -193,6 +211,9 @@ func end_drag() -> void:
 		cell.set_blocked(false)
 	_apply_reveal()
 	_set_rod_alpha(1.0)
+	# Thanh gốc đang được chọn: nhảy lại từ đầu như lúc mới chọn.
+	for i in _cells.size():
+		_cells[i].replay_happy(float(i) * _cells[i].happy_stagger)
 
 func is_dragging() -> bool:
 	return _dragging
@@ -205,13 +226,29 @@ func set_lane_blocked(lane: int, blocked: bool) -> void:
 func play_rotate(steps: int) -> void:
 	if not _occupied or steps == 0 or rotate_profile == null:
 		return
+	GameLog.info("slot", "%s play_rotate steps=%d (đang xoay dở=%d)" % [name, steps, _rotate_steps])
 	_rotate_steps = steps
 	rotate_progress = 0.0
 	_anim.play_rotate()
+	# Lưới an toàn: animation bị dừng giữa chừng bằng cách nào đó thì vẫn kết thúc xoay, không để ô kẹt tư thế kéo giãn.
+	_settle_timer.start(ROTATE_SETTLE_SEC)
 
 ## Rung thanh khi bắn bị Reject (UI Spec 1.3: shake 180ms). Animation nằm trong AnimationPlayer của scene.
 func shake() -> void:
+	GameLog.info("slot", "%s shake (bắn bị từ chối)" % name)
+	_cancel_rotate()
 	_anim.play_shake(vertical)
+
+## Animation khác chen vào lúc đang xoay thì key cuối của rotate không chạy: tự kết thúc xoay để ô không kẹt tư thế kéo giãn/mờ.
+func _settle_rotate() -> void:
+	if is_inside_tree() and _rotate_steps != 0 and not _anim.is_rotating():
+		GameLog.warn("slot", "%s xoay bị dừng giữa chừng (steps=%d progress=%.2f) -> ép kết thúc" % [name, _rotate_steps, rotate_progress])
+		_cancel_rotate()
+
+func _cancel_rotate() -> void:
+	if _rotate_steps != 0:
+		GameLog.info("slot", "%s kết thúc xoay (steps=%d progress=%.2f)" % [name, _rotate_steps, rotate_progress])
+		rotate_progress = 1.0
 
 ## Thẻ phủ cả hàng ô, nhô ra `card_padding` mỗi phía.
 func _apply_rod_layout() -> void:
@@ -310,7 +347,16 @@ func _apply_enter() -> void:
 		_cells[i].set_enter_pose(origin * cell_profile.offset_at(progress), cell_profile.scale_at(progress), cell_profile.alpha_at(progress))
 
 func _on_animation_controller_animation_finished(animation_name: StringName) -> void:
-	if _anim.is_show_empty(animation_name):
+	if _anim.is_rotate(animation_name):
+		_cancel_rotate()
+	elif _anim.is_show_empty(animation_name):
 		empty_cells_shown.emit()
 	elif _anim.is_hide_empty(animation_name) and not _occupied:
 		show_empty()
+
+## Ghi vào log trạng thái Slot và từng ô (scale, size, mood, animation...). `reason` nói vì sao chụp.
+func log_state(reason: String) -> void:
+	GameLog.info("state", "%s [%s] selected=%s occupied=%s dragging=%s rotate_steps=%d rotate_progress=%.2f reveal=%.2f enter=%.2f size=%s anim=%s" % [
+		name, reason, str(_plate_selected.visible), str(_occupied), str(_dragging), _rotate_steps, rotate_progress, cells_reveal, enter_progress, str(size), _anim.debug_state()])
+	for i in _cells.size():
+		GameLog.info("state", "  %s[%d] %s" % [name, i, _cells[i].debug_snapshot()])

@@ -15,5 +15,9 @@ func _required_animations() -> Array[StringName]:
 func play_enter() -> void:
 	_play(ANIM_ENTER)
 
+## Dừng animation đang chạy (không reset tư thế; View tự đặt tiến độ về 1).
+func stop_enter() -> void:
+	_player.stop()
+
 func is_enter(animation_name: StringName) -> bool:
 	return animation_name == ANIM_ENTER

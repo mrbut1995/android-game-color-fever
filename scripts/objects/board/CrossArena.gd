@@ -90,6 +90,8 @@ func _ready() -> void:
 		_cells.append(cell)
 
 func bind(state: GameState, actions: GameActions) -> void:
+	GameLog.info("arena", "bind (ván mới)")
+	GameLog.register_dump(_log_all_slots.bind("F9"))
 	_clear_fx()
 	_ghost_side = -1
 	_aim_side = -1
@@ -231,20 +233,26 @@ func _input(event: InputEvent) -> void:
 		_gestures.drag(get_local_mouse_position())
 
 func _on_gestures_park_requested(side: int) -> void:
+	GameLog.info("gesture", "park_requested side=%d" % side)
 	_actions.park(side)
 
 func _on_gestures_select_toggled(side: int) -> void:
+	GameLog.info("gesture", "select_toggled side=%d (đang chọn=%d)" % [side, _state.selected_slot])
+	_log_slots_later("sau select_toggled")
 	_actions.toggle_select(side)
 
 func _on_gestures_rotated(side: int, steps: int) -> void:
+	GameLog.info("gesture", "rotated side=%d steps=%d" % [side, steps])
 	_actions.rotate(side, steps)
 	_slot_views[side].play_rotate(steps)
 
 func _on_gestures_aim_started(side: int) -> void:
+	GameLog.info("gesture", "aim_started side=%d" % side)
 	_actions.set_aiming(true)
 	_state.select_slot(side)
 
 func _on_gestures_fire_requested(side: int) -> void:
+	GameLog.info("gesture", "fire_requested side=%d" % side)
 	_end_aim_view(side)
 	_actions.set_aiming(false)
 	_actions.fire(side)
@@ -268,16 +276,20 @@ func _on_gestures_ghost_changed(side: int, is_shown: bool) -> void:
 	_refresh_ghost()
 
 func _end_aim_view(side: int) -> void:
+	GameLog.info("gesture", "kết thúc ngắm side=%d" % side)
 	_slot_views[side].end_drag()
 	_aim_side = -1
 	_ghost_side = -1
 	_refresh_ghost()
 
 func _on_actions_rejected(side: int) -> void:
+	GameLog.warn("action", "rejected side=%d" % side)
+	_log_slots_later("sau rejected")
 	_slot_views[side].shake()
 
 ## Bắt đầu animation bắn: board cũ + từng khối bay ra từ Slot. Logic đã áp dụng ngay, View chỉ trễ lại cho tới khi animation xong.
 func _on_actions_fire_started(side: int, _bar: PackedInt32Array, board_before: PackedInt32Array, result: FireResult) -> void:
+	GameLog.info("action", "fire_started side=%d lanes=%d" % [side, result.lanes.size()])
 	_clear_fx()
 	_fx_active = true
 	_fx_side = side
@@ -319,6 +331,7 @@ func _on_lane_fx_finished() -> void:
 		_end_fx()
 
 func _end_fx() -> void:
+	GameLog.info("action", "fx kết thúc (park=%s)" % str(_fx_is_park))
 	var was_fire: bool = _fx_active and not _fx_is_park
 	_clear_fx()
 	if _state != null:
@@ -340,6 +353,7 @@ func _clear_fx() -> void:
 
 ## Park: các ô trống của Slot hiện ra trước, rồi Incoming Bar mới bay từ Dock (toạ độ global từng ô) vào. Gọi ngay khi GameActions.park_started phát.
 func play_park_fx(side: int, bar: PackedInt32Array, dock_centers: PackedVector2Array) -> void:
+	GameLog.info("action", "park side=%d bar=%s" % [side, str(bar)])
 	_clear_fx()
 	_fx_active = true
 	_fx_side = side
@@ -352,6 +366,7 @@ func play_park_fx(side: int, bar: PackedInt32Array, dock_centers: PackedVector2A
 	_slot_views[side].play_show_empty()
 
 func _on_slot_empty_cells_shown() -> void:
+	GameLog.info("action", "park: ô trống đã hiện (pending=%s)" % str(_park_pending))
 	if not (_fx_active and _fx_is_park and _park_pending):
 		return
 	_park_pending = false
@@ -369,3 +384,13 @@ func _on_slot_empty_cells_shown() -> void:
 		node.play(float(BoardSpec.BAR_SIZE - 1 - i) * park_stagger_sec)
 	if _fx_pending == 0:
 		_end_fx()
+
+## Ghi trạng thái cả 4 Slot vào log.
+func _log_all_slots(reason: String) -> void:
+	for view in _slot_views:
+		view.log_state(reason)
+
+## Chụp trạng thái ở khung hình kế tiếp: lúc đó các animation/Container đã cập nhật xong.
+func _log_slots_later(reason: String) -> void:
+	await get_tree().process_frame
+	_log_all_slots(reason)

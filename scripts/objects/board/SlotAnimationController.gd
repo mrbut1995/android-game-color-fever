@@ -36,3 +36,10 @@ func is_show_empty(animation_name: StringName) -> bool:
 
 func is_hide_empty(animation_name: StringName) -> bool:
 	return animation_name == ANIM_HIDE_EMPTY
+
+func is_rotate(animation_name: StringName) -> bool:
+	return animation_name == ANIM_ROTATE
+
+## Animation xoay còn đang chạy.
+func is_rotating() -> bool:
+	return _player.is_playing() and _player.current_animation == ANIM_ROTATE

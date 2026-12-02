@@ -205,3 +205,42 @@ func test_happy_eyes_show_when_a_bar_is_filled_into_a_selected_slot() -> void:
 	var face: TextureRect = cell.get_node("%Face") as TextureRect
 	assert_eq(face.texture, cell.palette.happy_face_texture_for(BlockCodes.GREEN))
 	cell.queue_free()
+
+func test_replay_happy_restarts_the_hop_after_it_finished() -> void:
+	var cell: BlockCell = _make_cell()
+	cell.set_code(BlockCodes.RED)
+	cell.set_mood(BlockCell.Mood.HAPPY)
+	var player: AnimationPlayer = _player(cell)
+	player.stop()
+	cell.replay_happy()
+	assert_eq(player.current_animation, "happy")
+	cell.queue_free()
+
+func test_replay_happy_does_nothing_when_not_happy() -> void:
+	var cell: BlockCell = _make_cell()
+	cell.set_code(BlockCodes.RED)
+	cell.replay_happy()
+	assert_eq(_player(cell).current_animation, "idle")
+	cell.queue_free()
+
+func test_pose_clamps_out_of_range_squash_and_hop() -> void:
+	var cell: BlockCell = _make_cell()
+	cell.set_code(BlockCodes.RED)
+	_player(cell).stop()
+	cell.squash = 0.05
+	cell.hop = 80.0
+	var art: Control = cell.get_node("%Art") as Control
+	assert_true(art.scale.y >= BlockCell.DISTORT_MIN - 0.001)
+	assert_true(art.position.y >= -BlockCell.HOP_MAX - 0.001)
+	cell.queue_free()
+
+func test_rapid_selection_toggles_leave_cell_in_sane_pose() -> void:
+	var cell: BlockCell = _make_cell()
+	cell.set_code(BlockCodes.BLUE)
+	for i in 40:
+		cell.set_mood(BlockCell.Mood.HAPPY, 0.1 + 0.05 * float(i % 4))
+		cell.set_mood(BlockCell.Mood.NORMAL)
+	await await_frames(2)
+	var art: Control = cell.get_node("%Art") as Control
+	assert_true(art.scale.y > 0.85 and art.scale.y < 1.15)
+	cell.queue_free()

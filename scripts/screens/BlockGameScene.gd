@@ -49,6 +49,7 @@ func _on_scene_ready() -> void:
 	_start_run()
 
 func _start_run() -> void:
+	GameLog.info("game", "bắt đầu ván")
 	_state = GameStateFactory.demo(config) if use_demo_state else GameStateFactory.new_run(config, _rng)
 	_actions = GameActions.new(_state, _rng)
 	_actions.game_over.connect(_on_actions_game_over)  # code-connect: model
@@ -77,6 +78,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Thua: popup Revive (nếu còn lượt) rồi popup Game Over. Revive chưa nối quảng cáo thật nên hồi sinh miễn phí.
 func _on_actions_game_over(reason: GameActions.Reason) -> void:
+	GameLog.info("game", "game over reason=%d" % int(reason))
 	var title: String = "Time's Up!" if reason == GameActions.Reason.TIME_UP else "All Slots Blocked!"
 	var previous_best: int = SaveManager.profile.best_score
 	var summary: RunSummary = RunSummary.build(_state, title, previous_best)
@@ -98,6 +100,7 @@ func _on_hud_pause_requested() -> void:
 
 ## Popup Pause (mockup PB); Restart thì chạy lại ván.
 func _open_pause() -> void:
+	GameLog.info("game", "mở Pause")
 	var action: StringName = await PopupManager.show_pause()
 	if action == PausePopup.ACTION_RESTART:
 		_start_run()
@@ -111,6 +114,7 @@ func _on_enter_controller_animation_finished(animation_name: StringName) -> void
 
 ## Park (IC): Dock giữ thanh cũ, các ô trống của Slot hiện ra trước; rồi khối bay vào Slot và thanh mới rơi xuống Dock.
 func _on_actions_park_started(side: int, bar: PackedInt32Array) -> void:
+	GameLog.info("game", "park_started side=%d" % side)
 	_dock.hold()
 	_arena.play_park_fx(side, bar, _dock.cell_global_centers())
 
@@ -121,6 +125,7 @@ func _on_arena_park_fx_finished() -> void:
 	_dock.release()
 
 func _on_actions_fired(_side: int, _result: FireResult, line: LineClearResult, gained: int) -> void:
+	GameLog.info("game", "fired side=%d gained=%d lines=%d" % [_side, gained, line.lines])
 	_pending_gained = gained
 	_pending_cleared = line.lines > 0
 

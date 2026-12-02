@@ -57,7 +57,11 @@ func bind(state: GameState) -> void:
 
 ## Park bắt đầu: Dock tiếp tục hiện thanh cũ (bỏ qua cập nhật) cho tới khi khối bay đi.
 func hold() -> void:
+	GameLog.info("dock", "hold (đang rơi=%s)" % _anim.debug_state())
 	_holding = true
+	# Thanh cũ còn đang rơi dở thì dừng và đưa về tư thế gốc, tránh ô kẹt dẹt/lệch.
+	_anim.stop_enter()
+	enter_progress = 1.0
 
 ## Các ô trống của Slot đã hiện, khối bắt đầu bay: giấu thanh cũ trong Dock.
 func begin_flight() -> void:
@@ -72,6 +76,7 @@ func prepare_rise() -> void:
 
 ## Park xong: thanh mới rơi vào theo animation IC.
 func release() -> void:
+	GameLog.info("dock", "release: thanh mới rơi vào")
 	_holding = false
 	_cells_box.modulate.a = 1.0
 	_set_codes()

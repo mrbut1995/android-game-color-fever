@@ -13,6 +13,8 @@ const HALF: float = 0.5
 ## Ngưỡng cảnh báo méo hình (debug): tích squash*breathe ngoài khoảng này, hoặc scale/size của ô lệch quá nhiều.
 const DISTORT_MIN: float = 0.8
 const DISTORT_MAX: float = 1.2
+## Độ cao nhảy tối đa (px) được vẽ; vượt thì cắt lại để ô không bay lên.
+const HOP_MAX: float = 14.0
 ## Mỗi ô chỉ cảnh báo tối đa một lần mỗi chừng này mili giây.
 const DISTORT_WARN_GAP_MSEC: int = 1000
 ## Cao độ tâm hai mắt theo tỉ lệ chiều cao ô (khớp SVG block: mắt ở y 35.5 trên 83.17), làm trục chớp mắt.
@@ -73,6 +75,8 @@ const EYE_CENTER_Y: float = 0.427
 @onready var _anim: BlockCellAnimationController = %AnimationController
 @onready var _mood_timer: Timer = %MoodTimer
 
+const MOOD_NAMES: PackedStringArray = ["NORMAL", "HAPPY", "SCARED"]
+
 ## Cảm xúc của khối: bình thường (idle), vui (nhảy thấp), sợ (sắp nổ, rung).
 enum Mood { NORMAL, HAPPY, SCARED }
 
@@ -92,6 +96,8 @@ var _pose_offset: Vector2 = Vector2.ZERO
 
 ## Hiển thị khối `code` (0 = ô trống).
 func set_code(code: int) -> void:
+	if is_slot_cell and code != _code:
+		GameLog.info("cell", "%s set_code %d -> %d" % [_tag(), _code, code])
 	_code = code
 	_missing = false
 	if code == BlockCodes.EMPTY:
@@ -116,6 +122,8 @@ func set_missing() -> void:
 ## Đổi cảm xúc sau `delay` giây (ô lần lượt nhảy theo thứ tự). Gọi lại sẽ huỷ lần chờ trước.
 func set_mood(mood: Mood, delay: float = 0.0) -> void:
 	var waiting: bool = not _mood_timer.is_stopped()
+	if is_slot_cell:
+		GameLog.info("mood", "%s set_mood %s delay=%.2f (đang=%s đã_áp=%d chờ=%s/%s)" % [_tag(), MOOD_NAMES[mood], delay, MOOD_NAMES[_mood], _applied_mood, str(waiting), MOOD_NAMES[_pending_mood]])
 	if delay > 0.0 and waiting and _pending_mood == mood:
 		return
 	if not waiting and mood == _mood and _applied_mood == int(mood):
@@ -126,6 +134,18 @@ func set_mood(mood: Mood, delay: float = 0.0) -> void:
 		_refresh_face()
 		return
 	_pending_mood = mood
+	_mood_timer.start(delay)
+
+## Chạy lại animation vui từ đầu (sau khi kéo thả xong); chỉ có tác dụng khi đang vui.
+func replay_happy(delay: float = 0.0) -> void:
+	if _mood != Mood.HAPPY or _code == BlockCodes.EMPTY or not _eye_rig.visible:
+		return
+	_applied_mood = -1
+	_mood_timer.stop()
+	if delay <= 0.0:
+		_refresh_face()
+		return
+	_pending_mood = Mood.HAPPY
 	_mood_timer.start(delay)
 
 func get_mood() -> Mood:
@@ -207,6 +227,8 @@ func _refresh_face() -> void:
 		return
 	var changed: bool = _applied_mood != int(_mood)
 	_applied_mood = int(_mood)
+	if is_slot_cell:
+		GameLog.info("mood", "%s refresh_face %s đổi=%s anim=%s" % [_tag(), MOOD_NAMES[_mood], str(changed), _anim.debug_state()])
 	# Vui/sợ: mặt đầy đủ (mắt nằm trong mặt) nên ẩn lớp mắt chấm; bình thường: mặt + mắt chấm để chớp/liếc.
 	_eyes.visible = _mood == Mood.NORMAL
 	match _mood:
@@ -226,11 +248,13 @@ func _apply_pose() -> void:
 	if not is_node_ready():
 		return
 	var live: bool = _code != BlockCodes.EMPTY
-	var body_y: float = squash * breathe if live else 1.0
-	if live and (body_y < DISTORT_MIN or body_y > DISTORT_MAX):
-		_warn_distortion("squash*breathe=%.3f (squash=%.3f breathe=%.3f hop=%.2f)" % [body_y, squash, breathe, hop])
+	var raw_y: float = squash * breathe
+	var body_y: float = clampf(raw_y, DISTORT_MIN, DISTORT_MAX) if live else 1.0
+	var hop_px: float = clampf(hop, 0.0, HOP_MAX)
+	if live and (not is_equal_approx(raw_y, body_y) or not is_equal_approx(hop, hop_px)):
+		_warn_distortion("squash*breathe=%.3f (squash=%.3f breathe=%.3f hop=%.2f)" % [raw_y, squash, breathe, hop])
 	var squash_scale: Vector2 = Vector2(1.0 + (1.0 - squash) * HALF, body_y) if live else Vector2.ONE
-	var offset: Vector2 = _pose_offset + (Vector2(shake, -hop) if live else Vector2.ZERO)
+	var offset: Vector2 = _pose_offset + (Vector2(shake, -hop_px) if live else Vector2.ZERO)
 	var body_offset: Vector2 = offset + Vector2(0.0, -_body_extra)
 	_art.position = body_offset
 	_eye_rig.position = body_offset
@@ -242,12 +266,24 @@ func _apply_pose() -> void:
 	_set_lean(_face, lean)
 	_set_lean(_eyes, lean)
 
+## Tên ngắn của ô cho log: 3 đoạn cuối của đường dẫn node (ví dụ TopSlot/Cells/@BlockCell@12).
+func _tag() -> String:
+	var parts: PackedStringArray = str(get_path()).split("/")
+	return "/".join(parts.slice(maxi(parts.size() - 3, 0)))
+
+## Một dòng mô tả toàn bộ tư thế hiện tại của ô (để log).
+func debug_snapshot() -> String:
+	return "code=%d mood=%s applied=%d anim=%s cell_scale=%s size=%s mod_a=%.2f art_scale=%s art_pos=%s squash=%.3f breathe=%.3f hop=%.2f blink=%.2f shake=%.2f pose_off=%s" % [
+		_code, MOOD_NAMES[_mood], _applied_mood, _anim.debug_state(), str(scale), str(size), modulate.a,
+		str(_art.scale), str(_art.position), squash, breathe, hop, blink, shake, str(_pose_offset)]
+
 ## Debug: ghi cảnh báo (Output/Debugger) khi một ô bị méo, kèm animation đang chạy để lần ra nguyên nhân.
 func _warn_distortion(what: String) -> void:
 	var now: int = Time.get_ticks_msec()
 	if now - _last_warn_msec < DISTORT_WARN_GAP_MSEC:
 		return
 	_last_warn_msec = now
+	GameLog.warn("méo", "%s %s | %s" % [_tag(), what, debug_snapshot()])
 	push_warning("BlockCell méo hình: %s | code=%d mood=%d anim=%s scale=%s size=%s path=%s" % [what, _code, int(_mood), _anim.debug_state(), str(scale), str(size), str(get_path())])
 
 func _set_lean(node: TextureRect, amount: float) -> void:
@@ -256,6 +292,8 @@ func _set_lean(node: TextureRect, amount: float) -> void:
 		mat.set_shader_parameter("lean", amount)
 
 func _on_mood_timer_timeout() -> void:
+	if is_slot_cell:
+		GameLog.info("mood", "%s hết giờ chờ -> %s" % [_tag(), MOOD_NAMES[_pending_mood]])
 	_mood = _pending_mood
 	_refresh_face()
 

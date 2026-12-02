@@ -39,3 +39,7 @@ func reset_pose() -> void:
 
 func _on_animation_player_animation_finished(animation_name: StringName) -> void:
 	animation_finished.emit(animation_name)
+
+## Debug/log: tên animation đang chạy và vị trí hiện tại (rỗng nếu không chạy).
+func debug_state() -> String:
+	return "%s@%.2f%s" % [_player.current_animation, _player.current_animation_position, "" if _player.is_playing() else "(dừng)"]

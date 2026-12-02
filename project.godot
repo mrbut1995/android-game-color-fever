@@ -14,6 +14,7 @@ buses/default_bus_layout="res://data/config/default_bus_layout.tres"
 
 [autoload]
 
+GameLog="*res://scripts/autoload/GameLog.gd"
 App="*res://scripts/autoload/App.gd"
 EventBus="*res://scripts/autoload/EventBus.gd"
 DataManager="*res://scripts/autoload/DataManager.gd"
@@ -24,6 +25,11 @@ SceneManager="*res://scripts/autoload/SceneManager.gd"
 PopupManager="*res://scripts/autoload/PopupManager.gd"
 AchievementManager="*res://scripts/autoload/AchievementManager.gd"
 DebugManager="*res://scenes/autoload/debug_manager.tscn"
+
+[debug]
+
+file_logging/enable_file_logging=true
+file_logging/max_log_files=10
 
 [display]
 

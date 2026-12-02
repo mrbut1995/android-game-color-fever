@@ -180,3 +180,31 @@ func test_notch_faces_the_board_on_every_side() -> void:
 		var notch: TextureRect = slot.get_node("%Notch") as TextureRect
 		assert_almost_eq(wrapf(notch.rotation, -PI, PI), wrapf(float(entry[1]), -PI, PI), 0.01, "enter %s" % str(entry[0]))
 		slot.free()
+
+func test_shake_during_rotate_restores_cell_poses() -> void:
+	var slot_node: Node = await _spawn("res://scenes/objects/board/border_slot.tscn")
+	var slot: BorderSlot = slot_node as BorderSlot
+	slot.show_bar(PackedInt32Array(BAR))
+	slot.play_rotate(1)
+	slot.rotate_progress = 0.4
+	slot.shake()
+	for i in BoardSpec.BAR_SIZE:
+		var cell: BlockCell = slot.cell_at(i)
+		assert_almost_eq(cell.scale.x, 1.0)
+		assert_almost_eq(cell.scale.y, 1.0)
+		assert_almost_eq(cell.modulate.a, 1.0)
+	slot.free()
+
+func test_rotate_stopped_midway_is_settled_by_watchdog() -> void:
+	var slot_node: Node = await _spawn("res://scenes/objects/board/border_slot.tscn")
+	var slot: BorderSlot = slot_node as BorderSlot
+	slot.show_bar(PackedInt32Array(BAR))
+	slot.play_rotate(1)
+	slot.rotate_progress = 0.55
+	(slot.get_node("%AnimationPlayer") as AnimationPlayer).stop()
+	await tree.create_timer(BorderSlot.ROTATE_SETTLE_SEC + 0.3).timeout
+	for i in BoardSpec.BAR_SIZE:
+		var cell: BlockCell = slot.cell_at(i)
+		assert_almost_eq(cell.scale.x, 1.0)
+		assert_almost_eq(cell.scale.y, 1.0)
+	slot.free()
