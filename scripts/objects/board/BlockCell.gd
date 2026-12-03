@@ -154,7 +154,7 @@ func get_mood() -> Mood:
 ## Tư thế khi xuất hiện: lệch hình (Art/Ghost, không đụng vị trí do Container quản lý), co giãn quanh tâm và độ mờ của cả ô.
 func set_enter_pose(offset: Vector2, pose_scale: Vector2, alpha: float) -> void:
 	_pose_offset = offset
-	_ghost.position = offset + Vector2(0.0, -_ghost_extra)
+	_apply_ghost_offsets()
 	_apply_pose()
 	pivot_offset = size * HALF
 	scale = pose_scale
@@ -217,8 +217,6 @@ func _neutral_pose() -> void:
 ## Khối cao hơn ô (kéo lên trên); ô trống giữ đúng kích thước ô.
 func _layout_body(has_body: bool) -> void:
 	_body_extra = palette.body_extra_height if has_body else 0.0
-	_art.offset_top = -_body_extra
-	_eye_rig.offset_top = -_body_extra
 	_on_resized()
 	_apply_pose()
 
@@ -256,8 +254,8 @@ func _apply_pose() -> void:
 	var squash_scale: Vector2 = Vector2(1.0 + (1.0 - squash) * HALF, body_y) if live else Vector2.ONE
 	var offset: Vector2 = _pose_offset + (Vector2(shake, -hop_px) if live else Vector2.ZERO)
 	var body_offset: Vector2 = offset + Vector2(0.0, -_body_extra)
-	_art.position = body_offset
-	_eye_rig.position = body_offset
+	_set_anchored_offsets(_art, body_offset, offset)
+	_set_anchored_offsets(_eye_rig, body_offset, offset)
 	_art.scale = squash_scale
 	_eye_rig.scale = squash_scale
 	_eyes.scale = Vector2(1.0, blink)
@@ -265,6 +263,20 @@ func _apply_pose() -> void:
 	_set_lean(_art, lean)
 	_set_lean(_face, lean)
 	_set_lean(_eyes, lean)
+
+## Đặt một Control phủ kín ô (anchor 0..1) lệch `top_left` ở cạnh trên/trái và `bottom_right` ở cạnh dưới/phải.
+## Chỉ dùng offset tuyệt đối, KHÔNG dùng `position`: `position` trên Control có anchor kéo theo cả offset trên lẫn dưới,
+## nên khi nơi khác ghi đè riêng `offset_top` (ví dụ lúc đang nhảy) thì cạnh dưới còn lệch và khối bị co cao dần.
+## Chiều cao khối = size.y + (bottom_right.y - top_left.y) = size.y + _body_extra, luôn cố định dù hop/pose là bao nhiêu.
+func _set_anchored_offsets(node: Control, top_left: Vector2, bottom_right: Vector2) -> void:
+	node.offset_left = top_left.x
+	node.offset_top = top_left.y
+	node.offset_right = bottom_right.x
+	node.offset_bottom = bottom_right.y
+
+## Khối ma cao hơn ô `_ghost_extra` px, dịch theo tư thế vào màn (`_pose_offset`).
+func _apply_ghost_offsets() -> void:
+	_set_anchored_offsets(_ghost, _pose_offset + Vector2(0.0, -_ghost_extra), _pose_offset)
 
 ## Tên ngắn của ô cho log: 3 đoạn cuối của đường dẫn node (ví dụ TopSlot/Cells/@BlockCell@12).
 func _tag() -> String:
@@ -314,8 +326,7 @@ func _on_resized() -> void:
 
 func _show_ghost_block(color_code: int, alpha: float, kind: GhostMap.Kind) -> void:
 	_ghost_extra = palette.body_extra_height
-	_ghost.offset_top = -_ghost_extra
-	_ghost.position = _pose_offset + Vector2(0.0, -_ghost_extra)
+	_apply_ghost_offsets()
 	_ghost.texture = palette.texture_for(color_code)
 	_ghost.modulate = Color(1.0, 1.0, 1.0, alpha)
 	_ghost.visible = true
