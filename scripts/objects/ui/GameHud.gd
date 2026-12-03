@@ -38,8 +38,8 @@ const HALF: float = 0.5
 @onready var _combo: ComboBadge = %ComboBurst
 
 ## Điểm đếm tăng dần: tốc độ tối thiểu (điểm/giây) và phần chênh còn lại được đuổi kịp mỗi giây.
-@export var score_min_rate: float = 60.0
-@export var score_catchup: float = 7.0
+@export var score_min_rate: float = 160.0
+@export var score_catchup: float = 14.0
 ## Còn từng này đoạn trở xuống thì thanh đếm ngược chuyển màu cảnh báo.
 @export var urgent_segments: int = 3
 

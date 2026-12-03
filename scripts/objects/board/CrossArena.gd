@@ -24,7 +24,7 @@ signal fire_fx_finished
 ## Animation Incoming Bar bay từ Dock vào Slot (mỗi khối một ParkLaneFx).
 @export var park_fx_scene: PackedScene
 ## Độ lệch giữa các khối của thanh khi bay vào Slot (giây).
-@export var park_stagger_sec: float = 0.07
+@export var park_stagger_sec: float = 0.04
 
 @export_group("Ghost Preview (mockup NA + PA)")
 @export var palette: BlockPalette

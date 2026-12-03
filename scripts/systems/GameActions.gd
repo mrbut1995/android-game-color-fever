@@ -71,6 +71,9 @@ func rotate(side: int, steps: int) -> void:
 	if is_over or not state.has_bar(side):
 		return
 	state.set_slot(side, LaneRules.rotate_bar(state.slots[side], steps))
+	# Quẹt xoay một thanh thì thanh đó thành thanh đang chọn.
+	if state.selected_slot != side:
+		state.select_slot(side)
 	_check_deadlock()
 
 ## Bắn Slot. Trả về false nếu bị Reject (tràn viền) hoặc không bắn được.

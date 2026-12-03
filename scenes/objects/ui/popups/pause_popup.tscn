@@ -1,9 +1,10 @@
-[gd_scene load_steps=30 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/PausePopup.gd" id="2_script"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/PausePopupAnimationController.gd" id="3_anim"]
 [ext_resource type="Shader" path="res://assets/shaders/iris_reveal.gdshader" id="10_iris"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="11_block"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_play_white.svg" id="4_play"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_replay.svg" id="5_replay"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_sound_on.svg" id="6_son"]
@@ -26,25 +27,6 @@ colors = PackedColorArray(1, 0.8667, 0.9255, 0, 1, 0.8667, 0.9255, 0, 1, 0.8902,
 gradient = SubResource("Gradient_back")
 fill_from = Vector2(0, 0)
 fill_to = Vector2(0, 1)
-
-[sub_resource type="StyleBoxFlat" id="Mascot_body"]
-bg_color = Color(0.3098, 0.6392, 1, 1)
-border_width_bottom = 10
-border_color = Color(0.2039, 0.4627, 0.7608, 1)
-corner_radius_top_left = 32
-corner_radius_top_right = 32
-corner_radius_bottom_right = 32
-corner_radius_bottom_left = 32
-shadow_color = Color(0.9490, 0.7765, 0.8588, 1)
-shadow_size = 1
-shadow_offset = Vector2(0, 8)
-
-[sub_resource type="StyleBoxFlat" id="Mascot_eye"]
-draw_center = false
-border_width_bottom = 4
-border_color = Color(0.1216, 0.3059, 0.549, 1)
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 
 [sub_resource type="StyleBoxFlat" id="Resume_n"]
 bg_color = Color(1, 0.3608, 0.5412, 1)
@@ -529,7 +511,7 @@ tracks/35/keys = {
 
 [sub_resource type="Animation" id="Animation_show"]
 resource_name = "show"
-length = 1.27
+length = 0.6985
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -537,7 +519,7 @@ tracks/0/path = NodePath("Backdrop:material:shader_parameter/radius_px")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.144),
+"times": PackedFloat32Array(0, 0.6292),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 900.0]
@@ -549,7 +531,7 @@ tracks/1/path = NodePath("TitleLabel:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.468, 0.832),
+"times": PackedFloat32Array(0, 0.2574, 0.4576),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
@@ -561,7 +543,7 @@ tracks/2/path = NodePath("TitleLabel:position:y")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.468, 0.832),
+"times": PackedFloat32Array(0, 0.2574, 0.4576),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [244.0, 244.0, 230.0]
@@ -573,7 +555,7 @@ tracks/3/path = NodePath("TitleLabel:modulate:a")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.468, 0.832),
+"times": PackedFloat32Array(0, 0.2574, 0.4576),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -585,7 +567,7 @@ tracks/4/path = NodePath("Sleeper:scale")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.52, 0.884),
+"times": PackedFloat32Array(0, 0.286, 0.4862),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
@@ -597,7 +579,7 @@ tracks/5/path = NodePath("Sleeper:position:y")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.52, 0.884),
+"times": PackedFloat32Array(0, 0.286, 0.4862),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [14.0, 14.0, 0.0]
@@ -609,7 +591,7 @@ tracks/6/path = NodePath("Sleeper:modulate:a")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.52, 0.884),
+"times": PackedFloat32Array(0, 0.286, 0.4862),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -621,7 +603,7 @@ tracks/7/path = NodePath("ResumeButton:scale")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.624, 0.988),
+"times": PackedFloat32Array(0, 0.3432, 0.5434),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
@@ -633,7 +615,7 @@ tracks/8/path = NodePath("ResumeButton:position:y")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.624, 0.988),
+"times": PackedFloat32Array(0, 0.3432, 0.5434),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [410.0, 410.0, 396.0]
@@ -645,7 +627,7 @@ tracks/9/path = NodePath("ResumeButton:modulate:a")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.624, 0.988),
+"times": PackedFloat32Array(0, 0.3432, 0.5434),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -657,7 +639,7 @@ tracks/10/path = NodePath("ResumeLabel:scale")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.728, 1.092),
+"times": PackedFloat32Array(0, 0.4004, 0.6006),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
@@ -669,7 +651,7 @@ tracks/11/path = NodePath("ResumeLabel:position:y")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0, 0.728, 1.092),
+"times": PackedFloat32Array(0, 0.4004, 0.6006),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [550.0, 550.0, 536.0]
@@ -681,7 +663,7 @@ tracks/12/path = NodePath("ResumeLabel:modulate:a")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(0, 0.728, 1.092),
+"times": PackedFloat32Array(0, 0.4004, 0.6006),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -693,7 +675,7 @@ tracks/13/path = NodePath("RestartButton:scale")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(0, 0.78, 1.144),
+"times": PackedFloat32Array(0, 0.429, 0.6292),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
@@ -705,7 +687,7 @@ tracks/14/path = NodePath("RestartButton:position:y")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0, 0.78, 1.144),
+"times": PackedFloat32Array(0, 0.429, 0.6292),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [604.0, 604.0, 590.0]
@@ -717,7 +699,7 @@ tracks/15/path = NodePath("RestartButton:modulate:a")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
-"times": PackedFloat32Array(0, 0.78, 1.144),
+"times": PackedFloat32Array(0, 0.429, 0.6292),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -729,7 +711,7 @@ tracks/16/path = NodePath("RestartLabel:scale")
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
-"times": PackedFloat32Array(0, 0.78, 1.144),
+"times": PackedFloat32Array(0, 0.429, 0.6292),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
@@ -741,7 +723,7 @@ tracks/17/path = NodePath("RestartLabel:position:y")
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
-"times": PackedFloat32Array(0, 0.78, 1.144),
+"times": PackedFloat32Array(0, 0.429, 0.6292),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [676.0, 676.0, 662.0]
@@ -753,7 +735,7 @@ tracks/18/path = NodePath("RestartLabel:modulate:a")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
-"times": PackedFloat32Array(0, 0.78, 1.144),
+"times": PackedFloat32Array(0, 0.429, 0.6292),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -765,7 +747,7 @@ tracks/19/path = NodePath("SoundButton:scale")
 tracks/19/interp = 1
 tracks/19/loop_wrap = true
 tracks/19/keys = {
-"times": PackedFloat32Array(0, 0.832, 1.196),
+"times": PackedFloat32Array(0, 0.4576, 0.6578),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
@@ -777,7 +759,7 @@ tracks/20/path = NodePath("SoundButton:position:y")
 tracks/20/interp = 1
 tracks/20/loop_wrap = true
 tracks/20/keys = {
-"times": PackedFloat32Array(0, 0.832, 1.196),
+"times": PackedFloat32Array(0, 0.4576, 0.6578),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [604.0, 604.0, 590.0]
@@ -789,7 +771,7 @@ tracks/21/path = NodePath("SoundButton:modulate:a")
 tracks/21/interp = 1
 tracks/21/loop_wrap = true
 tracks/21/keys = {
-"times": PackedFloat32Array(0, 0.832, 1.196),
+"times": PackedFloat32Array(0, 0.4576, 0.6578),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -801,7 +783,7 @@ tracks/22/path = NodePath("SoundLabel:scale")
 tracks/22/interp = 1
 tracks/22/loop_wrap = true
 tracks/22/keys = {
-"times": PackedFloat32Array(0, 0.832, 1.196),
+"times": PackedFloat32Array(0, 0.4576, 0.6578),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
@@ -813,7 +795,7 @@ tracks/23/path = NodePath("SoundLabel:position:y")
 tracks/23/interp = 1
 tracks/23/loop_wrap = true
 tracks/23/keys = {
-"times": PackedFloat32Array(0, 0.832, 1.196),
+"times": PackedFloat32Array(0, 0.4576, 0.6578),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [676.0, 676.0, 662.0]
@@ -825,7 +807,7 @@ tracks/24/path = NodePath("SoundLabel:modulate:a")
 tracks/24/interp = 1
 tracks/24/loop_wrap = true
 tracks/24/keys = {
-"times": PackedFloat32Array(0, 0.832, 1.196),
+"times": PackedFloat32Array(0, 0.4576, 0.6578),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -837,7 +819,7 @@ tracks/25/path = NodePath("HapticButton:scale")
 tracks/25/interp = 1
 tracks/25/loop_wrap = true
 tracks/25/keys = {
-"times": PackedFloat32Array(0, 0.884, 1.248),
+"times": PackedFloat32Array(0, 0.4862, 0.6864),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
@@ -849,7 +831,7 @@ tracks/26/path = NodePath("HapticButton:position:y")
 tracks/26/interp = 1
 tracks/26/loop_wrap = true
 tracks/26/keys = {
-"times": PackedFloat32Array(0, 0.884, 1.248),
+"times": PackedFloat32Array(0, 0.4862, 0.6864),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [604.0, 604.0, 590.0]
@@ -861,7 +843,7 @@ tracks/27/path = NodePath("HapticButton:modulate:a")
 tracks/27/interp = 1
 tracks/27/loop_wrap = true
 tracks/27/keys = {
-"times": PackedFloat32Array(0, 0.884, 1.248),
+"times": PackedFloat32Array(0, 0.4862, 0.6864),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -873,7 +855,7 @@ tracks/28/path = NodePath("HapticLabel:scale")
 tracks/28/interp = 1
 tracks/28/loop_wrap = true
 tracks/28/keys = {
-"times": PackedFloat32Array(0, 0.884, 1.248),
+"times": PackedFloat32Array(0, 0.4862, 0.6864),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
@@ -885,7 +867,7 @@ tracks/29/path = NodePath("HapticLabel:position:y")
 tracks/29/interp = 1
 tracks/29/loop_wrap = true
 tracks/29/keys = {
-"times": PackedFloat32Array(0, 0.884, 1.248),
+"times": PackedFloat32Array(0, 0.4862, 0.6864),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [676.0, 676.0, 662.0]
@@ -897,7 +879,7 @@ tracks/30/path = NodePath("HapticLabel:modulate:a")
 tracks/30/interp = 1
 tracks/30/loop_wrap = true
 tracks/30/keys = {
-"times": PackedFloat32Array(0, 0.884, 1.248),
+"times": PackedFloat32Array(0, 0.4862, 0.6864),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -905,7 +887,7 @@ tracks/30/keys = {
 
 [sub_resource type="Animation" id="Animation_hide"]
 resource_name = "hide"
-length = 0.6
+length = 0.33
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -913,7 +895,7 @@ tracks/0/path = NodePath("Backdrop:material:shader_parameter/radius_px")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.6),
+"times": PackedFloat32Array(0, 0.33),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [900.0, 0.0]
@@ -925,7 +907,7 @@ tracks/1/path = NodePath("TitleLabel:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.6, 0.6)]
@@ -937,7 +919,7 @@ tracks/2/path = NodePath("TitleLabel:position:y")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [230.0, 244.0]
@@ -949,7 +931,7 @@ tracks/3/path = NodePath("TitleLabel:modulate:a")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [1.0, 0.0]
@@ -961,7 +943,7 @@ tracks/4/path = NodePath("Sleeper:scale")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.6, 0.6)]
@@ -973,7 +955,7 @@ tracks/5/path = NodePath("Sleeper:position:y")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 14.0]
@@ -985,7 +967,7 @@ tracks/6/path = NodePath("Sleeper:modulate:a")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [1.0, 0.0]
@@ -997,7 +979,7 @@ tracks/7/path = NodePath("ResumeButton:scale")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.6, 0.6)]
@@ -1009,7 +991,7 @@ tracks/8/path = NodePath("ResumeButton:position:y")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [396.0, 410.0]
@@ -1021,7 +1003,7 @@ tracks/9/path = NodePath("ResumeButton:modulate:a")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [1.0, 0.0]
@@ -1033,7 +1015,7 @@ tracks/10/path = NodePath("ResumeLabel:scale")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.6, 0.6)]
@@ -1045,7 +1027,7 @@ tracks/11/path = NodePath("ResumeLabel:position:y")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [536.0, 550.0]
@@ -1057,7 +1039,7 @@ tracks/12/path = NodePath("ResumeLabel:modulate:a")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [1.0, 0.0]
@@ -1069,7 +1051,7 @@ tracks/13/path = NodePath("RestartButton:scale")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.6, 0.6)]
@@ -1081,7 +1063,7 @@ tracks/14/path = NodePath("RestartButton:position:y")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [590.0, 604.0]
@@ -1093,7 +1075,7 @@ tracks/15/path = NodePath("RestartButton:modulate:a")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [1.0, 0.0]
@@ -1105,7 +1087,7 @@ tracks/16/path = NodePath("RestartLabel:scale")
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.6, 0.6)]
@@ -1117,7 +1099,7 @@ tracks/17/path = NodePath("RestartLabel:position:y")
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [662.0, 676.0]
@@ -1129,7 +1111,7 @@ tracks/18/path = NodePath("RestartLabel:modulate:a")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [1.0, 0.0]
@@ -1141,7 +1123,7 @@ tracks/19/path = NodePath("SoundButton:scale")
 tracks/19/interp = 1
 tracks/19/loop_wrap = true
 tracks/19/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.6, 0.6)]
@@ -1153,7 +1135,7 @@ tracks/20/path = NodePath("SoundButton:position:y")
 tracks/20/interp = 1
 tracks/20/loop_wrap = true
 tracks/20/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [590.0, 604.0]
@@ -1165,7 +1147,7 @@ tracks/21/path = NodePath("SoundButton:modulate:a")
 tracks/21/interp = 1
 tracks/21/loop_wrap = true
 tracks/21/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [1.0, 0.0]
@@ -1177,7 +1159,7 @@ tracks/22/path = NodePath("SoundLabel:scale")
 tracks/22/interp = 1
 tracks/22/loop_wrap = true
 tracks/22/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.6, 0.6)]
@@ -1189,7 +1171,7 @@ tracks/23/path = NodePath("SoundLabel:position:y")
 tracks/23/interp = 1
 tracks/23/loop_wrap = true
 tracks/23/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [662.0, 676.0]
@@ -1201,7 +1183,7 @@ tracks/24/path = NodePath("SoundLabel:modulate:a")
 tracks/24/interp = 1
 tracks/24/loop_wrap = true
 tracks/24/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [1.0, 0.0]
@@ -1213,7 +1195,7 @@ tracks/25/path = NodePath("HapticButton:scale")
 tracks/25/interp = 1
 tracks/25/loop_wrap = true
 tracks/25/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.6, 0.6)]
@@ -1225,7 +1207,7 @@ tracks/26/path = NodePath("HapticButton:position:y")
 tracks/26/interp = 1
 tracks/26/loop_wrap = true
 tracks/26/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [590.0, 604.0]
@@ -1237,7 +1219,7 @@ tracks/27/path = NodePath("HapticButton:modulate:a")
 tracks/27/interp = 1
 tracks/27/loop_wrap = true
 tracks/27/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [1.0, 0.0]
@@ -1249,7 +1231,7 @@ tracks/28/path = NodePath("HapticLabel:scale")
 tracks/28/interp = 1
 tracks/28/loop_wrap = true
 tracks/28/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.6, 0.6)]
@@ -1261,7 +1243,7 @@ tracks/29/path = NodePath("HapticLabel:position:y")
 tracks/29/interp = 1
 tracks/29/loop_wrap = true
 tracks/29/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [662.0, 676.0]
@@ -1273,7 +1255,7 @@ tracks/30/path = NodePath("HapticLabel:modulate:a")
 tracks/30/interp = 1
 tracks/30/loop_wrap = true
 tracks/30/keys = {
-"times": PackedFloat32Array(0, 0.26),
+"times": PackedFloat32Array(0, 0.143),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [1.0, 0.0]
@@ -1397,7 +1379,8 @@ offset_bottom = 780.0
 pivot_offset = Vector2(180, 312)
 mouse_filter = 2
 
-[node name="Mascot" type="Panel" parent="Sleeper"]
+[node name="Mascot" parent="Sleeper" instance=ExtResource("11_block")]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 130.0
 offset_top = 262.0
@@ -1405,25 +1388,6 @@ offset_right = 230.0
 offset_bottom = 362.0
 pivot_offset = Vector2(50, 50)
 mouse_filter = 2
-theme_override_styles/panel = SubResource("Mascot_body")
-
-[node name="EyeLeft" type="Panel" parent="Sleeper/Mascot"]
-layout_mode = 0
-offset_left = 22.0
-offset_top = 42.0
-offset_right = 40.0
-offset_bottom = 52.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Mascot_eye")
-
-[node name="EyeRight" type="Panel" parent="Sleeper/Mascot"]
-layout_mode = 0
-offset_left = 60.0
-offset_top = 42.0
-offset_right = 78.0
-offset_bottom = 52.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Mascot_eye")
 
 [node name="ZBig" type="Label" parent="Sleeper"]
 layout_mode = 0
@@ -1594,9 +1558,15 @@ libraries = {
 &"": SubResource("AnimationLibrary_main")
 }
 
+[node name="ResumeTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.7
+one_shot = true
+
 [connection signal="pressed" from="ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="toggled" from="SoundButton" to="." method="_on_sound_button_toggled"]
 [connection signal="toggled" from="HapticButton" to="." method="_on_haptic_button_toggled"]
 [connection signal="animation_finished" from="AnimationController" to="." method="_on_animation_controller_animation_finished"]
 [connection signal="animation_finished" from="AnimationController/AnimationPlayer" to="AnimationController" method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="ResumeTimer" to="." method="_on_resume_timer_timeout"]

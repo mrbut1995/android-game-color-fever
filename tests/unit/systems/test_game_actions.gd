@@ -76,6 +76,14 @@ func test_rotate_changes_slot_bar_only() -> void:
 	assert_eq(actions.state.slots[BoardSpec.TOP], PackedInt32Array([0, 0, 1, 0, 0]))
 	assert_eq(actions.state.fire_turn, turn)
 
+func test_rotate_selects_the_rotated_slot() -> void:
+	var actions: GameActions = _make()
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([1, 0, 0, 0, 0]))
+	actions.state.set_slot(BoardSpec.LEFT, PackedInt32Array([2, 0, 0, 0, 0]))
+	actions.state.select_slot(BoardSpec.LEFT)
+	actions.rotate(BoardSpec.TOP, 1)
+	assert_eq(actions.state.selected_slot, BoardSpec.TOP)
+
 func test_successful_fire_scores_with_perfect_bonus_and_streak() -> void:
 	var actions: GameActions = _make()
 	var board: PackedInt32Array = _blank_board()

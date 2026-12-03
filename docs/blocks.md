@@ -115,3 +115,6 @@ Mỗi nấc xoay (`GestureTracker.rotated` → `GameActions.rotate`) `CrossArena
 - Mọi SVG block chung một viewBox VUÔNG (`0.415 0 83.17 83.17`) nên các lớp xếp khít trong ô vuông, không cần chỉnh kích thước từng lớp. Thân + gờ vừa chiều cao ô nên `body_extra_height = 0`.
 - Lớp trong `BlockCell`: `Art` (thân) → `EyeRig` → `Face` (lông mày + miệng, hoặc cả mặt vui/sợ) → `Eyes` (mắt chấm, chỉ hiện lúc bình thường để chớp/liếc; trục chớp ở `EYE_CENTER_Y`).
 - Godot không hỗ trợ filter SVG: bóng đổ, gờ và viền sáng được vẽ bằng các hình thường. Sinh lại toàn bộ SVG bằng `python3 tools/gen_block_svgs.py` (sửa màu/mặt trong `COLORS`).
+
+## Lưu ý: không dùng `position` cho Art / EyeRig / Ghost
+Các node này có anchor phủ kín ô. `position` trên Control như vậy đổi cả `offset_top` lẫn `offset_bottom`; nếu nơi khác ghi đè riêng `offset_top` thì chiều cao co dần mỗi lần `set_code` (lỗi block dẹt khi bấm chọn liên tục). `BlockCell._set_anchored_offsets()` đặt cả bốn offset tuyệt đối nên chiều cao luôn bằng `size.y + _body_extra`.

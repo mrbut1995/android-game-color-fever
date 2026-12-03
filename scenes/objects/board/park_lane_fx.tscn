@@ -152,7 +152,7 @@ tracks/9/keys = {
 
 [sub_resource type="Animation" id="Animation_run"]
 resource_name = "run"
-length = 0.78
+length = 0.468
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -160,7 +160,7 @@ tracks/0/path = NodePath(".:travel")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.0, 0.1, 0.4),
+"times": PackedFloat32Array(0, 0.06, 0.24),
 "transitions": PackedFloat32Array(0.5, 2.6, 1.0),
 "update": 0,
 "values": [0.0, -0.06, 1.0]
@@ -172,7 +172,7 @@ tracks/1/path = NodePath(".:tilt")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.0, 0.099, 0.1, 0.404, 0.405),
+"times": PackedFloat32Array(0, 0.0594, 0.06, 0.2424, 0.243),
 "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0),
 "update": 0,
 "values": [0.0, 0.0, 1.0, 1.0, 0.0]
@@ -184,7 +184,7 @@ tracks/2/path = NodePath(".:axis_scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.0, 0.1, 0.4, 0.405, 0.55, 0.7),
+"times": PackedFloat32Array(0, 0.06, 0.24, 0.243, 0.33, 0.42),
 "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
 "update": 0,
 "values": [1.0, 0.88, 1.7, 0.7, 1.1, 1.0]
@@ -196,7 +196,7 @@ tracks/3/path = NodePath(".:perp_scale")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.0, 0.1, 0.4, 0.405, 0.55, 0.7),
+"times": PackedFloat32Array(0, 0.06, 0.24, 0.243, 0.33, 0.42),
 "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
 "update": 0,
 "values": [1.0, 1.12, 0.75, 1.3, 0.92, 1.0]
@@ -208,7 +208,7 @@ tracks/4/path = NodePath(".:streak_len")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.0, 0.1, 0.25, 0.4, 0.46),
+"times": PackedFloat32Array(0, 0.06, 0.15, 0.24, 0.276),
 "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0),
 "update": 0,
 "values": [0.0, 0.0, 1.0, 0.5, 0.2]
@@ -220,7 +220,7 @@ tracks/5/path = NodePath(".:burst")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0.0, 0.405, 0.52),
+"times": PackedFloat32Array(0, 0.243, 0.312),
 "transitions": PackedFloat32Array(1.0, 0.5, 1.0),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -232,7 +232,7 @@ tracks/6/path = NodePath("Streak:modulate:a")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0.0, 0.1, 0.12, 0.4, 0.46),
+"times": PackedFloat32Array(0, 0.06, 0.072, 0.24, 0.276),
 "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0),
 "update": 0,
 "values": [0.0, 0.0, 0.85, 0.85, 0.0]
@@ -244,7 +244,7 @@ tracks/7/path = NodePath("Ring:modulate:a")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0.0, 0.4, 0.41, 0.54),
+"times": PackedFloat32Array(0, 0.24, 0.246, 0.324),
 "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0),
 "update": 0,
 "values": [0.0, 0.0, 0.9, 0.0]
@@ -256,7 +256,7 @@ tracks/8/path = NodePath("Ring:scale")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.0, 0.4, 0.54),
+"times": PackedFloat32Array(0, 0.24, 0.324),
 "transitions": PackedFloat32Array(1.0, 1.0, 1.0),
 "update": 0,
 "values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(2.1, 2.1)]
@@ -268,7 +268,7 @@ tracks/9/path = NodePath("Particles:modulate:a")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0.0, 0.405, 0.415, 0.52),
+"times": PackedFloat32Array(0, 0.243, 0.249, 0.312),
 "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0),
 "update": 0,
 "values": [0.0, 0.0, 1.0, 0.0]

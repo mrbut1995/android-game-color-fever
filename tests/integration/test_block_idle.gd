@@ -244,3 +244,17 @@ func test_rapid_selection_toggles_leave_cell_in_sane_pose() -> void:
 	var art: Control = cell.get_node("%Art") as Control
 	assert_true(art.scale.y > 0.85 and art.scale.y < 1.15)
 	cell.queue_free()
+
+func test_art_height_stays_constant_while_hopping_and_toggling() -> void:
+	var cell: BlockCell = _make_cell()
+	cell.set_code(BlockCodes.RED)
+	var art: Control = cell.get_node("%Art") as Control
+	var rig: Control = cell.get_node("%EyeRig") as Control
+	var height: float = art.size.y
+	for i in 30:
+		cell.hop = float(i % 11)
+		cell.set_code(BlockCodes.RED)
+		cell.set_mood(BlockCell.Mood.HAPPY if i % 2 == 0 else BlockCell.Mood.NORMAL)
+		assert_almost_eq(art.size.y, height)
+		assert_almost_eq(rig.size.y, height)
+	cell.queue_free()

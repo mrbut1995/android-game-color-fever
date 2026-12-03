@@ -148,6 +148,10 @@ func replay_happy(delay: float = 0.0) -> void:
 	_pending_mood = Mood.HAPPY
 	_mood_timer.start(delay)
 
+## Mã màu đang hiển thị (0 = ô trống).
+func get_code() -> int:
+	return _code
+
 func get_mood() -> Mood:
 	return _mood
 

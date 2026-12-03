@@ -1,19 +1,22 @@
 extends BasePopup
 class_name PausePopup
-## Popup Pause (mockup PB + hiệu ứng SB): bàn cờ được che, mascot ngủ, Resume tròn lớn, Restart, công tắc Sound/Rung.
+## Popup Pause (mockup PB + hiệu ứng SB): bàn cờ được che, khối mascot (màu ngẫu nhiên) ngủ, Resume tròn lớn, Restart, công tắc Sound/Rung.
 ## Hiện bằng vòng tròn mở từ nút Pause; `close()` chạy animation tắt rồi mới đóng thật.
 ## Dùng qua PopupManager.show_pause(): trả về ACTION_RESUME hoặc ACTION_RESTART.
 ##
 ## Scene contract
 ## Exports:  close_on_click_outside (inherited), sound_on_icon, sound_off_icon, haptic_on_icon, haptic_off_icon
 ## Emits:    chosen, closed (inherited)
-## Handlers wired in scene: _on_resume_button_pressed, _on_restart_button_pressed, _on_sound_button_toggled, _on_haptic_button_toggled, _on_animation_controller_animation_finished
+## Handlers wired in scene: _on_resume_timer_timeout, _on_resume_button_pressed, _on_restart_button_pressed, _on_sound_button_toggled, _on_haptic_button_toggled, _on_animation_controller_animation_finished
 ## Subscribes in code (EventBus/Model): (none)
 
 signal chosen(action: StringName)
 
 const ACTION_RESUME: StringName = &"resume"
 const ACTION_RESTART: StringName = &"restart"
+## Màu khối mascot được chọn ngẫu nhiên trong dải màu thường (không gồm trắng/đen).
+const MASCOT_FIRST_CODE: int = BlockCodes.RED
+const MASCOT_LAST_CODE: int = BlockCodes.GREEN
 
 @export var sound_on_icon: Texture2D
 @export var sound_off_icon: Texture2D
@@ -31,6 +34,8 @@ var _hide_done: bool = false
 @onready var _resume_button: Button = %ResumeButton
 @onready var _restart_button: Button = %RestartButton
 @onready var _anim: PausePopupAnimationController = %AnimationController
+@onready var _mascot: BlockCell = %Mascot
+@onready var _resume_timer: Timer = %ResumeTimer
 
 func _on_popup_ready() -> void:
 	App.set_paused(true)
@@ -39,6 +44,7 @@ func _on_popup_ready() -> void:
 	_haptic_button.set_pressed_no_signal(data.haptic_enabled)
 	_refresh_icons()
 	_set_buttons_disabled(true)
+	_mascot.set_code(randi_range(MASCOT_FIRST_CODE, MASCOT_LAST_CODE))
 	_anim.play_show()
 
 ## Tắt có animation: bỏ qua khi chưa hiện xong hoặc đang tắt; xong animation thì đóng thật.
@@ -72,7 +78,17 @@ func _on_close() -> void:
 	if not _answered:
 		chosen.emit(ACTION_RESUME)
 
+## Resume: khối mascot vui lên trong chốc lát (0.5–1s, chỉnh ở wait_time của ResumeTimer) rồi mới về game.
 func _on_resume_button_pressed() -> void:
+	if _answered or _hiding:
+		return
+	_set_buttons_disabled(true)
+	_mascot.set_mood(BlockCell.Mood.HAPPY)
+	_resume_timer.start()
+
+func _on_resume_timer_timeout() -> void:
+	if _answered or _hiding:
+		return
 	_choose(ACTION_RESUME)
 
 func _on_restart_button_pressed() -> void:

@@ -91,3 +91,24 @@ func test_closing_without_a_choice_means_resume() -> void:
 	popup.close()
 	await _finish_hide(popup)
 	assert_eq(actions, [PausePopup.ACTION_RESUME] as Array[StringName])
+
+func test_mascot_is_a_block_with_a_normal_color() -> void:
+	var popup: PausePopup = await _spawn()
+	var mascot: BlockCell = popup.get_node("%Mascot") as BlockCell
+	assert_true(mascot.get_code() >= PausePopup.MASCOT_FIRST_CODE and mascot.get_code() <= PausePopup.MASCOT_LAST_CODE)
+	popup.free()
+
+func test_resume_makes_mascot_happy_then_answers_after_the_wait() -> void:
+	var popup: PausePopup = await _spawn()
+	await _finish_show(popup)
+	var actions: Array[StringName] = []
+	popup.chosen.connect(actions.append)
+	(popup.get_node("%ResumeButton") as Button).pressed.emit()
+	var mascot: BlockCell = popup.get_node("%Mascot") as BlockCell
+	assert_eq(mascot.get_mood(), BlockCell.Mood.HAPPY)
+	assert_true(actions.is_empty(), "chưa trả lời khi khối còn đang vui")
+	var timer: Timer = popup.get_node("%ResumeTimer") as Timer
+	assert_true(timer.wait_time >= 0.5 and timer.wait_time <= 1.0)
+	timer.timeout.emit()
+	assert_eq(actions, [PausePopup.ACTION_RESUME] as Array[StringName])
+	popup.free()
