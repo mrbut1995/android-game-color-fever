@@ -104,6 +104,10 @@ func bind(state: GameState, actions: GameActions) -> void:
 	_state.slots_changed.connect(_refresh)  # code-connect: model
 	_refresh()
 
+## Hình chữ nhật (toạ độ toàn cục) của Slot `side`: để màn chơi đặt hint tay đúng chỗ.
+func slot_global_rect(side: int) -> Rect2:
+	return _slot_views[side].get_global_rect()
+
 func _refresh() -> void:
 	_gestures.set_occupied(_occupied())
 	var shown: PackedInt32Array = _fx_board if _fx_active else _state.board

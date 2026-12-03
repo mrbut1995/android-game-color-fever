@@ -59,6 +59,14 @@ class_name GameConfig
 ## Bước xoay vòng một nấc (dp).
 @export var rotate_step: float = 46.0
 
+@export_group("Hint")
+## Hint tay hiện khi người chơi đứng yên bấy nhiêu phần của thời gian một lượt (1/3 thanh đếm ngược).
+@export_range(0.1, 1.0, 0.01) var hint_idle_fraction: float = 0.33
+## Hệ số tốc độ đồng hồ lượt khi hint đang hiện (nhỏ hơn 1 = chậm lại để người chơi kịp hiểu).
+@export_range(0.1, 1.0, 0.05) var hint_time_scale: float = 0.5
+## Chỉ hiện hint trong bấy nhiêu lượt bắn đầu của ván.
+@export_range(0, 20) var hint_max_turns: int = 5
+
 @export_group("Difficulty")
 @export var stages: Array[StageDefinition] = []
 

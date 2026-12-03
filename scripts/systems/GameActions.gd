@@ -9,6 +9,8 @@ signal fire_started(side: int, bar: PackedInt32Array, board_before: PackedInt32A
 signal park_started(side: int, bar: PackedInt32Array)
 signal fired(side: int, result: FireResult, line: LineClearResult, gained: int)
 signal rejected(side: int)
+## Người chơi xoay thanh của Slot (steps khác 0).
+signal rotated(side: int, steps: int)
 signal game_over(reason: Reason)
 
 enum Reason { TIME_UP, DEADLOCK }
@@ -74,6 +76,7 @@ func rotate(side: int, steps: int) -> void:
 	# Quẹt xoay một thanh thì thanh đó thành thanh đang chọn.
 	if state.selected_slot != side:
 		state.select_slot(side)
+	rotated.emit(side, steps)
 	_check_deadlock()
 
 ## Bắn Slot. Trả về false nếu bị Reject (tràn viền) hoặc không bắn được.

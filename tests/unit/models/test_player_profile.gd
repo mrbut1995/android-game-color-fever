@@ -26,3 +26,13 @@ func test_submit_score_tracks_best_and_round_trips() -> void:
 	var copy: PlayerProfile = PlayerProfile.new()
 	copy.from_dict(profile.to_dict())
 	assert_eq(copy.best_score, 100)
+
+func test_hints_learned_mark_once_and_round_trip() -> void:
+	var profile: PlayerProfile = PlayerProfile.new()
+	assert_false(profile.has_learned(HintPick.KEY_PARK))
+	assert_true(profile.mark_learned(HintPick.KEY_PARK))
+	assert_false(profile.mark_learned(HintPick.KEY_PARK))
+	var copy: PlayerProfile = PlayerProfile.new()
+	copy.from_dict(profile.to_dict())
+	assert_true(copy.has_learned(HintPick.KEY_PARK))
+	assert_false(copy.has_learned(HintPick.KEY_FIRE))

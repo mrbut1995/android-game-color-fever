@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_ui_scene.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/screens/BlockGameScene.gd" id="2_script"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/fx/ambient_bubbles.tscn" id="8_bubbles"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fx/score_stamp.tscn" id="9_stamp"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fx/clear_celebration.tscn" id="10_celebration"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/hand_hint.tscn" id="11_hand"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
 offsets = PackedFloat32Array(0, 1)
@@ -207,7 +208,6 @@ _data = {
 [node name="BlockGame" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 config = ExtResource("3_config")
-use_demo_state = true
 stamp_scene = ExtResource("9_stamp")
 celebration_scene = ExtResource("10_celebration")
 
@@ -273,3 +273,7 @@ libraries = {
 [connection signal="park_flight_started" from="UI/Arena" to="." method="_on_arena_park_flight_started"]
 [connection signal="animation_finished" from="Controllers/AnimationController/AnimationPlayer" to="Controllers/AnimationController" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="Controllers/AnimationController" to="." method="_on_enter_controller_animation_finished"]
+
+[node name="HandHint" parent="UI/FxLayer" index="0" instance=ExtResource("11_hand")]
+unique_name_in_owner = true
+layout_mode = 0

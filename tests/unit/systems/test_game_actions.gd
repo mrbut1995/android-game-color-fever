@@ -282,3 +282,16 @@ func test_failed_park_does_not_emit_park_started() -> void:
 	actions.park_started.connect(_on_park_started)
 	assert_false(actions.park(BoardSpec.TOP))
 	assert_eq(_park_started_count, 0)
+
+var _rotated_sides: Array[int] = []
+
+func _on_rotated(side: int, _steps: int) -> void:
+	_rotated_sides.append(side)
+
+func test_rotate_emits_rotated_signal() -> void:
+	var actions: GameActions = _make()
+	actions.rotated.connect(_on_rotated)
+	actions.park(BoardSpec.BOTTOM)
+	actions.rotate(BoardSpec.BOTTOM, 1)
+	assert_eq(_rotated_sides.size(), 1)
+	assert_eq(_rotated_sides[0], BoardSpec.BOTTOM)

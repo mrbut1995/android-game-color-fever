@@ -6,7 +6,7 @@ class_name BlockGameScene
 ## Exports:  config (GameConfig), use_demo_state (ván mẫu của mockup để duyệt giao diện), seed_value (0 = ngẫu nhiên), stamp_scene (ScoreStamp), celebration_scene (ClearCelebration)
 ## Emits:    (none)
 ## Handlers wired in scene: _on_hud_pause_requested, _on_hud_settings_requested, _on_arena_park_flight_started, _on_arena_park_fx_finished, _on_arena_fire_fx_finished, _on_enter_controller_animation_finished
-## Subscribes in code (EventBus/Model): GameActions.game_over / park_started / fired, ScoreStamp.shaken, PopupManager.show_revive / show_game_over
+## Subscribes in code (EventBus/Model): GameActions.game_over / park_started / fired / rotated, HintDirector.hint_shown / hint_hidden / learned, ScoreStamp.shaken, PopupManager.show_revive / show_game_over
 
 ## Điểm giữa theo tỉ lệ kích thước.
 const HALF: float = 0.5
@@ -28,9 +28,11 @@ const CELEBRATION_LIFT: float = 0.3
 @onready var _dock: BarDock = %Dock
 @onready var _enter: ScreenEnterAnimationController = %AnimationController
 @onready var _fx_layer: Control = %FxLayer
+@onready var _hand_hint: HandHint = %HandHint
 
 var _state: GameState
 var _actions: GameActions
+var _hints: HintDirector
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## Đang chạy animation vào màn (JA): chưa nhận cử chỉ, đồng hồ chưa chạy.
 var _entering: bool = false
@@ -55,6 +57,13 @@ func _start_run() -> void:
 	_actions.game_over.connect(_on_actions_game_over)  # code-connect: model
 	_actions.park_started.connect(_on_actions_park_started)  # code-connect: model
 	_actions.fired.connect(_on_actions_fired)  # code-connect: model
+	_actions.rotated.connect(_on_actions_rotated)  # code-connect: model
+	_hints = HintDirector.new(config, SaveManager.profile)
+	_hints.bind(_state)
+	_hints.hint_shown.connect(_on_hints_hint_shown)  # code-connect: model
+	_hints.hint_hidden.connect(_on_hints_hint_hidden)  # code-connect: model
+	_hints.learned.connect(_on_hints_learned)  # code-connect: model
+	_hand_hint.hide_hint()
 	_pending_gained = 0
 	_pending_cleared = false
 	_hud.bind(_state)
@@ -67,9 +76,19 @@ func _start_run() -> void:
 func _process(delta: float) -> void:
 	if _actions == null:
 		return
-	if not _entering:
-		_actions.tick(delta)
 	_arena.input_enabled = not _entering and not _actions.is_over and not popup_controller.has_open_popup()
+	_hints.tick(delta, _arena.input_enabled)
+	if not _entering:
+		_actions.tick(delta * _hints.time_scale())
+
+## Mọi lần chạm màn: hint tay tắt và đếm lại thời gian đứng yên.
+func _input(event: InputEvent) -> void:
+	if _hints == null:
+		return
+	var is_touch: bool = event is InputEventScreenTouch or event is InputEventScreenDrag or event is InputEventMouseButton
+	var is_mouse_drag: bool = event is InputEventMouseMotion and (event as InputEventMouseMotion).button_mask != 0
+	if is_touch or is_mouse_drag:
+		_hints.note_input()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(InputActions.UI_CANCEL) and not popup_controller.has_open_popup():
@@ -115,6 +134,7 @@ func _on_enter_controller_animation_finished(animation_name: StringName) -> void
 ## Park (IC): Dock giữ thanh cũ, các ô trống của Slot hiện ra trước; rồi khối bay vào Slot và thanh mới rơi xuống Dock.
 func _on_actions_park_started(side: int, bar: PackedInt32Array) -> void:
 	GameLog.info("game", "park_started side=%d" % side)
+	_hints.note_learned(HintPick.KEY_PARK)
 	_dock.hold()
 	_arena.play_park_fx(side, bar, _dock.cell_global_centers())
 
@@ -128,6 +148,24 @@ func _on_actions_fired(_side: int, _result: FireResult, line: LineClearResult, g
 	GameLog.info("game", "fired side=%d gained=%d lines=%d" % [_side, gained, line.lines])
 	_pending_gained = gained
 	_pending_cleared = line.lines > 0
+	_hints.note_learned(HintPick.KEY_FIRE)
+
+func _on_actions_rotated(_side: int, _steps: int) -> void:
+	_hints.note_learned(HintPick.KEY_ROTATE)
+
+## Hint tay: đặt đúng Slot cần chỉ (toạ độ toàn cục → toạ độ của FxLayer).
+func _on_hints_hint_shown(kind: int, side: int) -> void:
+	GameLog.info("hint", "hiện hint kind=%d side=%d" % [kind, side])
+	var rect: Rect2 = _arena.slot_global_rect(side)
+	var centre: Vector2 = _fx_layer.get_global_transform().affine_inverse() * (rect.position + rect.size * HALF)
+	_hand_hint.show_hint(kind, side, centre, rect.size)
+
+func _on_hints_hint_hidden() -> void:
+	_hand_hint.hide_hint()
+
+func _on_hints_learned(key: String) -> void:
+	GameLog.info("hint", "đã biết thao tác %s" % key)
+	SaveManager.save_profile()
 
 ## Khối đã va chạm xong: điểm đóng dấu giữa board, dọn hàng thì thêm pháo giấy.
 func _on_arena_fire_fx_finished() -> void:
