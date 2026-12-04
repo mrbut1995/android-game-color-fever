@@ -1,5 +1,5 @@
 extends TestCase
-## Luật chọn hint tay: thứ tự đặt thanh → xoay → bắn, bỏ qua thao tác đã biết, chỉ trong vài lượt đầu.
+## Luật chọn hint tay theo từng lượt: chưa chọn thanh + còn Slot trống → PARK; có thanh chưa xoay → ROTATE; còn lại → FIRE.
 
 func _state() -> GameState:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -9,8 +9,15 @@ func _state() -> GameState:
 func _none() -> Array[String]:
 	return []
 
+func _rotated() -> Array[String]:
+	return [HintPick.KEY_ROTATE]
+
 func _bar() -> PackedInt32Array:
 	return PackedInt32Array([BlockCodes.RED, BlockCodes.BLUE, BlockCodes.EMPTY, BlockCodes.EMPTY, BlockCodes.EMPTY])
+
+func _fill_all(state: GameState) -> void:
+	for side in BoardSpec.SLOT_COUNT:
+		state.set_slot(side, _bar())
 
 func test_new_player_is_pointed_at_the_bottom_slot_first() -> void:
 	var pick: HintPick = HintRules.pick(_state(), _none())
@@ -24,41 +31,47 @@ func test_park_hint_skips_occupied_slots() -> void:
 	assert_eq(pick.kind, HintPick.Kind.PARK)
 	assert_eq(pick.side, BoardSpec.LEFT)
 
-func test_after_parking_rotate_comes_next_then_fire() -> void:
+func test_selected_slot_without_rotating_gets_the_rotate_hint() -> void:
 	var state: GameState = _state()
 	state.set_slot(BoardSpec.RIGHT, _bar())
 	state.select_slot(BoardSpec.RIGHT)
-	var profile: Array[String] = []
-	profile.append(HintPick.KEY_PARK)
-	var rotate_pick: HintPick = HintRules.pick(state, profile)
-	assert_eq(rotate_pick.kind, HintPick.Kind.ROTATE)
-	assert_eq(rotate_pick.side, BoardSpec.RIGHT)
-	profile.append(HintPick.KEY_ROTATE)
-	var fire_pick: HintPick = HintRules.pick(state, profile)
-	assert_eq(fire_pick.kind, HintPick.Kind.FIRE)
-	assert_eq(fire_pick.side, BoardSpec.RIGHT)
+	var pick: HintPick = HintRules.pick(state, _none())
+	assert_eq(pick.kind, HintPick.Kind.ROTATE)
+	assert_eq(pick.side, BoardSpec.RIGHT)
 
-func test_nothing_left_to_teach_gives_none() -> void:
+func test_after_rotating_the_fire_hint_comes() -> void:
 	var state: GameState = _state()
-	state.set_slot(BoardSpec.BOTTOM, _bar())
-	var profile: Array[String] = []
-	for key in [HintPick.KEY_PARK, HintPick.KEY_ROTATE, HintPick.KEY_FIRE]:
-		profile.append(key)
-	assert_eq(HintRules.pick(state, profile).kind, HintPick.Kind.NONE)
+	state.set_slot(BoardSpec.RIGHT, _bar())
+	state.select_slot(BoardSpec.RIGHT)
+	var pick: HintPick = HintRules.pick(state, _rotated())
+	assert_eq(pick.kind, HintPick.Kind.FIRE)
+	assert_eq(pick.side, BoardSpec.RIGHT)
+
+func test_no_park_hint_when_every_slot_is_taken() -> void:
+	var state: GameState = _state()
+	_fill_all(state)
+	var pick: HintPick = HintRules.pick(state, _none())
+	assert_eq(pick.kind, HintPick.Kind.ROTATE)
+	assert_eq(HintRules.pick(state, _rotated()).kind, HintPick.Kind.FIRE)
+
+func test_unselected_bars_with_a_free_slot_still_start_with_park() -> void:
+	var state: GameState = _state()
+	state.set_slot(BoardSpec.TOP, _bar())
+	assert_eq(HintRules.pick(state, _none()).kind, HintPick.Kind.PARK)
 
 func test_no_hint_after_the_first_few_turns() -> void:
 	var state: GameState = _state()
 	state.set_progress(0, 0, state.config.hint_max_turns + 1)
 	assert_eq(HintRules.pick(state, _none()).kind, HintPick.Kind.NONE)
 
-func test_fire_hint_needs_a_slot_that_can_shoot() -> void:
+func test_nothing_to_point_at_without_bars_and_without_free_slots() -> void:
 	var state: GameState = _state()
-	var profile: Array[String] = []
-	profile.append(HintPick.KEY_PARK)
-	profile.append(HintPick.KEY_ROTATE)
-	assert_eq(HintRules.pick(state, profile).kind, HintPick.Kind.NONE)
-	state.set_slot(BoardSpec.BOTTOM, _bar())
-	assert_eq(HintRules.pick(state, profile).kind, HintPick.Kind.FIRE)
+	state.set_progress(0, 0, state.config.hint_max_turns + 1)
+	assert_eq(HintRules.pick(state, _rotated()).kind, HintPick.Kind.NONE)
+
+func test_reason_text_is_always_given() -> void:
+	var result: Array = HintRules.pick_with_reason(_state(), _none())
+	assert_false(str(result[1]).is_empty())
 
 func test_key_for_matches_constants() -> void:
 	assert_eq(HintPick.key_for(HintPick.Kind.PARK), HintPick.KEY_PARK)

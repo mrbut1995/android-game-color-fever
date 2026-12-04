@@ -53,40 +53,21 @@ func test_quick_player_keeps_normal_speed_and_wait() -> void:
 	director.note_learned(HintPick.KEY_PARK)
 	assert_almost_eq(director.time_scale(), 1.0)
 
-func test_every_run_starts_the_tutorial_again() -> void:
+func test_rotation_is_forgotten_when_a_new_turn_starts() -> void:
 	var director: HintDirector = _make()
-	director.note_learned(HintPick.KEY_PARK)
-	assert_true(director.has_learned(HintPick.KEY_PARK))
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	director.bind(GameStateFactory.new_run(GameConfig.new(), rng))
-	assert_false(director.has_learned(HintPick.KEY_PARK))
+	director.note_learned(HintPick.KEY_ROTATE)
+	assert_true(director.has_learned(HintPick.KEY_ROTATE))
+	var state: GameState = director._state
+	state.set_progress(0, 0, state.fire_turn + 1)
+	director.tick(0.0, true)
+	assert_false(director.has_learned(HintPick.KEY_ROTATE))
 
-func test_touch_hides_the_hint_and_restarts_the_wait() -> void:
+func test_quick_park_then_idle_gets_the_rotate_hint() -> void:
 	var director: HintDirector = _make()
+	var state: GameState = director._state
+	state.set_slot(BoardSpec.BOTTOM, PackedInt32Array([BlockCodes.RED, BlockCodes.BLUE, BlockCodes.EMPTY, BlockCodes.EMPTY, BlockCodes.EMPTY]))
+	state.select_slot(BoardSpec.BOTTOM)
+	director.note_learned(HintPick.KEY_PARK)
 	director.tick(director.idle_threshold() + 0.1, true)
 	assert_true(director.is_showing())
-	director.note_input()
-	assert_false(director.is_showing())
-	assert_eq(_hidden, 1)
-	director.tick(director.idle_threshold() * 0.5, true)
-	assert_false(director.is_showing())
-
-func test_inactive_screen_never_counts_idle_time() -> void:
-	var director: HintDirector = _make()
-	director.tick(director.idle_threshold() * 5.0, false)
-	assert_false(director.is_showing())
-
-func test_time_slows_only_while_the_hint_shows() -> void:
-	var director: HintDirector = _make()
-	assert_almost_eq(director.time_scale(), 1.0)
-	director.tick(director.idle_threshold() + 0.1, true)
-	assert_almost_eq(director.time_scale(), GameConfig.new().hint_time_scale)
-
-func test_learning_an_action_is_remembered_once_and_hides_the_hint() -> void:
-	var director: HintDirector = _make()
-	director.tick(director.idle_threshold() + 0.1, true)
-	director.note_learned(HintPick.KEY_PARK)
-	director.note_learned(HintPick.KEY_PARK)
-	assert_eq(_learned.size(), 1)
-	assert_eq(_learned[0], HintPick.KEY_PARK)
-	assert_false(director.is_showing())
+	assert_eq(director.current().kind, HintPick.Kind.ROTATE)

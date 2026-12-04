@@ -1,36 +1,40 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/GameOverPopup.gd" id="2_script"]
-[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_trophy.svg" id="3_x"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_replay.svg" id="4_x"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_home.svg" id="5_x"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_share.svg" id="6_x"]
-[ext_resource type="PackedScene" path="res://scenes/objects/ui/stat_tile.tscn" id="7_x"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/stat_column.tscn" id="7_x"]
 [ext_resource type="Script" path="res://scripts/objects/ui/DigitRow.gd" id="8_x"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ui/score_digit_large.tscn" id="9_x"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="10_block"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/crown.svg" id="11_crown"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_star.svg" id="12_star"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_flip.svg" id="13_flip"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_flame.svg" id="14_flame"]
+[ext_resource type="Shader" path="res://assets/shaders/iris_reveal.gdshader" id="15_iris"]
+[ext_resource type="Script" path="res://scripts/objects/ui/popups/GameOverPopupAnimationController.gd" id="16_anim"]
 
-[sub_resource type="StyleBoxFlat" id="Card"]
-bg_color = Color(1, 1, 1, 1)
-border_width_bottom = 8
-border_color = Color(0.949, 0.7765, 0.8588, 1)
-corner_radius_top_left = 34
-corner_radius_top_right = 34
-corner_radius_bottom_right = 34
-corner_radius_bottom_left = 34
-content_margin_left = 22
-content_margin_top = 26
-content_margin_right = 22
-content_margin_bottom = 16
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iris"]
+shader = ExtResource("15_iris")
+shader_parameter/center_px = Vector2(180, 380)
+shader_parameter/radius_px = 2000.0
+shader_parameter/size_px = Vector2(360, 780)
+shader_parameter/edge_px = 1.5
 
-[sub_resource type="StyleBoxFlat" id="BadgeGold"]
-bg_color = Color(1, 0.7608, 0.102, 1)
-border_width_bottom = 8
-border_color = Color(0.72, 0.52, 0.04, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
+[sub_resource type="Gradient" id="Gradient_back"]
+offsets = PackedFloat32Array(0, 0.21, 0.27, 1)
+colors = PackedColorArray(1, 0.8667, 0.9255, 0, 1, 0.8667, 0.9255, 0, 1, 0.8902, 0.9333, 1, 1, 0.9529, 0.8627, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_back"]
+gradient = SubResource("Gradient_back")
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_confetti"]
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1)
+colors = PackedColorArray(1, 0.498, 0.686, 1, 1, 0.8235, 0.2471, 1, 0.4353, 0.6588, 1, 1, 0.3569, 0.8588, 0.5882, 1, 0.7098, 0.549, 1, 1, 1, 0.604, 0.3608, 1)
 
 [sub_resource type="StyleBoxFlat" id="Pink_n"]
 bg_color = Color(1, 0.3608, 0.5412, 1)
@@ -58,100 +62,1028 @@ corner_radius_top_left = 22
 corner_radius_top_right = 22
 corner_radius_bottom_right = 22
 corner_radius_bottom_left = 22
-content_margin_left = 0
 content_margin_top = 4
-content_margin_right = 0
-content_margin_bottom = 0
-
-[sub_resource type="StyleBoxFlat" id="Round_n"]
+[sub_resource type="StyleBoxFlat" id="Wh_n"]
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 6
 border_color = Color(0.949, 0.7765, 0.8588, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
 
-[sub_resource type="StyleBoxFlat" id="Round_h"]
-bg_color = Color(1, 0.9451, 0.9647, 1)
+[sub_resource type="StyleBoxFlat" id="Wh_h"]
+bg_color = Color(1, 0.97, 0.985, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 6
 border_color = Color(0.949, 0.7765, 0.8588, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
 
-[sub_resource type="StyleBoxFlat" id="Round_p"]
-bg_color = Color(1, 0.9451, 0.9647, 1)
+[sub_resource type="StyleBoxFlat" id="Wh_p"]
+bg_color = Color(0.98, 0.93, 0.96, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 2
 border_color = Color(0.949, 0.7765, 0.8588, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-content_margin_left = 0
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
 content_margin_top = 4
-content_margin_right = 0
-content_margin_bottom = 0
-
+[sub_resource type="StyleBoxFlat" id="Ribbon"]
+bg_color = Color(1, 0.8235, 0.2471, 1)
+border_width_bottom = 5
+border_color = Color(0.851, 0.6431, 0, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 26
+content_margin_right = 26
+content_margin_top = 2
+content_margin_bottom = 4
+[sub_resource type="StyleBoxFlat" id="Chip"]
+bg_color = Color(1, 0.9451, 0.9647, 1)
+border_width_bottom = 3
+border_color = Color(0.949, 0.851, 0.902, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 16
+content_margin_right = 16
+content_margin_top = 2
+content_margin_bottom = 3
 [sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[sub_resource type="StyleBoxLine" id="Divider"]
+color = Color(0.949, 0.7765, 0.8588, 1)
+grow_begin = -2.0
+grow_end = -2.0
+thickness = 2
+vertical = true
+
+[sub_resource type="Animation" id="Animation_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Backdrop:material:shader_parameter/radius_px")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2000.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:roll_progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mascot:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(105, 218)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Mascot:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Mascot:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Mascot:modulate:a")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Crown:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(148, 182)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Crown:modulate:a")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CaptionLabel:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 140)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CaptionLabel:modulate:a")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Ribbon:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(98, 380)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Ribbon:modulate:a")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("HintChip:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(80, 386)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("HintChip:modulate:a")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Digits:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 436)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Digits:modulate:a")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("GainLabel:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 506)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("GainLabel:modulate:a")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Stats:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(30, 548)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Stats:modulate:a")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Buttons:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(24, 646)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Buttons:modulate:a")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("HomeButton:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(120, 718)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("HomeButton:modulate:a")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_show"]
+resource_name = "show"
+length = 3.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Backdrop:material:shader_parameter/radius_px")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 1.1),
+"transitions": PackedFloat32Array(1, 1, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 900.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CaptionLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9, 1.23, 1.45),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(-380, 140), Vector2(-380, 140), Vector2(15.200000000000001, 140), Vector2(0, 140)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CaptionLabel:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.9, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ribbon:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.83, 2.05),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(478, 380), Vector2(478, 380), Vector2(82.8, 380), Vector2(98, 380)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Ribbon:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("HintChip:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.83, 2.05),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(460, 386), Vector2(460, 386), Vector2(64.8, 386), Vector2(80, 386)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("HintChip:modulate:a")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Digits:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.65, 1.98, 2.2),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(-380, 436), Vector2(-380, 436), Vector2(15.200000000000001, 436), Vector2(0, 436)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Digits:modulate:a")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.65, 1.85),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("GainLabel:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.3, 2.63, 2.85),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(380, 506), Vector2(380, 506), Vector2(-15.200000000000001, 506), Vector2(0, 506)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("GainLabel:modulate:a")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 2.3, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Stats:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 2.5, 2.83, 3.05),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(-350, 548), Vector2(-350, 548), Vector2(45.2, 548), Vector2(30, 548)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Stats:modulate:a")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 2.5, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Buttons:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 2.7, 3.03, 3.25),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(404, 646), Vector2(404, 646), Vector2(8.799999999999999, 646), Vector2(24, 646)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Buttons:modulate:a")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 2.7, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("HomeButton:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 2.9, 3.23, 3.45),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(-260, 718), Vector2(-260, 718), Vector2(135.2, 718), Vector2(120, 718)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("HomeButton:modulate:a")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 2.9, 3.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Mascot:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.0, 1.4),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(105, 258), Vector2(105, 258), Vector2(105, 202), Vector2(105, 218)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Mascot:scale")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.0, 1.4),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(0.1, 0.1), Vector2(1.15, 1.15), Vector2(1, 1)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Mascot:rotation")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.0, 1.4),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [-3.4907, -3.4907, 0.2094, 0.0]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Mascot:modulate:a")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Crown:position")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.0, 2.05),
+"transitions": PackedFloat32Array(1, 1, 2, 1),
+"update": 0,
+"values": [Vector2(148, -58), Vector2(148, -58), Vector2(148, 192), Vector2(148, 182)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Crown:modulate:a")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.55),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath(".:roll_progress")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 1.75, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/24/type = "method"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath(".")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(1.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_emit_confetti"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_hide"]
+resource_name = "hide"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Backdrop:material:shader_parameter/radius_px")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.6),
+"transitions": PackedFloat32Array(1, 1, 2),
+"update": 0,
+"values": [900.0, 900.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CaptionLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0, 0.3),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Vector2(0, 140), Vector2(0, 140), Vector2(0, 190)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CaptionLabel:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0, 0.3),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ribbon:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.02, 0.32),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Vector2(98, 380), Vector2(98, 380), Vector2(98, 430)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Ribbon:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.02, 0.32),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("HintChip:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.34),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Vector2(80, 386), Vector2(80, 386), Vector2(80, 436)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("HintChip:modulate:a")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.34),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Digits:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.36),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Vector2(0, 436), Vector2(0, 436), Vector2(0, 486)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Digits:modulate:a")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.36),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("GainLabel:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.38),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Vector2(0, 506), Vector2(0, 506), Vector2(0, 556)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("GainLabel:modulate:a")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.38),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Stats:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Vector2(30, 548), Vector2(30, 548), Vector2(30, 598)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Stats:modulate:a")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Buttons:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.42),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Vector2(24, 646), Vector2(24, 646), Vector2(24, 696)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Buttons:modulate:a")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.42),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("HomeButton:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.44),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Vector2(120, 718), Vector2(120, 718), Vector2(120, 768)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("HomeButton:modulate:a")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.44),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Mascot:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.46),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Vector2(105, 218), Vector2(105, 218), Vector2(105, 268)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Mascot:modulate:a")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.46),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Crown:position")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.48),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Vector2(148, 182), Vector2(148, 182), Vector2(148, 232)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Crown:modulate:a")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.48),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_main"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"show": SubResource("Animation_show"),
+&"hide": SubResource("Animation_hide")
+}
 
 [node name="GameOverPopup" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
+star_icon = ExtResource("12_star")
+turns_icon = ExtResource("13_flip")
+combo_icon = ExtResource("14_flame")
 
 [node name="Dim" parent="." index="0"]
-color = Color(0.2902, 0.1686, 0.3686, 0.58)
+color = Color(1, 1, 1, 0)
 
-[node name="Panel" parent="." index="1"]
-offset_left = -156.0
-offset_top = -10.0
-offset_right = 156.0
-offset_bottom = 10.0
-theme_override_styles/panel = SubResource("Card")
-
-[node name="Content" parent="Panel" index="0"]
-theme_override_constants/separation = 10
-
-[node name="Badge" type="PanelContainer" parent="Panel/Content" index="0"]
-custom_minimum_size = Vector2(84, 84)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_styles/panel = SubResource("BadgeGold")
-
-[node name="Icon" type="TextureRect" parent="Panel/Content/Badge"]
-custom_minimum_size = Vector2(46, 46)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("3_x")
+[node name="Backdrop" type="TextureRect" parent="." index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_iris")
+texture = SubResource("GradientTexture2D_back")
 expand_mode = 1
-stretch_mode = 5
 
-[node name="SubtitleLabel" type="Label" parent="Panel/Content" index="1"]
-layout_mode = 2
+[node name="Panel" parent="." index="2"]
+visible = false
+
+[node name="CaptionLabel" type="Label" parent="."]
+layout_mode = 0
+offset_top = 140.0
+offset_right = 360.0
+offset_bottom = 166.0
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 16
 text = "GAME OVER"
 horizontal_alignment = 1
 
-[node name="Digits" type="HBoxContainer" parent="Panel/Content" index="2"]
+[node name="Mascot" parent="." instance=ExtResource("10_block")]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 4
-alignment = 1
-script = ExtResource("8_x")
-digit_scene = ExtResource("9_x")
+layout_mode = 0
+offset_left = 105.0
+offset_top = 218.0
+offset_right = 255.0
+offset_bottom = 368.0
+pivot_offset = Vector2(75, 75)
+mouse_filter = 2
 
-[node name="HintLabel" type="Label" parent="Panel/Content" index="3"]
+[node name="Crown" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 148.0
+offset_top = 182.0
+offset_right = 212.0
+offset_bottom = 226.0
+rotation = -0.1396
+pivot_offset = Vector2(32, 22)
+mouse_filter = 2
+texture = ExtResource("11_crown")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ribbon" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 98.0
+offset_top = 380.0
+offset_right = 262.0
+offset_bottom = 420.0
+pivot_offset = Vector2(82, 20)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Ribbon")
+
+[node name="RibbonLabel" type="Label" parent="Ribbon"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4784, 0.2941, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "NEW BEST!"
+horizontal_alignment = 1
+
+[node name="HintChip" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 80.0
+offset_top = 386.0
+offset_right = 280.0
+offset_bottom = 418.0
+pivot_offset = Vector2(100, 16)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Chip")
+
+[node name="HintLabel" type="Label" parent="HintChip"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
@@ -159,62 +1091,164 @@ theme_override_font_sizes/font_size = 15
 text = "0 to beat your best"
 horizontal_alignment = 1
 
-[node name="Stats" type="HBoxContainer" parent="Panel/Content" index="4"]
-layout_mode = 2
-theme_override_constants/separation = 10
+[node name="Digits" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 436.0
+offset_right = 360.0
+offset_bottom = 496.0
+pivot_offset = Vector2(180, 30)
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+script = ExtResource("8_x")
+digit_scene = ExtResource("9_x")
 
-[node name="BestTile" parent="Panel/Content/Stats" instance=ExtResource("7_x")]
+[node name="GainLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_top = 506.0
+offset_right = 360.0
+offset_bottom = 532.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
+theme_override_font_sizes/font_size = 15
+text = "+0 over your old best"
+horizontal_alignment = 1
+
+[node name="Stats" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 548.0
+offset_right = 330.0
+offset_bottom = 608.0
+pivot_offset = Vector2(150, 30)
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="StatA" parent="Stats" instance=ExtResource("7_x")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="TurnsTile" parent="Panel/Content/Stats" instance=ExtResource("7_x")]
+[node name="DividerA" type="VSeparator" parent="Stats"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("Divider")
+
+[node name="StatB" parent="Stats" instance=ExtResource("7_x")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ComboTile" parent="Panel/Content/Stats" instance=ExtResource("7_x")]
+[node name="DividerB" type="VSeparator" parent="Stats"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("Divider")
+
+[node name="StatC" parent="Stats" instance=ExtResource("7_x")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="PlayAgainButton" type="Button" parent="Panel/Content" index="5"]
-custom_minimum_size = Vector2(0, 66)
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 646.0
+offset_right = 336.0
+offset_bottom = 706.0
+pivot_offset = Vector2(156, 30)
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="PlayAgainButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.6
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/h_separation = 8
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("Pink_n")
 theme_override_styles/hover = SubResource("Pink_h")
 theme_override_styles/pressed = SubResource("Pink_p")
 theme_override_styles/focus = SubResource("Empty")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_constants/h_separation = 12
-theme_override_font_sizes/font_size = 26
 text = "Play Again"
 icon = ExtResource("4_x")
+expand_icon = true
 
-[node name="BottomRow" type="HBoxContainer" parent="Panel/Content" index="6"]
+[node name="ShareButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
-theme_override_constants/separation = 14
-alignment = 1
-
-[node name="HomeButton" type="Button" parent="Panel/Content/BottomRow"]
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-theme_override_styles/normal = SubResource("Round_n")
-theme_override_styles/hover = SubResource("Round_h")
-theme_override_styles/pressed = SubResource("Round_p")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_colors/font_hover_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_colors/font_pressed_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_constants/h_separation = 6
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Wh_n")
+theme_override_styles/hover = SubResource("Wh_h")
+theme_override_styles/pressed = SubResource("Wh_p")
 theme_override_styles/focus = SubResource("Empty")
-icon = ExtResource("5_x")
-icon_alignment = 1
-
-[node name="ShareButton" type="Button" parent="Panel/Content/BottomRow"]
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-theme_override_styles/normal = SubResource("Round_n")
-theme_override_styles/hover = SubResource("Round_h")
-theme_override_styles/pressed = SubResource("Round_p")
-theme_override_styles/focus = SubResource("Empty")
+text = "Share"
 icon = ExtResource("6_x")
-icon_alignment = 1
+expand_icon = true
 
-[connection signal="pressed" from="Panel/Content/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
-[connection signal="pressed" from="Panel/Content/BottomRow/HomeButton" to="." method="_on_home_button_pressed"]
-[connection signal="pressed" from="Panel/Content/BottomRow/ShareButton" to="." method="_on_share_button_pressed"]
+[node name="HomeButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 120.0
+offset_top = 718.0
+offset_right = 240.0
+offset_bottom = 752.0
+pivot_offset = Vector2(60, 17)
+theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
+theme_override_colors/font_hover_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_colors/font_pressed_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("Empty")
+flat = true
+text = "Home"
+icon = ExtResource("5_x")
+expand_icon = true
+
+[node name="AnimationController" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("16_anim")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimationController"]
+unique_name_in_owner = true
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_main")
+}
+
+[node name="Confetti" type="CPUParticles2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(180, 400)
+emitting = false
+amount = 48
+lifetime = 2.8
+one_shot = true
+explosiveness = 0.95
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 520)
+initial_velocity_min = 220.0
+initial_velocity_max = 420.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+damping_min = 30.0
+damping_max = 60.0
+scale_amount_min = 5.0
+scale_amount_max = 9.0
+color_initial_ramp = SubResource("Gradient_confetti")
+
+[connection signal="animation_finished" from="AnimationController" to="." method="_on_animation_controller_animation_finished"]
+[connection signal="animation_finished" from="AnimationController/AnimationPlayer" to="AnimationController" method="_on_animation_player_animation_finished"]
+[connection signal="pressed" from="Buttons/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
+[connection signal="pressed" from="Buttons/ShareButton" to="." method="_on_share_button_pressed"]
+[connection signal="pressed" from="HomeButton" to="." method="_on_home_button_pressed"]

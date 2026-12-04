@@ -8,7 +8,7 @@ Người chơi mới đứng yên một lúc thì hiện bàn tay chỉ cách ch
 
 ## Luật (HintRules / HintDirector)
 - Hiện sau khi đứng yên `hint_idle_fraction` x thời gian lượt (mặc định 1/3 thanh đếm ngược).
-- Chỉ hiện thao tác chưa làm trong ván hiện tại. Mỗi ván hướng dẫn lại từ đầu (không lưu file).
+- Tính lại mỗi lượt (đến hết `hint_max_turns` lượt đầu), không lưu file. Chưa chọn thanh mà còn Slot trống: PARK; đã có thanh mà chưa xoay trong lượt: ROTATE; còn lại: FIRE. Hết Slot trống thì không có PARK. Thanh chưa bắn được ngay thì chỉ xoay.
 - Hint đầu chờ `hint_idle_fraction` (1/3 lượt); các hint sau chờ `hint_followup_fraction` (~0.12). Người chơi đã cần hint thì đồng hồ chạy chậm `hint_beginner_time_scale` suốt các lượt hướng dẫn.
 - Chỉ trong `hint_max_turns` lượt bắn đầu của ván (mặc định 5).
 - Hint đang hiện thì đồng hồ lượt chạy chậm `hint_time_scale` (mặc định 0.5).

@@ -63,12 +63,12 @@ class_name GameConfig
 ## Hint tay hiện khi người chơi đứng yên bấy nhiêu phần của thời gian một lượt (1/3 thanh đếm ngược).
 @export_range(0.1, 1.0, 0.01) var hint_idle_fraction: float = 0.33
 ## Hệ số tốc độ đồng hồ lượt khi hint đang hiện (nhỏ hơn 1 = chậm lại để người chơi kịp hiểu).
-@export_range(0.1, 1.0, 0.05) var hint_time_scale: float = 0.5
+@export_range(0.1, 1.0, 0.05) var hint_time_scale: float = 0.3
 ## Hint kế tiếp (sau khi đã hiện hint đầu hoặc người chơi đã làm một thao tác) hiện sớm hơn: chỉ cần đứng yên bấy nhiêu phần thời gian lượt.
-@export_range(0.05, 1.0, 0.01) var hint_followup_fraction: float = 0.12
+@export_range(0.05, 1.0, 0.01) var hint_followup_fraction: float = 0.2
 ## Người chơi đã cần hint trong ván này: đồng hồ lượt chạy chậm hệ số này suốt các lượt hướng dẫn (kể cả lúc hint chưa hiện).
-@export_range(0.1, 1.0, 0.05) var hint_beginner_time_scale: float = 0.7
-## Chỉ hiện hint trong bấy nhiêu lượt bắn đầu của ván.
+@export_range(0.1, 1.0, 0.05) var hint_beginner_time_scale: float = 0.55
+## Chỉ hiện hint trong bấy nhiêu lượt bắn đầu của ván (mỗi lượt hướng dẫn lại từ đầu).
 @export_range(0, 20) var hint_max_turns: int = 5
 
 @export_group("Difficulty")

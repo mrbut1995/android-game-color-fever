@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BlockPalette" load_steps=67 format=3]
+[gd_resource type="Resource" script_class="BlockPalette" load_steps=83 format=3]
 
 [ext_resource type="Script" path="res://scripts/models/definitions/BlockPalette.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1.svg" id="2_b1"]
@@ -66,6 +66,22 @@
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6_face_scared.svg" id="96_s6"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7_face_scared.svg" id="97_s7"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8_face_scared.svg" id="98_s8"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1_face_sad.svg" id="ext_sad1"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_2_face_sad.svg" id="ext_sad2"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_3_face_sad.svg" id="ext_sad3"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_4_face_sad.svg" id="ext_sad4"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_5_face_sad.svg" id="ext_sad5"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6_face_sad.svg" id="ext_sad6"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7_face_sad.svg" id="ext_sad7"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8_face_sad.svg" id="ext_sad8"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_1_face_dizzy.svg" id="ext_diz1"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_2_face_dizzy.svg" id="ext_diz2"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_3_face_dizzy.svg" id="ext_diz3"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_4_face_dizzy.svg" id="ext_diz4"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_5_face_dizzy.svg" id="ext_diz5"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_6_face_dizzy.svg" id="ext_diz6"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_7_face_dizzy.svg" id="ext_diz7"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/blocks/block_8_face_dizzy.svg" id="ext_diz8"]
 
 [resource]
 script = ExtResource("1_script")
@@ -86,5 +102,7 @@ body_textures = Array[Texture2D]([ExtResource("31_b1"), ExtResource("32_b2"), Ex
 eye_textures = Array[Texture2D]([ExtResource("41_e1"), ExtResource("42_e2"), ExtResource("43_e3"), ExtResource("44_e4"), ExtResource("45_e5"), ExtResource("46_e6"), ExtResource("47_e7"), ExtResource("48_e8")])
 face_textures = Array[Texture2D]([ExtResource("71_f1"), ExtResource("72_f2"), ExtResource("73_f3"), ExtResource("74_f4"), ExtResource("75_f5"), ExtResource("76_f6"), ExtResource("77_f7"), ExtResource("78_f8")])
 happy_face_textures = Array[Texture2D]([ExtResource("81_h1"), ExtResource("82_h2"), ExtResource("83_h3"), ExtResource("84_h4"), ExtResource("85_h5"), ExtResource("86_h6"), ExtResource("87_h7"), ExtResource("88_h8")])
+sad_face_textures = Array[Texture2D]([ExtResource("ext_sad1"), ExtResource("ext_sad2"), ExtResource("ext_sad3"), ExtResource("ext_sad4"), ExtResource("ext_sad5"), ExtResource("ext_sad6"), ExtResource("ext_sad7"), ExtResource("ext_sad8")])
+dizzy_face_textures = Array[Texture2D]([ExtResource("ext_diz1"), ExtResource("ext_diz2"), ExtResource("ext_diz3"), ExtResource("ext_diz4"), ExtResource("ext_diz5"), ExtResource("ext_diz6"), ExtResource("ext_diz7"), ExtResource("ext_diz8")])
 scared_face_textures = Array[Texture2D]([ExtResource("91_s1"), ExtResource("92_s2"), ExtResource("93_s3"), ExtResource("94_s4"), ExtResource("95_s5"), ExtResource("96_s6"), ExtResource("97_s7"), ExtResource("98_s8")])
 body_extra_height = 0.0

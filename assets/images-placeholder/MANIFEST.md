@@ -100,3 +100,22 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | blocks/block_6_face_scared.svg | data/config/block_palette.tres scared_face_textures[5] (Green, mặt sợ + giọt mồ hôi) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
 | blocks/block_7_face_scared.svg | data/config/block_palette.tres scared_face_textures[6] (White joker, mặt sợ + giọt mồ hôi) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
 | blocks/block_8_face_scared.svg | data/config/block_palette.tres scared_face_textures[7] (Black obstacle, mặt sợ + giọt mồ hôi) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_1_face_sad.svg | data/config/block_palette.tres sad_face_textures[0] (mặt buồn có giọt nước mắt, popup Revive) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_2_face_sad.svg | data/config/block_palette.tres sad_face_textures[1] (mặt buồn có giọt nước mắt, popup Revive) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_3_face_sad.svg | data/config/block_palette.tres sad_face_textures[2] (mặt buồn có giọt nước mắt, popup Revive) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_4_face_sad.svg | data/config/block_palette.tres sad_face_textures[3] (mặt buồn có giọt nước mắt, popup Revive) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_5_face_sad.svg | data/config/block_palette.tres sad_face_textures[4] (mặt buồn có giọt nước mắt, popup Revive) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_6_face_sad.svg | data/config/block_palette.tres sad_face_textures[5] (mặt buồn có giọt nước mắt, popup Revive) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_7_face_sad.svg | data/config/block_palette.tres sad_face_textures[6] (mặt buồn có giọt nước mắt, popup Revive) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_8_face_sad.svg | data/config/block_palette.tres sad_face_textures[7] (mặt buồn có giọt nước mắt, popup Revive) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_1_face_dizzy.svg | data/config/block_palette.tres dizzy_face_textures[0] (mặt chóng mặt mắt xoáy, popup Game Over) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_2_face_dizzy.svg | data/config/block_palette.tres dizzy_face_textures[1] (mặt chóng mặt mắt xoáy, popup Game Over) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_3_face_dizzy.svg | data/config/block_palette.tres dizzy_face_textures[2] (mặt chóng mặt mắt xoáy, popup Game Over) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_4_face_dizzy.svg | data/config/block_palette.tres dizzy_face_textures[3] (mặt chóng mặt mắt xoáy, popup Game Over) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_5_face_dizzy.svg | data/config/block_palette.tres dizzy_face_textures[4] (mặt chóng mặt mắt xoáy, popup Game Over) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_6_face_dizzy.svg | data/config/block_palette.tres dizzy_face_textures[5] (mặt chóng mặt mắt xoáy, popup Game Over) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_7_face_dizzy.svg | data/config/block_palette.tres dizzy_face_textures[6] (mặt chóng mặt mắt xoáy, popup Game Over) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| blocks/block_8_face_dizzy.svg | data/config/block_palette.tres dizzy_face_textures[7] (mặt chóng mặt mắt xoáy, popup Game Over) | 88x88 (viewBox vuông 83.17) | top-left | 1 | placeholder | - |
+| ui/crown.svg | vương miện đội lên mascot khi New Best (popup Game Over) | 64x44 | center | 1 | placeholder | - |
+| ui/icon_flip.svg | biểu tượng TURNS (4 ô màu) ở popup Game Over | 24x24 | center | 1 | placeholder | - |
+| ui/icon_flame.svg | biểu tượng COMBO (ngọn lửa) ở popup Game Over | 24x24 | center | 1 | placeholder | - |

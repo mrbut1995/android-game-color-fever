@@ -2,7 +2,7 @@ extends RefCounted
 class_name HintDirector
 ## Điều phối hint tay: đếm thời gian người chơi đứng yên, tới ngưỡng thì chọn hint (HintRules) và phát tín hiệu cho View.
 ## Không biết gì về node. Màn chơi gọi `tick` mỗi frame, `note_input` khi chạm màn, `note_learned` khi người chơi làm đúng thao tác.
-## Mỗi ván hướng dẫn lại từ đầu (không lưu giữa các ván).
+## Hướng dẫn tính lại mỗi lượt (đến hết `hint_max_turns` lượt đầu), không lưu giữa các ván.
 
 signal hint_shown(kind: int, side: int)
 signal hint_hidden
@@ -12,7 +12,9 @@ var _config: GameConfig
 var _state: GameState
 var _idle: float = 0.0
 var _current: HintPick = HintPick.new()
+## Thao tác người chơi đã làm trong lượt hiện tại (xoá khi sang lượt mới).
 var _learned: Array[String] = []
+var _turn: int = 0
 ## Đã phải hiện hint ít nhất một lần trong ván này: người chơi mới, các hint sau hiện sớm và đồng hồ chạy chậm.
 var _beginner: bool = false
 
@@ -21,6 +23,7 @@ func _init(p_config: GameConfig) -> void:
 
 func bind(state: GameState) -> void:
 	_state = state
+	_turn = state.fire_turn
 	_learned.clear()
 	_beginner = false
 	_reset()
@@ -29,6 +32,10 @@ func bind(state: GameState) -> void:
 func tick(delta: float, active: bool) -> void:
 	if _state == null:
 		return
+	if _state.fire_turn != _turn:
+		_turn = _state.fire_turn
+		_learned.clear()
+		_reset()
 	if not active:
 		_reset()
 		return
@@ -38,7 +45,9 @@ func tick(delta: float, active: bool) -> void:
 	if _idle < idle_threshold():
 		return
 	_idle = 0.0
-	var pick: HintPick = HintRules.pick(_state, _learned)
+	var result: Array = HintRules.pick_with_reason(_state, _learned)
+	var pick: HintPick = result[0] as HintPick
+	GameLog.info("hint", "lượt %d: %s (kind=%d side=%d) đã làm=%s" % [_turn, str(result[1]), int(pick.kind), pick.side, str(_learned)])
 	if pick.kind == HintPick.Kind.NONE:
 		return
 	_current = pick

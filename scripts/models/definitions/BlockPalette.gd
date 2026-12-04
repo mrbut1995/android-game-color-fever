@@ -9,12 +9,14 @@ class_name BlockPalette
 ## Texture hư hại (nứt, méo, một mắt nheo) của mã 1..8, cùng thứ tự: dùng cho khối đích bị phá.
 @export var damaged_textures: Array[Texture2D] = []
 ## Các lớp của mã 1..8, cùng thứ tự, chung một viewBox vuông để xếp khít trong ô (BlockCell ghép lại để chớp mắt, liếc và nghiêng đầu):
-## thân (không mặt), mắt chấm riêng (chớp/liếc), mặt bình thường (lông mày + miệng), mặt vui đầy đủ, mặt sợ đầy đủ (có giọt mồ hôi).
+## thân (không mặt), mắt chấm riêng (chớp/liếc), mặt bình thường (lông mày + miệng), mặt vui đầy đủ, mặt sợ đầy đủ (có giọt mồ hôi), mặt buồn đầy đủ (có giọt nước mắt).
 @export var body_textures: Array[Texture2D] = []
 @export var eye_textures: Array[Texture2D] = []
 @export var face_textures: Array[Texture2D] = []
 @export var happy_face_textures: Array[Texture2D] = []
 @export var scared_face_textures: Array[Texture2D] = []
+@export var sad_face_textures: Array[Texture2D] = []
+@export var dizzy_face_textures: Array[Texture2D] = []
 ## Khối cao hơn ô bao nhiêu px (kéo dài lên phía trên, đáy giữ nguyên); ô trống không bị ảnh hưởng.
 @export var body_extra_height: float = 0.0
 @export var board_empty: Texture2D
@@ -65,6 +67,11 @@ func scared_face_texture_for(code: int) -> Texture2D:
 		return null
 	return scared_face_textures[code - 1]
 
+func sad_face_texture_for(code: int) -> Texture2D:
+	if code < BlockCodes.RED or code > BlockCodes.BLACK or sad_face_textures.size() < BlockCodes.BLACK:
+		return null
+	return sad_face_textures[code - 1]
+
 func color_for(code: int) -> Color:
 	if code < BlockCodes.RED or code > BlockCodes.BLACK:
 		return Color.WHITE
@@ -89,3 +96,8 @@ func ghost_texture(kind: GhostMap.Kind) -> Texture2D:
 			return ghost_warn
 		_:
 			return null
+
+func dizzy_face_texture_for(code: int) -> Texture2D:
+	if code < BlockCodes.RED or code > BlockCodes.BLACK or dizzy_face_textures.size() < BlockCodes.BLACK:
+		return null
+	return dizzy_face_textures[code - 1]

@@ -42,4 +42,7 @@ func _on_animation_player_animation_finished(animation_name: StringName) -> void
 
 ## Debug/log: tên animation đang chạy và vị trí hiện tại (rỗng nếu không chạy).
 func debug_state() -> String:
+	# current_animation_position báo lỗi khi chưa có animation nào, nên chỉ đọc khi có tên.
+	if _player.current_animation.is_empty():
+		return "(không có animation)"
 	return "%s@%.2f%s" % [_player.current_animation, _player.current_animation_position, "" if _player.is_playing() else "(dừng)"]

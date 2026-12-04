@@ -75,10 +75,10 @@ const EYE_CENTER_Y: float = 0.427
 @onready var _anim: BlockCellAnimationController = %AnimationController
 @onready var _mood_timer: Timer = %MoodTimer
 
-const MOOD_NAMES: PackedStringArray = ["NORMAL", "HAPPY", "SCARED"]
+const MOOD_NAMES: PackedStringArray = ["NORMAL", "HAPPY", "SCARED", "SAD", "DIZZY"]
 
 ## Cảm xúc của khối: bình thường (idle), vui (nhảy thấp), sợ (sắp nổ, rung).
-enum Mood { NORMAL, HAPPY, SCARED }
+enum Mood { NORMAL, HAPPY, SCARED, SAD, DIZZY }
 
 var _code: int = BlockCodes.EMPTY
 var _mood: Mood = Mood.NORMAL
@@ -241,6 +241,10 @@ func _refresh_face() -> void:
 		Mood.SCARED:
 			_face.texture = palette.scared_face_texture_for(_code)
 			_anim.play_scared()
+		Mood.SAD:
+			_face.texture = palette.sad_face_texture_for(_code)
+		Mood.DIZZY:
+			_face.texture = palette.dizzy_face_texture_for(_code)
 		_:
 			_face.texture = palette.face_texture_for(_code)
 			_eyes.texture = palette.eyes_texture_for(_code)
