@@ -6,18 +6,21 @@ func _state() -> GameState:
 	rng.seed = 5
 	return GameStateFactory.new_run(GameConfig.new(), rng)
 
+func _none() -> Array[String]:
+	return []
+
 func _bar() -> PackedInt32Array:
 	return PackedInt32Array([BlockCodes.RED, BlockCodes.BLUE, BlockCodes.EMPTY, BlockCodes.EMPTY, BlockCodes.EMPTY])
 
 func test_new_player_is_pointed_at_the_bottom_slot_first() -> void:
-	var pick: HintPick = HintRules.pick(_state(), PlayerProfile.new())
+	var pick: HintPick = HintRules.pick(_state(), _none())
 	assert_eq(pick.kind, HintPick.Kind.PARK)
 	assert_eq(pick.side, BoardSpec.BOTTOM)
 
 func test_park_hint_skips_occupied_slots() -> void:
 	var state: GameState = _state()
 	state.set_slot(BoardSpec.BOTTOM, _bar())
-	var pick: HintPick = HintRules.pick(state, PlayerProfile.new())
+	var pick: HintPick = HintRules.pick(state, _none())
 	assert_eq(pick.kind, HintPick.Kind.PARK)
 	assert_eq(pick.side, BoardSpec.LEFT)
 
@@ -25,12 +28,12 @@ func test_after_parking_rotate_comes_next_then_fire() -> void:
 	var state: GameState = _state()
 	state.set_slot(BoardSpec.RIGHT, _bar())
 	state.select_slot(BoardSpec.RIGHT)
-	var profile: PlayerProfile = PlayerProfile.new()
-	profile.mark_learned(HintPick.KEY_PARK)
+	var profile: Array[String] = []
+	profile.append(HintPick.KEY_PARK)
 	var rotate_pick: HintPick = HintRules.pick(state, profile)
 	assert_eq(rotate_pick.kind, HintPick.Kind.ROTATE)
 	assert_eq(rotate_pick.side, BoardSpec.RIGHT)
-	profile.mark_learned(HintPick.KEY_ROTATE)
+	profile.append(HintPick.KEY_ROTATE)
 	var fire_pick: HintPick = HintRules.pick(state, profile)
 	assert_eq(fire_pick.kind, HintPick.Kind.FIRE)
 	assert_eq(fire_pick.side, BoardSpec.RIGHT)
@@ -38,21 +41,21 @@ func test_after_parking_rotate_comes_next_then_fire() -> void:
 func test_nothing_left_to_teach_gives_none() -> void:
 	var state: GameState = _state()
 	state.set_slot(BoardSpec.BOTTOM, _bar())
-	var profile: PlayerProfile = PlayerProfile.new()
+	var profile: Array[String] = []
 	for key in [HintPick.KEY_PARK, HintPick.KEY_ROTATE, HintPick.KEY_FIRE]:
-		profile.mark_learned(key)
+		profile.append(key)
 	assert_eq(HintRules.pick(state, profile).kind, HintPick.Kind.NONE)
 
 func test_no_hint_after_the_first_few_turns() -> void:
 	var state: GameState = _state()
 	state.set_progress(0, 0, state.config.hint_max_turns + 1)
-	assert_eq(HintRules.pick(state, PlayerProfile.new()).kind, HintPick.Kind.NONE)
+	assert_eq(HintRules.pick(state, _none()).kind, HintPick.Kind.NONE)
 
 func test_fire_hint_needs_a_slot_that_can_shoot() -> void:
 	var state: GameState = _state()
-	var profile: PlayerProfile = PlayerProfile.new()
-	profile.mark_learned(HintPick.KEY_PARK)
-	profile.mark_learned(HintPick.KEY_ROTATE)
+	var profile: Array[String] = []
+	profile.append(HintPick.KEY_PARK)
+	profile.append(HintPick.KEY_ROTATE)
 	assert_eq(HintRules.pick(state, profile).kind, HintPick.Kind.NONE)
 	state.set_slot(BoardSpec.BOTTOM, _bar())
 	assert_eq(HintRules.pick(state, profile).kind, HintPick.Kind.FIRE)

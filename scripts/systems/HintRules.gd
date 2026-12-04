@@ -6,18 +6,19 @@ class_name HintRules
 ## Slot ưu tiên khi có nhiều lựa chọn (Slot đang chọn luôn đứng đầu).
 const SIDE_PRIORITY: Array[int] = [BoardSpec.BOTTOM, BoardSpec.LEFT, BoardSpec.RIGHT, BoardSpec.TOP]
 
-static func pick(state: GameState, profile: PlayerProfile) -> HintPick:
+## `learned`: các khoá HintPick.KEY_* người chơi đã làm trong ván này.
+static func pick(state: GameState, learned: Array[String]) -> HintPick:
 	if state.turns_played() >= state.config.hint_max_turns:
 		return HintPick.new()
-	if not profile.has_learned(HintPick.KEY_PARK):
+	if not learned.has(HintPick.KEY_PARK):
 		var empty: int = _first_empty(state)
 		if empty >= 0:
 			return HintPick.new(HintPick.Kind.PARK, empty)
-	if not profile.has_learned(HintPick.KEY_ROTATE):
+	if not learned.has(HintPick.KEY_ROTATE):
 		var holder: int = _first_with_bar(state)
 		if holder >= 0:
 			return HintPick.new(HintPick.Kind.ROTATE, holder)
-	if not profile.has_learned(HintPick.KEY_FIRE):
+	if not learned.has(HintPick.KEY_FIRE):
 		var shooter: int = _first_shootable(state)
 		if shooter >= 0:
 			return HintPick.new(HintPick.Kind.FIRE, shooter)

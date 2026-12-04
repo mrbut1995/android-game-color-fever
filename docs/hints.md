@@ -8,7 +8,8 @@ Người chơi mới đứng yên một lúc thì hiện bàn tay chỉ cách ch
 
 ## Luật (HintRules / HintDirector)
 - Hiện sau khi đứng yên `hint_idle_fraction` x thời gian lượt (mặc định 1/3 thanh đếm ngược).
-- Chỉ hiện thao tác chưa làm. Đã làm thì ghi vào `PlayerProfile.hints_learned` (lưu file, các ván sau không nhắc nữa).
+- Chỉ hiện thao tác chưa làm trong ván hiện tại. Mỗi ván hướng dẫn lại từ đầu (không lưu file).
+- Hint đầu chờ `hint_idle_fraction` (1/3 lượt); các hint sau chờ `hint_followup_fraction` (~0.12). Người chơi đã cần hint thì đồng hồ chạy chậm `hint_beginner_time_scale` suốt các lượt hướng dẫn.
 - Chỉ trong `hint_max_turns` lượt bắn đầu của ván (mặc định 5).
 - Hint đang hiện thì đồng hồ lượt chạy chậm `hint_time_scale` (mặc định 0.5).
 - Chạm màn bất kỳ thì hint tắt và đếm lại. Popup, vào màn, game over: không đếm.

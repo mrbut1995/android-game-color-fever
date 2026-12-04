@@ -4,7 +4,7 @@ class_name HintPick
 
 enum Kind { NONE, PARK, ROTATE, FIRE }
 
-## Khoá lưu trong PlayerProfile.hints_learned.
+## Khoá thao tác người chơi đã làm trong ván (HintDirector).
 const KEY_PARK: String = "park"
 const KEY_ROTATE: String = "rotate"
 const KEY_FIRE: String = "fire"

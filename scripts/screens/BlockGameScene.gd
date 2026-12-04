@@ -58,7 +58,7 @@ func _start_run() -> void:
 	_actions.park_started.connect(_on_actions_park_started)  # code-connect: model
 	_actions.fired.connect(_on_actions_fired)  # code-connect: model
 	_actions.rotated.connect(_on_actions_rotated)  # code-connect: model
-	_hints = HintDirector.new(config, SaveManager.profile)
+	_hints = HintDirector.new(config)
 	_hints.bind(_state)
 	_hints.hint_shown.connect(_on_hints_hint_shown)  # code-connect: model
 	_hints.hint_hidden.connect(_on_hints_hint_hidden)  # code-connect: model
@@ -164,8 +164,7 @@ func _on_hints_hint_hidden() -> void:
 	_hand_hint.hide_hint()
 
 func _on_hints_learned(key: String) -> void:
-	GameLog.info("hint", "đã biết thao tác %s" % key)
-	SaveManager.save_profile()
+	GameLog.info("hint", "đã làm thao tác %s" % key)
 
 ## Khối đã va chạm xong: điểm đóng dấu giữa board, dọn hàng thì thêm pháo giấy.
 func _on_arena_fire_fx_finished() -> void:

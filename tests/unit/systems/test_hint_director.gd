@@ -18,7 +18,7 @@ func _make() -> HintDirector:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = 5
 	var config: GameConfig = GameConfig.new()
-	var director: HintDirector = HintDirector.new(config, PlayerProfile.new())
+	var director: HintDirector = HintDirector.new(config)
 	director.bind(GameStateFactory.new_run(config, rng))
 	director.hint_shown.connect(_on_shown)
 	director.hint_hidden.connect(_on_hidden)
@@ -39,6 +39,27 @@ func test_threshold_follows_config_fraction() -> void:
 	var director: HintDirector = _make()
 	var state_time: float = GameConfig.new().t0
 	assert_almost_eq(director.idle_threshold(), state_time * GameConfig.new().hint_idle_fraction, 0.6)
+
+func test_followup_hints_come_sooner_and_slow_the_clock() -> void:
+	var director: HintDirector = _make()
+	var first: float = director.idle_threshold()
+	director.tick(first + 0.1, true)
+	director.note_input()
+	assert_true(director.idle_threshold() < first)
+	assert_almost_eq(director.time_scale(), GameConfig.new().hint_beginner_time_scale)
+
+func test_quick_player_keeps_normal_speed_and_wait() -> void:
+	var director: HintDirector = _make()
+	director.note_learned(HintPick.KEY_PARK)
+	assert_almost_eq(director.time_scale(), 1.0)
+
+func test_every_run_starts_the_tutorial_again() -> void:
+	var director: HintDirector = _make()
+	director.note_learned(HintPick.KEY_PARK)
+	assert_true(director.has_learned(HintPick.KEY_PARK))
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	director.bind(GameStateFactory.new_run(GameConfig.new(), rng))
+	assert_false(director.has_learned(HintPick.KEY_PARK))
 
 func test_touch_hides_the_hint_and_restarts_the_wait() -> void:
 	var director: HintDirector = _make()

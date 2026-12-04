@@ -2,23 +2,27 @@ extends RefCounted
 class_name HintDirector
 ## Điều phối hint tay: đếm thời gian người chơi đứng yên, tới ngưỡng thì chọn hint (HintRules) và phát tín hiệu cho View.
 ## Không biết gì về node. Màn chơi gọi `tick` mỗi frame, `note_input` khi chạm màn, `note_learned` khi người chơi làm đúng thao tác.
+## Mỗi ván hướng dẫn lại từ đầu (không lưu giữa các ván).
 
 signal hint_shown(kind: int, side: int)
 signal hint_hidden
 signal learned(key: String)
 
 var _config: GameConfig
-var _profile: PlayerProfile
 var _state: GameState
 var _idle: float = 0.0
 var _current: HintPick = HintPick.new()
+var _learned: Array[String] = []
+## Đã phải hiện hint ít nhất một lần trong ván này: người chơi mới, các hint sau hiện sớm và đồng hồ chạy chậm.
+var _beginner: bool = false
 
-func _init(p_config: GameConfig, p_profile: PlayerProfile) -> void:
+func _init(p_config: GameConfig) -> void:
 	_config = p_config
-	_profile = p_profile
 
 func bind(state: GameState) -> void:
 	_state = state
+	_learned.clear()
+	_beginner = false
 	_reset()
 
 ## `active`: màn đang nhận thao tác (không đang vào màn, popup, game over). Không active thì đếm lại từ đầu.
@@ -34,23 +38,26 @@ func tick(delta: float, active: bool) -> void:
 	if _idle < idle_threshold():
 		return
 	_idle = 0.0
-	var pick: HintPick = HintRules.pick(_state, _profile)
+	var pick: HintPick = HintRules.pick(_state, _learned)
 	if pick.kind == HintPick.Kind.NONE:
 		return
 	_current = pick
+	_beginner = true
 	hint_shown.emit(int(pick.kind), pick.side)
 
-## Giây đứng yên cần có trước khi hiện hint: một phần thời gian của lượt hiện tại.
+## Giây đứng yên cần có trước khi hiện hint: hint đầu tiên chờ lâu hơn, các hint sau hiện sớm.
 func idle_threshold() -> float:
-	return _config.hint_idle_fraction * _state.time_total
+	var fraction: float = _config.hint_followup_fraction if _beginner else _config.hint_idle_fraction
+	return fraction * _state.time_total
 
 ## Người chơi chạm màn: tắt hint và đếm lại.
 func note_input() -> void:
 	_reset()
 
-## Người chơi đã làm thao tác `key`: ghi nhớ để không nhắc lại.
+## Người chơi đã làm thao tác `key`: không nhắc lại trong ván này.
 func note_learned(key: String) -> void:
-	if _profile.mark_learned(key):
+	if not _learned.has(key):
+		_learned.append(key)
 		learned.emit(key)
 	_reset()
 
@@ -60,9 +67,16 @@ func is_showing() -> bool:
 func current() -> HintPick:
 	return _current
 
-## Hệ số tốc độ đồng hồ lượt: chậm lại khi hint đang hiện.
+func has_learned(key: String) -> bool:
+	return _learned.has(key)
+
+## Hệ số tốc độ đồng hồ lượt: chậm khi hint đang hiện, và chậm nhẹ suốt các lượt hướng dẫn của người chơi mới.
 func time_scale() -> float:
-	return _config.hint_time_scale if is_showing() else 1.0
+	if is_showing():
+		return _config.hint_time_scale
+	if _beginner and _state != null and _state.turns_played() < _config.hint_max_turns:
+		return _config.hint_beginner_time_scale
+	return 1.0
 
 func _reset() -> void:
 	_idle = 0.0
