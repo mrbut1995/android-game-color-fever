@@ -42,8 +42,7 @@ func _on_popup_ready() -> void:
 	_mascot.set_code(randi_range(MASCOT_FIRST_CODE, MASCOT_LAST_CODE))
 	_mascot.set_mood(BlockCell.Mood.SAD)
 	_decision_timer.wait_time = decision_seconds
-	_revive_button.disabled = true
-	_no_thanks_button.disabled = true
+	_set_buttons_locked(true)
 	_anim.play_show()
 
 ## Tắt có animation; nếu chưa hiện xong thì đóng ngay không animation.
@@ -54,15 +53,13 @@ func close() -> void:
 	if _hiding:
 		return
 	_hiding = true
-	_revive_button.disabled = true
-	_no_thanks_button.disabled = true
+	_set_buttons_locked(true)
 	_anim.play_hide()
 
 func _on_animation_controller_animation_finished(animation_name: StringName) -> void:
 	if _anim.is_show(animation_name):
 		_shown = true
-		_revive_button.disabled = false
-		_no_thanks_button.disabled = false
+		_set_buttons_locked(false)
 		_decision_timer.start()
 	elif _anim.is_hide(animation_name):
 		_hide_done = true
@@ -88,8 +85,7 @@ func _on_revive_button_pressed() -> void:
 		return
 	_reviving = true
 	_decision_timer.stop()
-	_revive_button.disabled = true
-	_no_thanks_button.disabled = true
+	_set_buttons_locked(true)
 	_mascot.set_mood(BlockCell.Mood.HAPPY)
 	_revive_timer.start()
 
@@ -113,3 +109,7 @@ func _answer(revived: bool) -> void:
 	_decision_timer.stop()
 	result.emit(revived)
 	close()
+
+func _set_buttons_locked(locked: bool) -> void:
+	lock_button(_revive_button, locked)
+	lock_button(_no_thanks_button, locked)

@@ -32,14 +32,14 @@ func test_popup_pauses_the_game_and_plays_the_show_animation() -> void:
 	var popup: PausePopup = await _spawn()
 	assert_true(App.is_paused)
 	assert_eq(_player(popup).current_animation, "show")
-	assert_true((popup.get_node("%ResumeButton") as Button).disabled)
+	assert_true(BasePopup.is_button_locked(popup.get_node("%ResumeButton") as Button))
 	popup.free()
 
 func test_after_show_buttons_work_and_mascot_sleeps() -> void:
 	var popup: PausePopup = await _spawn()
 	await _finish_show(popup)
 	assert_eq(_player(popup).current_animation, "sleep")
-	assert_false((popup.get_node("%ResumeButton") as Button).disabled)
+	assert_false(BasePopup.is_button_locked(popup.get_node("%ResumeButton") as Button))
 	popup.free()
 
 func test_close_plays_hide_then_frees_the_popup() -> void:

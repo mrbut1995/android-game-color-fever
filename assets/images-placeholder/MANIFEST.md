@@ -26,11 +26,10 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | blocks/ghost_warn.svg | data/config/block_palette.tres ghost_warn | 44x44 | top-left | 1 | placeholder | - |
 | blocks/ghost_shift.svg | data/config/block_palette.tres ghost_shift (tinted by modulate) | 44x44 | top-left | 1 | placeholder | - |
 | ui/icon_pause.svg | scenes/objects/ui/game_hud.tscn PauseButton icon | 16x16 | center | 1 | placeholder | - |
-| ui/icon_dots.svg | scenes/objects/ui/game_hud.tscn SettingsButton icon | 18x18 | center | 1 | placeholder | - |
 | ui/icon_star.svg | scenes/objects/ui/game_hud.tscn LevelChip icon | 24x24 | center | 1 | placeholder | - |
 | ui/icon_lock.svg | scenes/objects/ui/bar_dock.tscn LockIcon | 24x24 | center | 1 | placeholder | - |
 | ui/combo_burst.svg | scenes/objects/ui/combo_burst.tscn Badge/Art | 68x68 | center | 1 | placeholder | - |
-| ui/time_segment.svg | scenes/objects/ui/time_segment.tscn Fill | 24x12 | top-left | 1 | placeholder | - |
+| ui/time_segment.svg | scenes/objects/ui/time_segment.tscn Fill, Slot | 24x12 | top-left | 1 | placeholder | - |
 | ui/icon_clock.svg | scenes/objects/ui/popups/revive_popup.tscn Badge icon | 38x38 | center | 1 | placeholder | - |
 | ui/icon_play.svg | scenes/objects/ui/popups/revive_popup.tscn ReviveButton icon | 32x32 | center | 1 | placeholder | - |
 | ui/icon_trophy.svg | scenes/objects/ui/popups/game_over_popup.tscn Badge icon | 46x46 | center | 1 | placeholder | - |

@@ -69,7 +69,7 @@ func _on_animation_controller_animation_finished(animation_name: StringName) -> 
 
 func _set_buttons_disabled(disabled: bool) -> void:
 	for button in [_resume_button, _restart_button, _sound_button, _haptic_button]:
-		button.disabled = disabled
+		lock_button(button, disabled)
 
 ## Đóng bằng ui_cancel = Resume.
 func _on_close() -> void:

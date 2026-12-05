@@ -5,8 +5,8 @@ class_name BlockGameScene
 ## Scene contract
 ## Exports:  config (GameConfig), use_demo_state (ván mẫu của mockup để duyệt giao diện), seed_value (0 = ngẫu nhiên), stamp_scene (ScoreStamp), celebration_scene (ClearCelebration)
 ## Emits:    (none)
-## Handlers wired in scene: _on_hud_pause_requested, _on_hud_settings_requested, _on_arena_park_flight_started, _on_arena_park_fx_finished, _on_arena_fire_fx_finished, _on_enter_controller_animation_finished
-## Subscribes in code (EventBus/Model): GameActions.game_over / park_started / fired / rotated, HintDirector.hint_shown / hint_hidden / learned, ScoreStamp.shaken, PopupManager.show_revive / show_game_over
+## Handlers wired in scene: _on_hud_pause_requested, _on_arena_park_flight_started, _on_arena_park_fx_finished, _on_arena_fire_fx_finished, _on_enter_controller_animation_finished
+## Subscribes in code (EventBus/Model): GameActions.game_over / park_started / fired / rotated, HintDirector.hint_shown / hint_hidden / learned, ScoreStamp.shaken / arrived, PopupManager.show_revive / show_game_over
 
 ## Điểm giữa theo tỉ lệ kích thước.
 const HALF: float = 0.5
@@ -98,6 +98,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Thua: popup Revive (nếu còn lượt) rồi popup Game Over. Revive chưa nối quảng cáo thật nên hồi sinh miễn phí.
 func _on_actions_game_over(reason: GameActions.Reason) -> void:
 	GameLog.info("game", "game over reason=%d" % int(reason))
+	_hud.release_all()
 	var title: String = "Time's Up!" if reason == GameActions.Reason.TIME_UP else "All Slots Blocked!"
 	var previous_best: int = SaveManager.profile.best_score
 	var summary: RunSummary = RunSummary.build(_state, title, previous_best)
@@ -124,9 +125,6 @@ func _open_pause() -> void:
 	if action == PausePopup.ACTION_RESTART:
 		_start_run()
 
-func _on_hud_settings_requested() -> void:
-	PopupManager.open(PopupIds.SETTINGS)
-
 func _on_enter_controller_animation_finished(animation_name: StringName) -> void:
 	if _enter.is_enter(animation_name):
 		_entering = false
@@ -148,6 +146,8 @@ func _on_actions_fired(_side: int, _result: FireResult, line: LineClearResult, g
 	GameLog.info("game", "fired side=%d gained=%d lines=%d" % [_side, gained, line.lines])
 	_pending_gained = gained
 	_pending_cleared = line.lines > 0
+	if gained > 0 and stamp_scene != null:
+		_hud.hold(gained)  # HUD chờ chip "+N" bay tới mới cộng
 	_hints.note_learned(HintPick.KEY_FIRE)
 
 func _on_actions_rotated(_side: int, _steps: int) -> void:
@@ -179,9 +179,14 @@ func _on_arena_fire_fx_finished() -> void:
 		_fx_layer.add_child(stamp)
 		stamp.position = centre
 		stamp.shaken.connect(_on_stamp_shaken)  # code-connect: runtime
-		stamp.show_score(_pending_gained)
+		stamp.arrived.connect(_on_stamp_arrived.bind(_pending_gained))  # code-connect: runtime
+		var anchor: Vector2 = _fx_layer.get_global_transform().affine_inverse() * _hud.score_anchor_global()
+		stamp.show_score(_pending_gained, anchor - centre)
 	_pending_gained = 0
 	_pending_cleared = false
+
+func _on_stamp_arrived(gained: int) -> void:
+	_hud.release(gained)
 
 func _on_stamp_shaken(offset: Vector2) -> void:
 	_arena.position = _arena_home + offset

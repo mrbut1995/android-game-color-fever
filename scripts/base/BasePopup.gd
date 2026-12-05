@@ -41,3 +41,11 @@ func _on_dim_gui_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		close()
+
+## Khoá/mở nút khi popup đang hiện/tắt mà giữ nguyên giao diện (Button.disabled sẽ hiện kiểu xám mặc định của theme).
+static func lock_button(button: Button, locked: bool) -> void:
+	button.mouse_filter = Control.MOUSE_FILTER_IGNORE if locked else Control.MOUSE_FILTER_STOP
+	button.focus_mode = Control.FOCUS_NONE if locked else Control.FOCUS_ALL
+
+static func is_button_locked(button: Button) -> bool:
+	return button.mouse_filter == Control.MOUSE_FILTER_IGNORE

@@ -62,12 +62,12 @@ func test_decision_timer_does_not_override_a_revive_in_progress() -> void:
 
 func test_buttons_locked_and_timer_idle_while_showing() -> void:
 	var popup: RevivePopup = await _spawn(false)
-	assert_true((popup.get_node("%ReviveButton") as Button).disabled)
+	assert_true(BasePopup.is_button_locked(popup.get_node("%ReviveButton") as Button))
 	assert_true((popup.get_node("%DecisionTimer") as Timer).is_stopped())
 	popup.free()
 
 func test_countdown_starts_after_show_finishes() -> void:
 	var popup: RevivePopup = await _spawn()
-	assert_false((popup.get_node("%ReviveButton") as Button).disabled)
+	assert_false(BasePopup.is_button_locked(popup.get_node("%ReviveButton") as Button))
 	assert_false((popup.get_node("%DecisionTimer") as Timer).is_stopped())
 	popup.free()

@@ -85,7 +85,7 @@ func _on_animation_controller_animation_finished(animation_name: StringName) -> 
 
 func _set_buttons_disabled(disabled: bool) -> void:
 	for button in _buttons:
-		button.disabled = disabled
+		lock_button(button, disabled)
 
 func setup(summary: RunSummary) -> void:
 	_score = summary.score

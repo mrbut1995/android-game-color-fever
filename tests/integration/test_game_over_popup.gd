@@ -60,9 +60,9 @@ func test_run_summary_gain() -> void:
 
 func test_buttons_locked_until_show_finishes() -> void:
 	var popup: GameOverPopup = await _spawn(2480, 2220)
-	assert_true((popup.get_node("%PlayAgainButton") as Button).disabled)
+	assert_true(BasePopup.is_button_locked(popup.get_node("%PlayAgainButton") as Button))
 	(popup.get_node("%AnimationController/AnimationPlayer") as AnimationPlayer).advance(10.0)
 	await await_frames(2)
-	assert_false((popup.get_node("%PlayAgainButton") as Button).disabled)
+	assert_false(BasePopup.is_button_locked(popup.get_node("%PlayAgainButton") as Button))
 	assert_true(is_equal_approx(popup.roll_progress, 1.0))
 	popup.free()

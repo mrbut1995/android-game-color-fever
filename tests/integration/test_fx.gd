@@ -46,3 +46,15 @@ func test_fire_lane_particles_use_the_jelly_drop_texture() -> void:
 	var particle: TextureRect = node.get_node("%Particles").get_child(0) as TextureRect
 	assert_true(particle.texture.resource_path.ends_with("jelly_drop.svg"))
 	node.free()
+
+func test_score_stamp_flies_to_the_target_and_reports_arrival() -> void:
+	var stamp: ScoreStamp = await _spawn("res://scenes/objects/fx/score_stamp.tscn") as ScoreStamp
+	var arrivals: Array[bool] = []
+	stamp.arrived.connect(func() -> void: arrivals.append(true))
+	stamp.show_score(120, Vector2(40.0, -300.0))
+	stamp.fly = 1.0
+	var text: Label = stamp.get_node("%Text") as Label
+	assert_true(text.position.is_equal_approx(Vector2(40.0, -300.0) - ScoreStamp.TEXT_HALF))
+	stamp._arrive()
+	assert_eq(arrivals.size(), 1)
+	stamp.free()

@@ -7,14 +7,15 @@ class_name TimeSegmentAnimationController
 ## Subscribes in code (EventBus/Model): (none)
 
 const ANIM_DRAIN: StringName = &"drain"
+const ANIM_DRAIN_ALT: StringName = &"drain_alt"
 const ANIM_WARN: StringName = &"warn"
 
 func _required_animations() -> Array[StringName]:
-	return [ANIM_RESET, ANIM_DRAIN, ANIM_WARN]
+	return [ANIM_RESET, ANIM_DRAIN, ANIM_DRAIN_ALT, ANIM_WARN]
 
-## Đoạn vừa cạn: phồng lên rồi xẹp lại.
-func play_drain() -> void:
-	_play(ANIM_DRAIN)
+## Đoạn vừa cạn (mockup TA): phồng cao lên, nghiêng rồi bật bay đi và mờ dần; `to_right` chọn hướng bay.
+func play_drain(to_right: bool = false) -> void:
+	_play(ANIM_DRAIN_ALT if to_right else ANIM_DRAIN)
 
 ## Sắp hết giờ: đoạn cuối còn lại đập nhịp liên tục.
 func play_warn() -> void:

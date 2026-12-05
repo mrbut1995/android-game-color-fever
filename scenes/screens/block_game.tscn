@@ -267,7 +267,6 @@ libraries = {
 }
 
 [connection signal="pause_requested" from="UI/Hud" to="." method="_on_hud_pause_requested"]
-[connection signal="settings_requested" from="UI/Hud" to="." method="_on_hud_settings_requested"]
 [connection signal="fire_fx_finished" from="UI/Arena" to="." method="_on_arena_fire_fx_finished"]
 [connection signal="park_fx_finished" from="UI/Arena" to="." method="_on_arena_park_fx_finished"]
 [connection signal="park_flight_started" from="UI/Arena" to="." method="_on_arena_park_flight_started"]
