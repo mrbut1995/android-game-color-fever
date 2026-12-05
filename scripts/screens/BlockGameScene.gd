@@ -5,7 +5,7 @@ class_name BlockGameScene
 ## Scene contract
 ## Exports:  config (GameConfig), use_demo_state (ván mẫu của mockup để duyệt giao diện), seed_value (0 = ngẫu nhiên), stamp_scene (ScoreStamp), celebration_scene (ClearCelebration)
 ## Emits:    (none)
-## Handlers wired in scene: _on_hud_pause_requested, _on_arena_park_flight_started, _on_arena_park_fx_finished, _on_arena_fire_fx_finished, _on_enter_controller_animation_finished
+## Handlers wired in scene: _on_hud_pause_requested, _on_arena_park_flight_started, _on_arena_park_fx_finished, _on_arena_fire_fx_finished, _on_enter_controller_animation_finished, _on_start_countdown_finished
 ## Subscribes in code (EventBus/Model): GameActions.game_over / park_started / fired / rotated, HintDirector.hint_shown / hint_hidden / learned, ScoreStamp.shaken / arrived, PopupManager.show_revive / show_game_over
 
 ## Điểm giữa theo tỉ lệ kích thước.
@@ -29,12 +29,13 @@ const CELEBRATION_LIFT: float = 0.3
 @onready var _enter: ScreenEnterAnimationController = %AnimationController
 @onready var _fx_layer: Control = %FxLayer
 @onready var _hand_hint: HandHint = %HandHint
+@onready var _countdown: StartCountdown = %StartCountdown
 
 var _state: GameState
 var _actions: GameActions
 var _hints: HintDirector
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
-## Đang chạy animation vào màn (JA): chưa nhận cử chỉ, đồng hồ chưa chạy.
+## Đang chạy animation vào màn (JA) và đếm ngược 3-2-1-GO (CE): chưa nhận cử chỉ, đồng hồ chưa chạy.
 var _entering: bool = false
 ## Điểm và hàng dọn của cú bắn vừa rồi, chờ animation bắn xong mới hiện hiệu ứng.
 var _pending_gained: int = 0
@@ -63,6 +64,7 @@ func _start_run() -> void:
 	_hints.hint_shown.connect(_on_hints_hint_shown)  # code-connect: model
 	_hints.hint_hidden.connect(_on_hints_hint_hidden)  # code-connect: model
 	_hints.learned.connect(_on_hints_learned)  # code-connect: model
+	_countdown.cancel()
 	_hand_hint.hide_hint()
 	_pending_gained = 0
 	_pending_cleared = false
@@ -91,7 +93,7 @@ func _input(event: InputEvent) -> void:
 		_hints.note_input()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(InputActions.UI_CANCEL) and not popup_controller.has_open_popup():
+	if event.is_action_pressed(InputActions.UI_CANCEL) and not popup_controller.has_open_popup() and not _countdown.is_playing():
 		_open_pause()
 		get_viewport().set_input_as_handled()
 
@@ -118,16 +120,22 @@ func _on_actions_game_over(reason: GameActions.Reason) -> void:
 func _on_hud_pause_requested() -> void:
 	_open_pause()
 
-## Popup Pause (mockup PB); Restart thì chạy lại ván.
+## Popup Pause (mockup PB); Restart thì chạy lại ván, Home thì về màn hình chính.
 func _open_pause() -> void:
 	GameLog.info("game", "mở Pause")
 	var action: StringName = await PopupManager.show_pause()
 	if action == PausePopup.ACTION_RESTART:
 		_start_run()
+	elif action == PausePopup.ACTION_HOME:
+		SceneManager.change_scene(SceneIds.MAIN_MENU)
 
 func _on_enter_controller_animation_finished(animation_name: StringName) -> void:
 	if _enter.is_enter(animation_name):
-		_entering = false
+		_countdown.play()
+
+## Đếm ngược xong (GO!): bắt đầu cho chơi và chạy đồng hồ.
+func _on_start_countdown_finished() -> void:
+	_entering = false
 
 ## Park (IC): Dock giữ thanh cũ, các ô trống của Slot hiện ra trước; rồi khối bay vào Slot và thanh mới rơi xuống Dock.
 func _on_actions_park_started(side: int, bar: PackedInt32Array) -> void:

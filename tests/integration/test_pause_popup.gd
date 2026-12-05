@@ -112,3 +112,13 @@ func test_resume_makes_mascot_happy_then_answers_after_the_wait() -> void:
 	timer.timeout.emit()
 	assert_eq(actions, [PausePopup.ACTION_RESUME] as Array[StringName])
 	popup.free()
+
+func test_home_reports_its_action_and_unpauses() -> void:
+	var popup: PausePopup = await _spawn()
+	await _finish_show(popup)
+	var got: Array[StringName] = []
+	popup.chosen.connect(func(action: StringName) -> void: got.append(action))
+	(popup.get_node("%HomeButton") as Button).pressed.emit()
+	assert_eq(got, [PausePopup.ACTION_HOME])
+	assert_false(App.is_paused)
+	popup.free()

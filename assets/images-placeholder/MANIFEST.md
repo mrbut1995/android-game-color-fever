@@ -118,3 +118,4 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | ui/crown.svg | vương miện đội lên mascot khi New Best (popup Game Over) | 64x44 | center | 1 | placeholder | - |
 | ui/icon_flip.svg | biểu tượng TURNS (4 ô màu) ở popup Game Over | 24x24 | center | 1 | placeholder | - |
 | ui/icon_flame.svg | biểu tượng COMBO (ngọn lửa) ở popup Game Over | 24x24 | center | 1 | placeholder | - |
+| ui/icon_gear.svg | nút Cài đặt ở màn hình chính (MainMenu SettingsButton, nhuộm hồng bằng icon_normal_color) | 28x28 | center | 1 | placeholder | - |

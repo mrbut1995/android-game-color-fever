@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_ui_scene.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/screens/BlockGameScene.gd" id="2_script"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/fx/score_stamp.tscn" id="9_stamp"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fx/clear_celebration.tscn" id="10_celebration"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ui/hand_hint.tscn" id="11_hand"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/start_countdown.tscn" id="12_countdown"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
 offsets = PackedFloat32Array(0, 1)
@@ -255,6 +256,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="StartCountdown" parent="UI" index="6" instance=ExtResource("12_countdown")]
+unique_name_in_owner = true
+layout_mode = 1
+
 [node name="AnimationController" type="Node" parent="Controllers" index="2"]
 unique_name_in_owner = true
 script = ExtResource("7_enter")
@@ -272,6 +277,7 @@ libraries = {
 [connection signal="park_flight_started" from="UI/Arena" to="." method="_on_arena_park_flight_started"]
 [connection signal="animation_finished" from="Controllers/AnimationController/AnimationPlayer" to="Controllers/AnimationController" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="Controllers/AnimationController" to="." method="_on_enter_controller_animation_finished"]
+[connection signal="finished" from="UI/StartCountdown" to="." method="_on_start_countdown_finished"]
 
 [node name="HandHint" parent="UI/FxLayer" index="0" instance=ExtResource("11_hand")]
 unique_name_in_owner = true

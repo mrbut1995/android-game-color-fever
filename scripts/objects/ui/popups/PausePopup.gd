@@ -1,19 +1,20 @@
 extends BasePopup
 class_name PausePopup
-## Popup Pause (mockup PB + hiệu ứng SB): bàn cờ được che, khối mascot (màu ngẫu nhiên) ngủ, Resume tròn lớn, Restart, công tắc Sound/Rung.
+## Popup Pause (mockup PB + hiệu ứng SB): bàn cờ được che, khối mascot (màu ngẫu nhiên) ngủ, Resume tròn lớn, Home, Restart, công tắc Sound/Rung.
 ## Hiện bằng vòng tròn mở từ nút Pause; `close()` chạy animation tắt rồi mới đóng thật.
-## Dùng qua PopupManager.show_pause(): trả về ACTION_RESUME hoặc ACTION_RESTART.
+## Dùng qua PopupManager.show_pause(): trả về ACTION_RESUME, ACTION_RESTART hoặc ACTION_HOME.
 ##
 ## Scene contract
 ## Exports:  close_on_click_outside (inherited), sound_on_icon, sound_off_icon, haptic_on_icon, haptic_off_icon
 ## Emits:    chosen, closed (inherited)
-## Handlers wired in scene: _on_resume_timer_timeout, _on_resume_button_pressed, _on_restart_button_pressed, _on_sound_button_toggled, _on_haptic_button_toggled, _on_animation_controller_animation_finished
+## Handlers wired in scene: _on_resume_timer_timeout, _on_resume_button_pressed, _on_home_button_pressed, _on_restart_button_pressed, _on_sound_button_toggled, _on_haptic_button_toggled, _on_animation_controller_animation_finished
 ## Subscribes in code (EventBus/Model): (none)
 
 signal chosen(action: StringName)
 
 const ACTION_RESUME: StringName = &"resume"
 const ACTION_RESTART: StringName = &"restart"
+const ACTION_HOME: StringName = &"home"
 ## Màu khối mascot được chọn ngẫu nhiên trong dải màu thường (không gồm trắng/đen).
 const MASCOT_FIRST_CODE: int = BlockCodes.RED
 const MASCOT_LAST_CODE: int = BlockCodes.GREEN
@@ -33,6 +34,7 @@ var _hide_done: bool = false
 @onready var _haptic_button: Button = %HapticButton
 @onready var _resume_button: Button = %ResumeButton
 @onready var _restart_button: Button = %RestartButton
+@onready var _home_button: Button = %HomeButton
 @onready var _anim: PausePopupAnimationController = %AnimationController
 @onready var _mascot: BlockCell = %Mascot
 @onready var _resume_timer: Timer = %ResumeTimer
@@ -68,7 +70,7 @@ func _on_animation_controller_animation_finished(animation_name: StringName) -> 
 		close()
 
 func _set_buttons_disabled(disabled: bool) -> void:
-	for button in [_resume_button, _restart_button, _sound_button, _haptic_button]:
+	for button in [_resume_button, _home_button, _restart_button, _sound_button, _haptic_button]:
 		lock_button(button, disabled)
 
 ## Đóng bằng ui_cancel = Resume.
@@ -90,6 +92,13 @@ func _on_resume_timer_timeout() -> void:
 	if _answered or _hiding:
 		return
 	_choose(ACTION_RESUME)
+
+## Home: thả trạng thái pause ngay (scene sắp bị thay nên không chờ animation tắt).
+func _on_home_button_pressed() -> void:
+	if _answered or _hiding:
+		return
+	App.set_paused(false)
+	_choose(ACTION_HOME)
 
 func _on_restart_button_pressed() -> void:
 	_choose(ACTION_RESTART)

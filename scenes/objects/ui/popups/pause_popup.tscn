@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/PausePopup.gd" id="2_script"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_haptic_on.svg" id="7_hon"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_sound_off.svg" id="8_soff"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_haptic_off.svg" id="9_hoff"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_home.svg" id="12_home"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iris"]
 shader = ExtResource("10_iris")
@@ -508,6 +509,78 @@ tracks/35/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0.2)]
 }
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("HomeButton:scale")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("HomeButton:position:y")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [590.0]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("HomeButton:modulate:a")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("HomeLabel:scale")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("HomeLabel:position:y")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [662.0]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("HomeLabel:modulate:a")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
 
 [sub_resource type="Animation" id="Animation_show"]
 resource_name = "show"
@@ -884,6 +957,79 @@ tracks/30/keys = {
 "update": 0,
 "values": [0.0, 0.0, 1.0]
 }
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("HomeButton:scale")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 0.4862, 0.6864),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("HomeButton:position:y")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 0.4862, 0.6864),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [604.0, 604.0, 590.0]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("HomeButton:modulate:a")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 0.4862, 0.6864),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("HomeLabel:scale")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 0.4862, 0.6864),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("HomeLabel:position:y")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 0.4862, 0.6864),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [676.0, 676.0, 662.0]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("HomeLabel:modulate:a")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 0.4862, 0.6864),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+
 
 [sub_resource type="Animation" id="Animation_hide"]
 resource_name = "hide"
@@ -1260,6 +1406,79 @@ tracks/30/keys = {
 "update": 0,
 "values": [1.0, 0.0]
 }
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("HomeButton:scale")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 0.143),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.6, 0.6)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("HomeButton:position:y")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 0.143),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [590.0, 604.0]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("HomeButton:modulate:a")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 0.143),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("HomeLabel:scale")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 0.143),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.6, 0.6)]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("HomeLabel:position:y")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 0.143),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [662.0, 676.0]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("HomeLabel:modulate:a")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 0.143),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
 
 [sub_resource type="Animation" id="Animation_sleep"]
 resource_name = "sleep"
@@ -1445,9 +1664,9 @@ horizontal_alignment = 1
 [node name="RestartButton" type="Button" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 59.0
+offset_left = 104.0
 offset_top = 590.0
-offset_right = 125.0
+offset_right = 170.0
 offset_bottom = 656.0
 pivot_offset = Vector2(33, 33)
 theme_override_colors/icon_normal_color = Color(0.6902, 0.4784, 0.5843, 1)
@@ -1464,12 +1683,34 @@ icon = ExtResource("5_replay")
 icon_alignment = 1
 vertical_icon_alignment = 1
 
+[node name="HomeButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 19.0
+offset_top = 590.0
+offset_right = 85.0
+offset_bottom = 656.0
+pivot_offset = Vector2(33, 33)
+theme_override_colors/icon_normal_color = Color(0.6902, 0.4784, 0.5843, 1)
+theme_override_colors/icon_hover_color = Color(0.6902, 0.4784, 0.5843, 1)
+theme_override_colors/icon_pressed_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_styles/normal = SubResource("Small_off")
+theme_override_styles/hover = SubResource("Small_off")
+theme_override_styles/pressed = SubResource("Small_on")
+theme_override_styles/hover_pressed = SubResource("Small_on")
+theme_override_styles/focus = SubResource("Small_none")
+toggle_mode = false
+icon = ExtResource("12_home")
+icon_alignment = 1
+vertical_icon_alignment = 1
+
 [node name="SoundButton" type="Button" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 147.0
+offset_left = 189.0
 offset_top = 590.0
-offset_right = 213.0
+offset_right = 255.0
 offset_bottom = 656.0
 pivot_offset = Vector2(33, 33)
 theme_override_colors/icon_normal_color = Color(0.6902, 0.4784, 0.5843, 1)
@@ -1489,9 +1730,9 @@ vertical_icon_alignment = 1
 [node name="HapticButton" type="Button" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 235.0
+offset_left = 274.0
 offset_top = 590.0
-offset_right = 301.0
+offset_right = 340.0
 offset_bottom = 656.0
 pivot_offset = Vector2(33, 33)
 theme_override_colors/icon_normal_color = Color(0.6902, 0.4784, 0.5843, 1)
@@ -1510,9 +1751,9 @@ vertical_icon_alignment = 1
 
 [node name="RestartLabel" type="Label" parent="."]
 layout_mode = 0
-offset_left = 47.0
+offset_left = 92.0
 offset_top = 662.0
-offset_right = 137.0
+offset_right = 182.0
 offset_bottom = 682.0
 pivot_offset = Vector2(45, 10)
 mouse_filter = 2
@@ -1523,9 +1764,9 @@ horizontal_alignment = 1
 
 [node name="SoundLabel" type="Label" parent="."]
 layout_mode = 0
-offset_left = 135.0
+offset_left = 177.0
 offset_top = 662.0
-offset_right = 225.0
+offset_right = 267.0
 offset_bottom = 682.0
 pivot_offset = Vector2(45, 10)
 mouse_filter = 2
@@ -1536,15 +1777,28 @@ horizontal_alignment = 1
 
 [node name="HapticLabel" type="Label" parent="."]
 layout_mode = 0
-offset_left = 223.0
+offset_left = 262.0
 offset_top = 662.0
-offset_right = 313.0
+offset_right = 352.0
 offset_bottom = 682.0
 pivot_offset = Vector2(45, 10)
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
 theme_override_font_sizes/font_size = 12
 text = "RUNG"
+horizontal_alignment = 1
+
+[node name="HomeLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 662.0
+offset_right = 97.0
+offset_bottom = 682.0
+pivot_offset = Vector2(45, 10)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
+theme_override_font_sizes/font_size = 12
+text = "HOME"
 horizontal_alignment = 1
 
 [node name="AnimationController" type="Node" parent="."]
@@ -1564,6 +1818,7 @@ wait_time = 0.7
 one_shot = true
 
 [connection signal="pressed" from="ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="HomeButton" to="." method="_on_home_button_pressed"]
 [connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="toggled" from="SoundButton" to="." method="_on_sound_button_toggled"]
 [connection signal="toggled" from="HapticButton" to="." method="_on_haptic_button_toggled"]
