@@ -7,6 +7,8 @@ var play_time: float = 0.0
 var inventory: Dictionary = {}
 var achievements: Array = []
 var best_score: int = 0
+## Đã mua gói Remove Ads (lưu cùng hồ sơ để khôi phục được).
+var ads_removed: bool = false
 
 func add_item(item_id: StringName, quantity: int = 1) -> void:
 	var key: String = String(item_id)
@@ -26,6 +28,7 @@ func to_dict() -> Dictionary:
 		"inventory": inventory,
 		"achievements": achievements,
 		"best_score": best_score,
+		"ads_removed": ads_removed,
 	}
 
 func from_dict(data: Dictionary) -> void:
@@ -34,3 +37,4 @@ func from_dict(data: Dictionary) -> void:
 	inventory = data.get("inventory", {})
 	achievements = data.get("achievements", [])
 	best_score = int(data.get("best_score", best_score))
+	ads_removed = bool(data.get("ads_removed", ads_removed))

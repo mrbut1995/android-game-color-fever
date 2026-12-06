@@ -79,7 +79,7 @@ func _process(delta: float) -> void:
 	if _actions == null:
 		return
 	_arena.input_enabled = not _entering and not _actions.is_over and not popup_controller.has_open_popup()
-	_hints.tick(delta, _arena.input_enabled and _actions.countdown_left() <= 0.0)
+	_hints.tick(delta, _arena.input_enabled and _actions.countdown_left() <= 0.0 and SettingsManager.data.hints_enabled)
 	if not _entering:
 		_actions.tick(delta * _hints.time_scale())
 

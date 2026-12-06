@@ -119,3 +119,11 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | ui/icon_flip.svg | biểu tượng TURNS (4 ô màu) ở popup Game Over | 24x24 | center | 1 | placeholder | - |
 | ui/icon_flame.svg | biểu tượng COMBO (ngọn lửa) ở popup Game Over | 24x24 | center | 1 | placeholder | - |
 | ui/icon_gear.svg | nút Cài đặt ở màn hình chính (MainMenu SettingsButton, nhuộm hồng bằng icon_normal_color) | 28x28 | center | 1 | placeholder | - |
+| ui/icon_music.svg | nút Music ở popup Settings (nhuộm hồng/trắng) | 28x28 | center | 1 | placeholder | - |
+| ui/icon_hint.svg | nút Hints ở popup Settings (bóng đèn) | 28x28 | center | 1 | placeholder | - |
+| ui/icon_no_ads.svg | thẻ Remove Ads ở popup Settings | 30x30 | center | 1 | placeholder | - |
+| ui/icon_globe.svg | ô Language ở popup Settings | 24x24 | center | 1 | placeholder | - |
+| ui/icon_palette.svg | ô Theme ở popup Settings | 24x24 | center | 1 | placeholder | - |
+| ui/icon_heart.svg | nút Credits ở popup Settings | 24x24 | center | 1 | placeholder | - |
+| ui/icon_close.svg | nút đóng popup Settings | 24x24 | center | 1 | placeholder | - |
+| ui/icon_back.svg | nút Back ở màn Credits | 24x24 | center | 1 | placeholder | - |

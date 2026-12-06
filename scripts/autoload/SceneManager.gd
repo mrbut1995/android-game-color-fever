@@ -6,6 +6,7 @@ const SCENES: Dictionary = {
 	SceneIds.MAIN_MENU: "res://scenes/screens/main_menu.tscn",
 	SceneIds.GAME: "res://scenes/screens/game.tscn",
 	SceneIds.BLOCK_GAME: "res://scenes/screens/block_game.tscn",
+	SceneIds.CREDITS: "res://scenes/screens/credits.tscn",
 }
 
 var current_id: StringName = &""

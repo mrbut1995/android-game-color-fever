@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_scene.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/screens/MainMenuScene.gd" id="2_script"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_sound_off.svg" id="9_soff"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_gear.svg" id="10_gear"]
 [ext_resource type="Script" path="res://scripts/screens/MainMenuAnimationController.gd" id="11_anim"]
+[ext_resource type="Script" path="res://scripts/objects/ui/ThemedBackground.gd" id="99_themed"]
 
 [sub_resource type="StyleBoxFlat" id="Play_n"]
 bg_color = Color(1, 0.3608, 0.5412, 1)
@@ -1202,6 +1203,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("99_themed")
 texture = SubResource("GradientTexture2D_bg")
 expand_mode = 1
 
