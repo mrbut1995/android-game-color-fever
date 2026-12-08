@@ -1544,6 +1544,19 @@ theme_override_styles/focus = SubResource("Empty")
 icon = ExtResource("10_gear")
 icon_alignment = 1
 
+[node name="BestButton" type="Button" parent="Canvas/UI" index="10"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 600.0
+offset_right = 189.0
+offset_bottom = 646.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/focus = SubResource("Empty")
+flat = true
+
 [node name="AnimationController" type="Node" parent="Controllers" index="2"]
 unique_name_in_owner = true
 script = ExtResource("11_anim")
@@ -1557,5 +1570,6 @@ libraries = {
 
 [connection signal="pressed" from="Canvas/UI/Play/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Canvas/UI/SoundButton" to="." method="_on_sound_button_pressed"]
+[connection signal="pressed" from="Canvas/UI/BestButton" to="." method="_on_best_button_pressed"]
 [connection signal="pressed" from="Canvas/UI/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="animation_finished" from="Controllers/AnimationController/AnimationPlayer" to="Controllers/AnimationController" method="_on_animation_player_animation_finished"]

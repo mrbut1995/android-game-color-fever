@@ -5,7 +5,7 @@ class_name MainMenuScene
 ## Scene contract
 ## Exports:  (none)
 ## Emits:    (none)
-## Handlers wired in scene: _on_play_button_pressed, _on_sound_button_pressed, _on_settings_button_pressed
+## Handlers wired in scene: _on_play_button_pressed, _on_sound_button_pressed, _on_settings_button_pressed, _on_best_button_pressed
 ## Subscribes in code (EventBus/Model): EventBus.settings_changed
 
 ## Mã màu của 10 khối lơ lửng, theo thứ tự node Floater0..9.
@@ -57,3 +57,7 @@ func _on_sound_button_pressed() -> void:
 
 func _on_settings_button_pressed() -> void:
 	PopupManager.open(PopupIds.SETTINGS)
+
+## Chạm vào ô BEST: mở màn Ranking.
+func _on_best_button_pressed() -> void:
+	SceneManager.change_scene(SceneIds.RANKING)

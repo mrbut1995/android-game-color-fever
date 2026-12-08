@@ -7,7 +7,8 @@
   ],
   "load_allowed_files": [
     "scripts/autoload/DataManager.gd",
-    "scripts/autoload/PopupManager.gd"
+    "scripts/autoload/PopupManager.gd",
+    "scripts/autoload/UiTheme.gd"
   ],
   "ui_structure_names": [
     "Dim",

@@ -1,0 +1,71 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/ui/StatRow.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_trophy.svg" id="icon"]
+
+[sub_resource type="StyleBoxFlat" id="IconBg"]
+bg_color = Color(1.0, 0.9451, 0.9647, 1.0)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+
+
+[node name="StatRow" type="Control"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 312.0
+offset_bottom = 58.0
+custom_minimum_size = Vector2(312, 58)
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="IconBg" type="Panel" parent="." index="0"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 50.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("IconBg")
+
+[node name="Icon" type="TextureRect" parent="." index="1"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 23.0
+offset_top = 19.0
+offset_right = 43.0
+offset_bottom = 39.0
+mouse_filter = 2
+modulate = Color(0.8784, 0.2706, 0.4824, 1.0)
+texture = ExtResource("icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="." index="2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 62.0
+offset_top = 12.0
+offset_right = 212.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1.0)
+theme_override_font_sizes/font_size = 17
+text = "Games played"
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="." index="3"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 200.0
+offset_top = 12.0
+offset_right = 296.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_font_sizes/font_size = 19
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1

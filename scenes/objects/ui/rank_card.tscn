@@ -1,0 +1,149 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/ui/RankCard.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+bg_color = Color(1, 1, 1, 1.0)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.949, 0.7765, 0.8588, 1.0)
+
+
+[sub_resource type="StyleBoxFlat" id="Header"]
+bg_color = Color(1.0, 0.8902, 0.9333, 1.0)
+corner_radius_top_left = 19
+corner_radius_top_right = 19
+corner_radius_bottom_right = 19
+corner_radius_bottom_left = 19
+
+
+[sub_resource type="StyleBoxFlat" id="HeaderHot"]
+bg_color = Color(1.0, 0.3608, 0.5412, 1.0)
+corner_radius_top_left = 19
+corner_radius_top_right = 19
+corner_radius_bottom_right = 19
+corner_radius_bottom_left = 19
+
+
+[node name="RankCard" type="Panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 96.0
+offset_bottom = 112.0
+custom_minimum_size = Vector2(96, 112)
+theme_override_styles/panel = SubResource("Card")
+script = ExtResource("script")
+
+[node name="Header" type="Panel" parent="." index="0"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 93.0
+offset_bottom = 31.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Header")
+
+[node name="HeaderHot" type="Panel" parent="." index="1"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 93.0
+offset_bottom = 31.0
+visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("HeaderHot")
+
+[node name="TitleLabel" type="Label" parent="Header" index="0"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "DAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_font_sizes/font_size = 13
+
+[node name="TitleHotLabel" type="Label" parent="HeaderHot" index="0"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "DAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1.0)
+theme_override_font_sizes/font_size = 13
+
+[node name="RankLabel" type="Label" parent="." index="2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 38.0
+offset_right = 96.0
+offset_bottom = 74.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1.0)
+theme_override_font_sizes/font_size = 28
+text = "#41"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeltaUp" type="Label" parent="." index="3"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 72.0
+offset_right = 96.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.1843, 0.6588, 0.4, 1.0)
+theme_override_font_sizes/font_size = 13
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeltaDown" type="Label" parent="." index="4"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 72.0
+offset_right = 96.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_font_sizes/font_size = 13
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubLabel" type="Label" parent="." index="5"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 88.0
+offset_right = 96.0
+offset_bottom = 106.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1.0)
+theme_override_font_sizes/font_size = 11
+text = "Top 1%"
+horizontal_alignment = 1
+vertical_alignment = 1

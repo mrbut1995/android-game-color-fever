@@ -1,0 +1,496 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/base/base_scene.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/objects/ui/ThemedBackground.gd" id="themed"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_back.svg" id="back"]
+[ext_resource type="Script" path="res://scripts/screens/PlayerScene.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="cell"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/rank_card.tscn" id="rcard"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/chart_bar.tscn" id="cbar"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/stat_row.tscn" id="srow"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_edit.svg" id="edit"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_trophy.svg" id="trophy"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_hint.svg" id="hint"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_heart.svg" id="heart"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 0.8667, 0.9255, 1, 1, 0.9529, 0.8627, 1)
+
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+width = 4
+height = 256
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+
+[sub_resource type="StyleBoxFlat" id="Back"]
+bg_color = Color(1, 1, 1, 1.0)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_right = 23
+corner_radius_bottom_left = 23
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.949, 0.7765, 0.8588, 1.0)
+
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+bg_color = Color(1, 1, 1, 1.0)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.949, 0.7765, 0.8588, 1.0)
+
+
+[sub_resource type="StyleBoxFlat" id="Ring"]
+bg_color = Color(0.8118, 0.8941, 1.0, 1.0)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.6118, 0.7961, 1.0, 1.0)
+
+
+[sub_resource type="StyleBoxFlat" id="Lv"]
+bg_color = Color(1.0, 0.8784, 0.4, 1.0)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+border_width_bottom = 2
+border_color = Color(0.851, 0.6431, 0.0, 1.0)
+
+
+[sub_resource type="StyleBoxFlat" id="Cty"]
+bg_color = Color(1.0, 0.9451, 0.9647, 1.0)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.7765, 0.8588, 1.0)
+
+
+[sub_resource type="StyleBoxFlat" id="XpBg"]
+bg_color = Color(0.9725, 0.8627, 0.9098, 1.0)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+
+[sub_resource type="StyleBoxFlat" id="XpFill"]
+bg_color = Color(1.0, 0.6902, 0.1255, 1.0)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+
+[sub_resource type="StyleBoxFlat" id="EditBg"]
+bg_color = Color(1, 1, 1, 1.0)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 4
+border_color = Color(0.949, 0.7765, 0.8588, 1.0)
+
+
+[sub_resource type="StyleBoxFlat" id="Div"]
+bg_color = Color(0.9843, 0.8902, 0.9255, 1.0)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+
+[sub_resource type="StyleBoxFlat" id="NameEdit"]
+bg_color = Color(1, 1, 1, 1.0)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1.0, 0.5608, 0.7216, 1.0)
+content_margin_left = 10.0
+content_margin_right = 10.0
+
+
+[node name="Player" instance=ExtResource("base")]
+script = ExtResource("script")
+
+[node name="Background" type="TextureRect" parent="Canvas/UI" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("themed")
+texture = SubResource("GradientTexture2D_bg")
+expand_mode = 1
+
+[node name="BackButton" type="Button" parent="Canvas/UI" index="1"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 36.0
+offset_right = 66.0
+offset_bottom = 82.0
+focus_mode = 0
+theme_override_colors/icon_normal_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_colors/icon_hover_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_colors/icon_pressed_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_styles/normal = SubResource("Back")
+theme_override_styles/hover = SubResource("Back")
+theme_override_styles/pressed = SubResource("Back")
+theme_override_styles/focus = SubResource("Empty")
+icon = ExtResource("back")
+icon_alignment = 1
+vertical_icon_alignment = 1
+
+[node name="Title" type="Label" parent="Canvas/UI" index="2"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 40.0
+offset_right = 360.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_font_sizes/font_size = 28
+text = "Player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProfileCard" type="Panel" parent="Canvas/UI" index="3"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 96.0
+offset_right = 336.0
+offset_bottom = 208.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="AvatarRing" type="Panel" parent="Canvas/UI/ProfileCard" index="0"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 88.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Ring")
+
+[node name="Mascot" parent="Canvas/UI/ProfileCard" index="1" instance=ExtResource("cell")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 26.0
+offset_right = 76.0
+offset_bottom = 78.0
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Canvas/UI/ProfileCard" index="2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 100.0
+offset_top = 10.0
+offset_right = 250.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_font_sizes/font_size = 26
+text = "Player"
+vertical_alignment = 1
+
+[node name="NameEdit" type="LineEdit" parent="Canvas/UI/ProfileCard" index="3"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = 8.0
+offset_right = 252.0
+offset_bottom = 46.0
+visible = false
+max_length = 12
+caret_blink = true
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1.0)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("NameEdit")
+theme_override_styles/focus = SubResource("NameEdit")
+text = "Player"
+
+[node name="LevelChip" type="Panel" parent="Canvas/UI/ProfileCard" index="4"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 50.0
+offset_right = 148.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Lv")
+
+[node name="LevelLabel" type="Label" parent="Canvas/UI/ProfileCard/LevelChip"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 48.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.4784, 0.2941, 0.0, 1.0)
+theme_override_font_sizes/font_size = 13
+text = "Lv 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CountryChip" type="Panel" parent="Canvas/UI/ProfileCard" index="5"]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 50.0
+offset_right = 244.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Cty")
+
+[node name="CountryLabel" type="Label" parent="Canvas/UI/ProfileCard/CountryChip"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 90.0
+offset_bottom = 22.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_font_sizes/font_size = 13
+text = "Vietnam"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="XpBar" type="ProgressBar" parent="Canvas/UI/ProfileCard" index="6"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 100.0
+offset_top = 80.0
+offset_right = 250.0
+offset_bottom = 94.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("XpBg")
+theme_override_styles/fill = SubResource("XpFill")
+max_value = 250.0
+show_percentage = false
+
+[node name="XpLabel" type="Label" parent="Canvas/UI/ProfileCard" index="7"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 100.0
+offset_top = 94.0
+offset_right = 250.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1.0)
+theme_override_font_sizes/font_size = 12
+text = "0 XP"
+vertical_alignment = 1
+
+[node name="EditButton" type="Button" parent="Canvas/UI/ProfileCard" index="8"]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 26.0
+offset_right = 300.0
+offset_bottom = 66.0
+focus_mode = 0
+theme_override_colors/icon_normal_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_colors/icon_hover_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_colors/icon_pressed_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_styles/normal = SubResource("EditBg")
+theme_override_styles/hover = SubResource("EditBg")
+theme_override_styles/pressed = SubResource("EditBg")
+theme_override_styles/focus = SubResource("Empty")
+icon = ExtResource("edit")
+icon_alignment = 1
+vertical_icon_alignment = 1
+
+[node name="MyRankLabel" type="Label" parent="Canvas/UI" index="4"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 220.0
+offset_right = 228.0
+offset_bottom = 240.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1.0)
+theme_override_font_sizes/font_size = 12
+text = "MY RANK"
+vertical_alignment = 1
+
+[node name="DayCard" parent="Canvas/UI" index="5" instance=ExtResource("rcard")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 246.0
+offset_right = 120.0
+offset_bottom = 358.0
+title = "DAY"
+highlighted = false
+
+[node name="WeekCard" parent="Canvas/UI" index="6" instance=ExtResource("rcard")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 132.0
+offset_top = 246.0
+offset_right = 228.0
+offset_bottom = 358.0
+title = "WEEK"
+highlighted = true
+
+[node name="MonthCard" parent="Canvas/UI" index="7" instance=ExtResource("rcard")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 240.0
+offset_top = 246.0
+offset_right = 336.0
+offset_bottom = 358.0
+title = "MONTH"
+highlighted = false
+
+[node name="ChartCard" type="Panel" parent="Canvas/UI" index="8"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 376.0
+offset_right = 336.0
+offset_bottom = 548.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="ChartTitle" type="Label" parent="Canvas/UI/ChartCard" index="0"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 166.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1.0)
+theme_override_font_sizes/font_size = 12
+text = "LAST 7 DAYS"
+vertical_alignment = 1
+
+[node name="ChartBest" type="Label" parent="Canvas/UI/ChartCard" index="1"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 140.0
+offset_top = 8.0
+offset_right = 296.0
+offset_bottom = 34.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_font_sizes/font_size = 16
+text = "Best 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BarsRow" type="HBoxContainer" parent="Canvas/UI/ChartCard" index="2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 18.0
+offset_top = 44.0
+offset_right = 294.0
+offset_bottom = 156.0
+theme_override_constants/separation = 11
+
+[node name="Bar0" parent="Canvas/UI/ChartCard/BarsRow" index="0" instance=ExtResource("cbar")]
+layout_mode = 2
+
+[node name="Bar1" parent="Canvas/UI/ChartCard/BarsRow" index="1" instance=ExtResource("cbar")]
+layout_mode = 2
+
+[node name="Bar2" parent="Canvas/UI/ChartCard/BarsRow" index="2" instance=ExtResource("cbar")]
+layout_mode = 2
+
+[node name="Bar3" parent="Canvas/UI/ChartCard/BarsRow" index="3" instance=ExtResource("cbar")]
+layout_mode = 2
+
+[node name="Bar4" parent="Canvas/UI/ChartCard/BarsRow" index="4" instance=ExtResource("cbar")]
+layout_mode = 2
+
+[node name="Bar5" parent="Canvas/UI/ChartCard/BarsRow" index="5" instance=ExtResource("cbar")]
+layout_mode = 2
+
+[node name="Bar6" parent="Canvas/UI/ChartCard/BarsRow" index="6" instance=ExtResource("cbar")]
+layout_mode = 2
+
+[node name="StatsCard" type="Panel" parent="Canvas/UI" index="9"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 566.0
+offset_right = 336.0
+offset_bottom = 744.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Rows" type="VBoxContainer" parent="Canvas/UI/StatsCard" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="GamesRow" parent="Canvas/UI/StatsCard/Rows" index="0" instance=ExtResource("srow")]
+unique_name_in_owner = true
+layout_mode = 2
+caption = "Games played"
+icon = ExtResource("trophy")
+
+[node name="Divider0" type="Panel" parent="Canvas/UI/StatsCard/Rows" index="1"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Div")
+
+[node name="AverageRow" parent="Canvas/UI/StatsCard/Rows" index="2" instance=ExtResource("srow")]
+unique_name_in_owner = true
+layout_mode = 2
+caption = "Average score"
+icon = ExtResource("hint")
+
+[node name="Divider1" type="Panel" parent="Canvas/UI/StatsCard/Rows" index="3"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Div")
+
+[node name="ComboRow" parent="Canvas/UI/StatsCard/Rows" index="4" instance=ExtResource("srow")]
+unique_name_in_owner = true
+layout_mode = 2
+caption = "Best combo"
+icon = ExtResource("heart")
+
+[connection signal="pressed" from="Canvas/UI/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Canvas/UI/ProfileCard/EditButton" to="." method="_on_edit_button_pressed"]
+[connection signal="text_submitted" from="Canvas/UI/ProfileCard/NameEdit" to="." method="_on_name_edit_text_submitted"]

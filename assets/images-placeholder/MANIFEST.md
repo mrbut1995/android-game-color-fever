@@ -127,3 +127,4 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | ui/icon_heart.svg | nút Credits ở popup Settings | 24x24 | center | 1 | placeholder | - |
 | ui/icon_close.svg | nút đóng popup Settings | 24x24 | center | 1 | placeholder | - |
 | ui/icon_back.svg | nút Back ở màn Credits | 24x24 | center | 1 | placeholder | - |
+| ui/icon_edit.svg | nút sửa tên ở màn Player | 24x24 | center | 1 | placeholder | - |

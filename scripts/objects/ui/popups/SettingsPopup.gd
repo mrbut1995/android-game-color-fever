@@ -10,6 +10,7 @@ class_name SettingsPopup
 ## Handlers wired in scene: _on_music_button_toggled, _on_sfx_button_toggled, _on_vibration_button_toggled, _on_hints_button_toggled, _on_language_button_pressed, _on_theme_button_pressed, _on_ads_button_pressed, _on_credits_button_pressed, _on_restore_button_pressed, _on_close_button_pressed, _on_animation_controller_animation_finished
 ## Subscribes in code (EventBus/Model): Billing.purchase_succeeded / purchase_failed / restore_finished
 
+const DEFAULT_VERSION: String = "0.1.0"
 const TEXT_ON: String = "ON"
 const TEXT_OFF: String = "OFF"
 const COLOR_STATE_ON: Color = Color(0.1843, 0.6588, 0.4, 1)
@@ -65,7 +66,8 @@ func _on_popup_ready() -> void:
 	_refresh_theme()
 	_refresh_ads()
 	_status_label.text = ""
-	_version_label.text = "v%s" % str(ProjectSettings.get_setting("application/config/version", "0.1.0"))
+	var version: String = str(ProjectSettings.get_setting("application/config/version", DEFAULT_VERSION))
+	_version_label.text = "v%s" % (version if not version.is_empty() else DEFAULT_VERSION)
 	_mascot.set_code(MASCOT_CODE)
 	_mascot.set_mood(BlockCell.Mood.HAPPY)
 	Billing.purchase_succeeded.connect(_on_billing_purchase_succeeded)  # code-connect: model
