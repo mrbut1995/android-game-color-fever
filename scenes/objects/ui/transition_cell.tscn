@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/ui/TransitionCell.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="block"]
+
+[node name="TransitionCell" type="Control"]
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 62.0
+offset_bottom = 62.0
+pivot_offset = Vector2(31, 31)
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Block" parent="." instance=ExtResource("block")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 8.0
+offset_right = 56.0
+offset_bottom = 58.0

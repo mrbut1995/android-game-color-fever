@@ -20,16 +20,21 @@ func change_scene(id: StringName) -> void:
 		return
 	_is_changing = true
 	var path: String = SCENES[id]
+	# Nạp scene mới song song với lúc hiệu ứng che màn hình.
 	ResourceLoader.load_threaded_request(path)
+	await SceneTransition.cover()
 	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await get_tree().process_frame
 	var packed := ResourceLoader.load_threaded_get(path) as PackedScene
 	if packed == null:
 		push_error("SceneManager: nạp scene thất bại: " + path)
+		await SceneTransition.reveal()
 		_is_changing = false
 		return
 	App.set_paused(false)
 	get_tree().change_scene_to_packed(packed)
 	current_id = id
-	_is_changing = false
+	await get_tree().process_frame
 	EventBus.scene_changed.emit(id)
+	await SceneTransition.reveal()
+	_is_changing = false
