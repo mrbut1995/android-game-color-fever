@@ -1,0 +1,409 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/ui/TitleFx.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/objects/ui/TitleFxAnimationController.gd" id="ctl"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_star.svg" id="star"]
+
+[sub_resource type="CanvasItemMaterial" id="MulMat"]
+blend_mode = 3
+
+
+[sub_resource type="StyleBoxFlat" id="DiscR"]
+bg_color = Color(1, 0.5608, 0.6392, 1.0)
+corner_radius_top_left = 38
+corner_radius_top_right = 38
+corner_radius_bottom_right = 38
+corner_radius_bottom_left = 38
+
+
+[sub_resource type="StyleBoxFlat" id="DiscY"]
+bg_color = Color(1, 0.8941, 0.3608, 1.0)
+corner_radius_top_left = 38
+corner_radius_top_right = 38
+corner_radius_bottom_right = 38
+corner_radius_bottom_left = 38
+
+
+[sub_resource type="StyleBoxFlat" id="DiscB"]
+bg_color = Color(0.4745, 0.7373, 1, 1.0)
+corner_radius_top_left = 38
+corner_radius_top_right = 38
+corner_radius_bottom_right = 38
+corner_radius_bottom_left = 38
+
+
+[sub_resource type="Animation" id="Anim_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Emblem/Spin:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Emblem:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [Vector2(0.8, 0.8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sparkle0:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [Vector2(0.0, 0.0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sparkle0:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sparkle1:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [Vector2(0.0, 0.0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sparkle1:modulate:a")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sparkle2:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [Vector2(0.0, 0.0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sparkle2:modulate:a")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Sparkle3:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [Vector2(0.0, 0.0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Sparkle3:modulate:a")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+
+
+[sub_resource type="Animation" id="Anim_idle"]
+resource_name = "idle"
+length = 9.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Emblem/Spin:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 9.6),
+"transitions": PackedFloat32Array(1.0, 1.0),
+"update": 0,
+"values": [0.0, 6.2832]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Emblem:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 1.6, 3.2, 4.8, 6.4, 8.0, 9.6),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.864, 0.864), Vector2(0.8, 0.8), Vector2(0.864, 0.864), Vector2(0.8, 0.8), Vector2(0.864, 0.864), Vector2(0.8, 0.8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sparkle0:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.2, 4.5, 4.8, 5.1, 5.4, 5.7, 6.0, 6.3, 6.6, 6.9, 7.2, 7.5, 7.8, 8.1, 8.4, 8.7, 9.0, 9.3, 9.6),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [Vector2(0.067, 0.067), Vector2(0.017, 0.017), Vector2(0.25, 0.25), Vector2(0.6294, 0.6294), Vector2(0.933, 0.933), Vector2(0.983, 0.983), Vector2(0.75, 0.75), Vector2(0.3706, 0.3706), Vector2(0.067, 0.067), Vector2(0.017, 0.017), Vector2(0.25, 0.25), Vector2(0.6294, 0.6294), Vector2(0.933, 0.933), Vector2(0.983, 0.983), Vector2(0.75, 0.75), Vector2(0.3706, 0.3706), Vector2(0.067, 0.067), Vector2(0.017, 0.017), Vector2(0.25, 0.25), Vector2(0.6294, 0.6294), Vector2(0.933, 0.933), Vector2(0.983, 0.983), Vector2(0.75, 0.75), Vector2(0.3706, 0.3706), Vector2(0.067, 0.067), Vector2(0.017, 0.017), Vector2(0.25, 0.25), Vector2(0.6294, 0.6294), Vector2(0.933, 0.933), Vector2(0.983, 0.983), Vector2(0.75, 0.75), Vector2(0.3706, 0.3706), Vector2(0.067, 0.067)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sparkle0:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.2, 4.5, 4.8, 5.1, 5.4, 5.7, 6.0, 6.3, 6.6, 6.9, 7.2, 7.5, 7.8, 8.1, 8.4, 8.7, 9.0, 9.3, 9.6),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.067, 0.017, 0.25, 0.6294, 0.933, 0.983, 0.75, 0.3706, 0.067, 0.017, 0.25, 0.6294, 0.933, 0.983, 0.75, 0.3706, 0.067, 0.017, 0.25, 0.6294, 0.933, 0.983, 0.75, 0.3706, 0.067, 0.017, 0.25, 0.6294, 0.933, 0.983, 0.75, 0.3706, 0.067]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sparkle1:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.2, 4.5, 4.8, 5.1, 5.4, 5.7, 6.0, 6.3, 6.6, 6.9, 7.2, 7.5, 7.8, 8.1, 8.4, 8.7, 9.0, 9.3, 9.6),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [Vector2(0.933, 0.933), Vector2(0.6294, 0.6294), Vector2(0.25, 0.25), Vector2(0.017, 0.017), Vector2(0.067, 0.067), Vector2(0.3706, 0.3706), Vector2(0.75, 0.75), Vector2(0.983, 0.983), Vector2(0.933, 0.933), Vector2(0.6294, 0.6294), Vector2(0.25, 0.25), Vector2(0.017, 0.017), Vector2(0.067, 0.067), Vector2(0.3706, 0.3706), Vector2(0.75, 0.75), Vector2(0.983, 0.983), Vector2(0.933, 0.933), Vector2(0.6294, 0.6294), Vector2(0.25, 0.25), Vector2(0.017, 0.017), Vector2(0.067, 0.067), Vector2(0.3706, 0.3706), Vector2(0.75, 0.75), Vector2(0.983, 0.983), Vector2(0.933, 0.933), Vector2(0.6294, 0.6294), Vector2(0.25, 0.25), Vector2(0.017, 0.017), Vector2(0.067, 0.067), Vector2(0.3706, 0.3706), Vector2(0.75, 0.75), Vector2(0.983, 0.983), Vector2(0.933, 0.933)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sparkle1:modulate:a")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.2, 4.5, 4.8, 5.1, 5.4, 5.7, 6.0, 6.3, 6.6, 6.9, 7.2, 7.5, 7.8, 8.1, 8.4, 8.7, 9.0, 9.3, 9.6),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.933, 0.6294, 0.25, 0.017, 0.067, 0.3706, 0.75, 0.983, 0.933, 0.6294, 0.25, 0.017, 0.067, 0.3706, 0.75, 0.983, 0.933, 0.6294, 0.25, 0.017, 0.067, 0.3706, 0.75, 0.983, 0.933, 0.6294, 0.25, 0.017, 0.067, 0.3706, 0.75, 0.983, 0.933]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sparkle2:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.2, 4.5, 4.8, 5.1, 5.4, 5.7, 6.0, 6.3, 6.6, 6.9, 7.2, 7.5, 7.8, 8.1, 8.4, 8.7, 9.0, 9.3, 9.6),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [Vector2(0.6294, 0.6294), Vector2(0.933, 0.933), Vector2(0.983, 0.983), Vector2(0.75, 0.75), Vector2(0.3706, 0.3706), Vector2(0.067, 0.067), Vector2(0.017, 0.017), Vector2(0.25, 0.25), Vector2(0.6294, 0.6294), Vector2(0.933, 0.933), Vector2(0.983, 0.983), Vector2(0.75, 0.75), Vector2(0.3706, 0.3706), Vector2(0.067, 0.067), Vector2(0.017, 0.017), Vector2(0.25, 0.25), Vector2(0.6294, 0.6294), Vector2(0.933, 0.933), Vector2(0.983, 0.983), Vector2(0.75, 0.75), Vector2(0.3706, 0.3706), Vector2(0.067, 0.067), Vector2(0.017, 0.017), Vector2(0.25, 0.25), Vector2(0.6294, 0.6294), Vector2(0.933, 0.933), Vector2(0.983, 0.983), Vector2(0.75, 0.75), Vector2(0.3706, 0.3706), Vector2(0.067, 0.067), Vector2(0.017, 0.017), Vector2(0.25, 0.25), Vector2(0.6294, 0.6294)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sparkle2:modulate:a")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.2, 4.5, 4.8, 5.1, 5.4, 5.7, 6.0, 6.3, 6.6, 6.9, 7.2, 7.5, 7.8, 8.1, 8.4, 8.7, 9.0, 9.3, 9.6),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.6294, 0.933, 0.983, 0.75, 0.3706, 0.067, 0.017, 0.25, 0.6294, 0.933, 0.983, 0.75, 0.3706, 0.067, 0.017, 0.25, 0.6294, 0.933, 0.983, 0.75, 0.3706, 0.067, 0.017, 0.25, 0.6294, 0.933, 0.983, 0.75, 0.3706, 0.067, 0.017, 0.25, 0.6294]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Sparkle3:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.2, 4.5, 4.8, 5.1, 5.4, 5.7, 6.0, 6.3, 6.6, 6.9, 7.2, 7.5, 7.8, 8.1, 8.4, 8.7, 9.0, 9.3, 9.6),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [Vector2(0.983, 0.983), Vector2(0.933, 0.933), Vector2(0.6294, 0.6294), Vector2(0.25, 0.25), Vector2(0.017, 0.017), Vector2(0.067, 0.067), Vector2(0.3706, 0.3706), Vector2(0.75, 0.75), Vector2(0.983, 0.983), Vector2(0.933, 0.933), Vector2(0.6294, 0.6294), Vector2(0.25, 0.25), Vector2(0.017, 0.017), Vector2(0.067, 0.067), Vector2(0.3706, 0.3706), Vector2(0.75, 0.75), Vector2(0.983, 0.983), Vector2(0.933, 0.933), Vector2(0.6294, 0.6294), Vector2(0.25, 0.25), Vector2(0.017, 0.017), Vector2(0.067, 0.067), Vector2(0.3706, 0.3706), Vector2(0.75, 0.75), Vector2(0.983, 0.983), Vector2(0.933, 0.933), Vector2(0.6294, 0.6294), Vector2(0.25, 0.25), Vector2(0.017, 0.017), Vector2(0.067, 0.067), Vector2(0.3706, 0.3706), Vector2(0.75, 0.75), Vector2(0.983, 0.983)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Sparkle3:modulate:a")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.2, 4.5, 4.8, 5.1, 5.4, 5.7, 6.0, 6.3, 6.6, 6.9, 7.2, 7.5, 7.8, 8.1, 8.4, 8.7, 9.0, 9.3, 9.6),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.983, 0.933, 0.6294, 0.25, 0.017, 0.067, 0.3706, 0.75, 0.983, 0.933, 0.6294, 0.25, 0.017, 0.067, 0.3706, 0.75, 0.983, 0.933, 0.6294, 0.25, 0.017, 0.067, 0.3706, 0.75, 0.983, 0.933, 0.6294, 0.25, 0.017, 0.067, 0.3706, 0.75, 0.983]
+}
+
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_main"]
+_data = {
+&"RESET": SubResource("Anim_reset"),
+&"idle": SubResource("Anim_idle")
+}
+
+[node name="TitleFx" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 360.0
+offset_bottom = 340.0
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Emblem" type="Control" parent="."]
+scale = Vector2(0.8, 0.8)
+layout_mode = 0
+offset_left = 105.0
+offset_top = 24.0
+offset_right = 255.0
+offset_bottom = 154.0
+pivot_offset = Vector2(75, 65)
+mouse_filter = 2
+
+[node name="Spin" type="Control" parent="Emblem"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(75, 65)
+mouse_filter = 2
+
+[node name="DiscRed" type="Panel" parent="Emblem/Spin"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 6.0
+offset_right = 106.0
+offset_bottom = 82.0
+mouse_filter = 2
+material = SubResource("MulMat")
+theme_override_styles/panel = SubResource("DiscR")
+
+[node name="DiscYellow" type="Panel" parent="Emblem/Spin"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 6.0
+offset_right = 148.0
+offset_bottom = 82.0
+mouse_filter = 2
+material = SubResource("MulMat")
+theme_override_styles/panel = SubResource("DiscY")
+
+[node name="DiscBlue" type="Panel" parent="Emblem/Spin"]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 44.0
+offset_right = 127.0
+offset_bottom = 120.0
+mouse_filter = 2
+material = SubResource("MulMat")
+theme_override_styles/panel = SubResource("DiscB")
+
+[node name="Sparkle0" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 150.0
+offset_right = 62.0
+offset_bottom = 172.0
+pivot_offset = Vector2(11, 11)
+mouse_filter = 2
+texture = ExtResource("star")
+expand_mode = 1
+scale = Vector2(0, 0)
+
+[node name="Sparkle1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 316.0
+offset_top = 138.0
+offset_right = 338.0
+offset_bottom = 160.0
+pivot_offset = Vector2(11, 11)
+mouse_filter = 2
+texture = ExtResource("star")
+expand_mode = 1
+scale = Vector2(0, 0)
+
+[node name="Sparkle2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 264.0
+offset_right = 344.0
+offset_bottom = 286.0
+pivot_offset = Vector2(11, 11)
+mouse_filter = 2
+texture = ExtResource("star")
+expand_mode = 1
+scale = Vector2(0, 0)
+
+[node name="Sparkle3" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 282.0
+offset_right = 50.0
+offset_bottom = 304.0
+pivot_offset = Vector2(11, 11)
+mouse_filter = 2
+texture = ExtResource("star")
+expand_mode = 1
+scale = Vector2(0, 0)
+
+[node name="AnimationController" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("ctl")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimationController"]
+unique_name_in_owner = true
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_main")
+}
+
+[connection signal="animation_finished" from="AnimationController/AnimationPlayer" to="AnimationController" method="_on_animation_player_animation_finished"]

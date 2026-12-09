@@ -1,20 +1,24 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://scripts/objects/ui/LogoLetter.gd" id="1_script"]
-[ext_resource type="Resource" path="res://data/config/block_palette.tres" id="2_palette"]
+[ext_resource type="Script" path="res://scripts/objects/ui/LogoLetter.gd" id="script"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui_font_bold.otf" id="font"]
+
+[sub_resource type="FontVariation" id="FontThick"]
+base_font = ExtResource("font")
+variation_embolden = 0.55
+
 
 [node name="LogoLetter" type="Control"]
-custom_minimum_size = Vector2(54, 54)
+custom_minimum_size = Vector2(60, 76)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 54.0
-offset_bottom = 54.0
-pivot_offset = Vector2(27, 54)
+offset_right = 60.0
+offset_bottom = 76.0
+pivot_offset = Vector2(30, 70)
 mouse_filter = 2
-script = ExtResource("1_script")
-palette = ExtResource("2_palette")
+script = ExtResource("script")
 
-[node name="Art" type="TextureRect" parent="."]
+[node name="Shadow" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -23,21 +27,47 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-expand_mode = 1
-
-[node name="Letter" type="Label" parent="."]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -5.0
-offset_bottom = -5.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+theme_override_fonts/font = SubResource("FontThick")
+theme_override_font_sizes/font_size = 70
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 36
-text = "A"
 horizontal_alignment = 1
 vertical_alignment = 1
+text = "A"
+offset_top = 7.0
+offset_bottom = 7.0
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 14
+
+[node name="Outline" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = SubResource("FontThick")
+theme_override_font_sizes/font_size = 70
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "A"
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 14
+
+[node name="Fill" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = SubResource("FontThick")
+theme_override_font_sizes/font_size = 70
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "A"

@@ -1,23 +1,24 @@
 extends Control
 class_name LogoLetter
-## View: một chữ cái của logo "COLOR FEVER" = thân khối màu (từ BlockPalette) + chữ in lên mặt khối.
+## View: một chữ cái dày của logo "COLOR FEVER" = bóng đổ + viền trắng dày + thân tô màu (chữ in đậm).
 ##
 ## Scene contract
-## Exports:  palette (BlockPalette), letter, code (mã màu khối 1..8)
+## Exports:  letter, fill (màu thân chữ), shade (màu bóng đổ)
 ## Emits:    (none)
 ## Handlers wired in scene: (none)
 ## Subscribes in code (EventBus/Model): (none)
 
-## Chữ đậm hơn màu khối bấy nhiêu (0 = cùng màu khối, 1 = đen).
-const INK_DARKEN: float = 0.62
-@export var palette: BlockPalette
 @export var letter: String = "A"
-@export_range(1, 8) var code: int = 1
+@export var fill: Color = Color(1.0, 0.36, 0.54)
+@export var shade: Color = Color(0.72, 0.19, 0.35)
 
-@onready var _art: TextureRect = %Art
-@onready var _label: Label = %Letter
+@onready var _fill: Label = %Fill
+@onready var _outline: Label = %Outline
+@onready var _shadow: Label = %Shadow
 
 func _ready() -> void:
-	_art.texture = palette.body_texture_for(code)
-	_label.text = letter
-	_label.self_modulate = palette.block_colors[code - 1].darkened(INK_DARKEN)
+	_fill.text = letter
+	_outline.text = letter
+	_shadow.text = letter
+	_fill.self_modulate = fill
+	_shadow.self_modulate = shade
