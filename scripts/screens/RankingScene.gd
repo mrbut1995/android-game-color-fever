@@ -51,7 +51,7 @@ func _show_period(period: int) -> void:
 	_you_mascot.set_code(board.you_code)
 	_you_name.text = board.you_name
 	_you_rank.text = "#%d" % board.you_rank if board.you_rank > 0 else "#--"
-	_you_sub.text = "Score %s" % NumberFormat.with_commas(board.you_score) if board.you_rank > 0 else TEXT_NO_SCORE
+	_you_sub.text = tr("Score %s") % NumberFormat.with_commas(board.you_score) if board.you_rank > 0 else TEXT_NO_SCORE
 	_you_delta_up.text = "▲ %d" % board.you_delta if board.you_delta > 0 else ""
 	_you_delta_down.text = "▼ %d" % absi(board.you_delta) if board.you_delta < 0 else ""
 

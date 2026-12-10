@@ -269,55 +269,55 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Dialog:modulate:a")
+tracks/1/path = NodePath("Dialog/Mascot:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0.0),
 "transitions": PackedFloat32Array(1.0),
 "update": 0,
-"values": [0.0]
+"values": [98.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Dialog:scale")
+tracks/2/path = NodePath("Dialog:modulate:a")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0.0),
 "transitions": PackedFloat32Array(1.0),
 "update": 0,
-"values": [Vector2(0.85, 0.85)]
+"values": [1.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Dialog:position:y")
+tracks/3/path = NodePath("Dialog:scale")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0.0),
 "transitions": PackedFloat32Array(1.0),
 "update": 0,
-"values": [40.0]
+"values": [Vector2(1, 1)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Dialog/Mascot:position:y")
+tracks/4/path = NodePath("Dialog:position:y")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0.0),
 "transitions": PackedFloat32Array(1.0),
 "update": 0,
-"values": [98.0]
+"values": [-780.0]
 }
 
 [sub_resource type="Animation" id="Animation_show"]
 resource_name = "show"
-length = 0.4
+length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -337,10 +337,10 @@ tracks/1/path = NodePath("Dialog:modulate:a")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.0, 0.18),
-"transitions": PackedFloat32Array(1.0, 1.0),
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
 "update": 0,
-"values": [0.0, 1.0]
+"values": [1.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -349,10 +349,10 @@ tracks/2/path = NodePath("Dialog:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.0, 0.28, 0.4),
-"transitions": PackedFloat32Array(1.0, 1.0, 1.0),
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
 "update": 0,
-"values": [Vector2(0.85, 0.85), Vector2(1.04, 1.04), Vector2(1.0, 1.0)]
+"values": [Vector2(1, 1)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -361,15 +361,15 @@ tracks/3/path = NodePath("Dialog:position:y")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.0, 0.3, 0.4),
-"transitions": PackedFloat32Array(1.0, 1.0, 1.0),
+"times": PackedFloat32Array(0.0, 0.36, 0.48, 0.6),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0),
 "update": 0,
-"values": [40.0, -4.0, 0.0]
+"values": [-780.0, 18.0, -8.0, 0.0]
 }
 
 [sub_resource type="Animation" id="Animation_hide"]
 resource_name = "hide"
-length = 0.22
+length = 0.45
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -377,7 +377,7 @@ tracks/0/path = NodePath("Dim:color:a")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.0, 0.22),
+"times": PackedFloat32Array(0.0, 0.35),
 "transitions": PackedFloat32Array(1.0, 1.0),
 "update": 0,
 "values": [0.45, 0.0]
@@ -389,10 +389,10 @@ tracks/1/path = NodePath("Dialog:modulate:a")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.0, 0.22),
-"transitions": PackedFloat32Array(1.0, 1.0),
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
 "update": 0,
-"values": [1.0, 0.0]
+"values": [1.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -401,10 +401,10 @@ tracks/2/path = NodePath("Dialog:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.0, 0.22),
-"transitions": PackedFloat32Array(1.0, 1.0),
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
 "update": 0,
-"values": [Vector2(1.0, 1.0), Vector2(0.9, 0.9)]
+"values": [Vector2(1, 1)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -413,10 +413,10 @@ tracks/3/path = NodePath("Dialog:position:y")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.0, 0.22),
-"transitions": PackedFloat32Array(1.0, 1.0),
+"times": PackedFloat32Array(0.0, 0.1, 0.45),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0),
 "update": 0,
-"values": [0.0, 30.0]
+"values": [0.0, 12.0, -780.0]
 }
 
 [sub_resource type="Animation" id="Animation_idle"]
@@ -1154,16 +1154,17 @@ theme_override_colors/font_pressed_color = Color(0.8784, 0.2706, 0.4824, 1)
 theme_override_colors/icon_normal_color = Color(0.8784, 0.2706, 0.4824, 1)
 theme_override_colors/icon_hover_color = Color(0.8784, 0.2706, 0.4824, 1)
 theme_override_colors/icon_pressed_color = Color(0.8784, 0.2706, 0.4824, 1)
-theme_override_font_sizes/font_size = 14
-theme_override_constants/h_separation = 8
-theme_override_constants/icon_max_width = 18
+theme_override_font_sizes/font_size = 12
+theme_override_constants/h_separation = 5
+theme_override_constants/icon_max_width = 14
 theme_override_styles/normal = SubResource("Pill")
 theme_override_styles/hover = SubResource("Pill")
 theme_override_styles/pressed = SubResource("Pill_p")
 theme_override_styles/focus = SubResource("Empty")
 text = "Credits"
 icon = ExtResource("14_heart")
-expand_icon = true
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="RestoreButton" type="Button" parent="Dialog" index="18"]
 layout_mode = 0
@@ -1178,16 +1179,17 @@ theme_override_colors/font_pressed_color = Color(0.8784, 0.2706, 0.4824, 1)
 theme_override_colors/icon_normal_color = Color(0.8784, 0.2706, 0.4824, 1)
 theme_override_colors/icon_hover_color = Color(0.8784, 0.2706, 0.4824, 1)
 theme_override_colors/icon_pressed_color = Color(0.8784, 0.2706, 0.4824, 1)
-theme_override_font_sizes/font_size = 14
-theme_override_constants/h_separation = 8
-theme_override_constants/icon_max_width = 18
+theme_override_font_sizes/font_size = 12
+theme_override_constants/h_separation = 5
+theme_override_constants/icon_max_width = 14
 theme_override_styles/normal = SubResource("Pill")
 theme_override_styles/hover = SubResource("Pill")
 theme_override_styles/pressed = SubResource("Pill_p")
 theme_override_styles/focus = SubResource("Empty")
 text = "Restore purchases"
 icon = ExtResource("15_replay")
-expand_icon = true
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="VersionLabel" type="Label" parent="Dialog" index="19"]
 unique_name_in_owner = true

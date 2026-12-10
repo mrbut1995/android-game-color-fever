@@ -18,7 +18,9 @@ GameLog="*res://scripts/autoload/GameLog.gd"
 App="*res://scripts/autoload/App.gd"
 EventBus="*res://scripts/autoload/EventBus.gd"
 DataManager="*res://scripts/autoload/DataManager.gd"
+Localization="*res://scripts/autoload/Localization.gd"
 SettingsManager="*res://scripts/autoload/SettingsManager.gd"
+ThemeRecolor="*res://scripts/autoload/ThemeRecolor.gd"
 SaveManager="*res://scripts/autoload/SaveManager.gd"
 Billing="*res://scripts/autoload/Billing.gd"
 UiTheme="*res://scripts/autoload/UiTheme.gd"
@@ -98,3 +100,7 @@ texture={
 "mipmaps/generate": true,
 "svg/scale": 2.0
 }
+
+[internationalization]
+
+locale/fallback="en"

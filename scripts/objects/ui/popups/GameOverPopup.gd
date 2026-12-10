@@ -99,14 +99,14 @@ func setup(summary: RunSummary) -> void:
 	if new_best:
 		_mascot.set_code(BlockCodes.YELLOW)
 		_mascot.set_mood(BlockCell.Mood.HAPPY)
-		_gain_label.text = "+%s over your old best" % NumberFormat.with_commas(summary.gain_over_previous())
+		_gain_label.text = tr("+%s over your old best") % NumberFormat.with_commas(summary.gain_over_previous())
 		_stat_a.set_values("TURNS", str(summary.turns), turns_icon)
 		_stat_b.set_values("COMBO", combo_text, combo_icon)
 		_stat_c.set_values("PREV BEST", NumberFormat.with_commas(summary.previous_best), star_icon)
 	else:
 		_mascot.set_code(randi_range(MASCOT_FIRST_CODE, MASCOT_LAST_CODE))
 		_mascot.set_mood(BlockCell.Mood.DIZZY)
-		_hint_label.text = "%s to beat your best" % NumberFormat.with_commas(summary.gap_to_best())
+		_hint_label.text = tr("%s to beat your best") % NumberFormat.with_commas(summary.gap_to_best())
 		_stat_a.set_values("BEST", NumberFormat.with_commas(summary.best), star_icon)
 		_stat_b.set_values("TURNS", str(summary.turns), turns_icon)
 		_stat_c.set_values("COMBO", combo_text, combo_icon)

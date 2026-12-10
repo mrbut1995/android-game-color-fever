@@ -38,7 +38,7 @@ func _refresh() -> void:
 	var now: float = PlayerStats.now_unix()
 	_mascot.set_code(profile.mascot_code)
 	_name_label.text = profile.player_name
-	_level_label.text = "Lv %d" % PlayerStats.level(profile.xp)
+	_level_label.text = tr("Lv %d") % PlayerStats.level(profile.xp)
 	_country_label.text = profile.country
 	_xp_bar.max_value = PlayerStats.XP_PER_LEVEL
 	_xp_bar.value = PlayerStats.xp_in_level(profile.xp)
@@ -56,7 +56,7 @@ func _refresh_chart(profile: PlayerProfile, now: float) -> void:
 	var best: int = 0
 	for day in days:
 		best = maxi(best, int(day.score))
-	_chart_best.text = "Best %s" % NumberFormat.with_commas(best)
+	_chart_best.text = tr("Best %s") % NumberFormat.with_commas(best)
 	var index: int = 0
 	for bar in _bars.get_children():
 		var day: Dictionary = days[index]

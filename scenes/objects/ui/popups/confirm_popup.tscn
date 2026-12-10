@@ -1,10 +1,132 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/ConfirmPopup.gd" id="2_script"]
+[ext_resource type="Script" path="res://scripts/objects/ui/popups/ConfirmPopupAnimationController.gd" id="3_anim"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+bg_color = Color(1, 0.9647, 0.9804, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.949, 0.7765, 0.8588, 1)
+shadow_color = Color(0.8902, 0.6627, 0.7686, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 8)
+content_margin_left = 22.0
+content_margin_top = 20.0
+content_margin_right = 22.0
+content_margin_bottom = 22.0
+
+[sub_resource type="Animation" id="Anim_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [-510.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+
+
+[sub_resource type="Animation" id="Anim_show"]
+resource_name = "show"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.36, 0.48, 0.6),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [-510.0, 288.0, 262.0, 270.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.25),
+"transitions": PackedFloat32Array(1.0, 1.0),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+
+[sub_resource type="Animation" id="Anim_hide"]
+resource_name = "hide"
+length = 0.45
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.45),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0),
+"update": 0,
+"values": [270.0, 282.0, -510.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.35),
+"transitions": PackedFloat32Array(1.0, 1.0),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_main"]
+_data = {
+&"RESET": SubResource("Anim_reset"),
+&"show": SubResource("Anim_show"),
+&"hide": SubResource("Anim_hide")
+}
 
 [node name="ConfirmPopup" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
+close_on_click_outside = true
+
+[node name="Dim" parent="." index="0"]
+modulate = Color(1, 1, 1, 0)
+color = Color(0.2902, 0.1686, 0.3686, 0.45)
+
+[node name="Panel" parent="." index="1"]
+theme_override_styles/panel = SubResource("Card")
 
 [node name="TitleLabel" type="Label" parent="Panel/Content" index="0"]
 unique_name_in_owner = true
@@ -33,5 +155,18 @@ text = "Yes"
 layout_mode = 2
 text = "No"
 
+[node name="AnimationController" type="Node" parent="." index="2"]
+unique_name_in_owner = true
+script = ExtResource("3_anim")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimationController" index="0"]
+unique_name_in_owner = true
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_main")
+}
+
 [connection signal="pressed" from="Panel/Content/Buttons/YesButton" to="." method="_on_yes_button_pressed"]
 [connection signal="pressed" from="Panel/Content/Buttons/NoButton" to="." method="_on_no_button_pressed"]
+[connection signal="animation_finished" from="AnimationController" to="." method="_on_animation_controller_animation_finished"]
+[connection signal="animation_finished" from="AnimationController/AnimationPlayer" to="AnimationController" method="_on_animation_player_animation_finished"]

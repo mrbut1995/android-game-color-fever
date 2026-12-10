@@ -36,7 +36,7 @@ func set_board(board: RankingBoard) -> void:
 		_sub_label.text = TEXT_PLAY_FIRST
 		return
 	_rank_label.text = "#%d" % board.you_rank
-	_sub_label.text = "Top %d%%" % board.top_percent()
+	_sub_label.text = tr("Top %d%%") % board.top_percent()
 	if board.you_delta > 0:
 		_delta_up.text = "▲ %d" % board.you_delta
 	elif board.you_delta < 0:

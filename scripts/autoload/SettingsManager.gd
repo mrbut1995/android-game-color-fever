@@ -4,8 +4,6 @@ extends Node
 const SETTINGS_PATH: String = "user://settings.cfg"
 ## Smallest linear volume passed to linear_to_db (avoids -inf).
 const MIN_LINEAR_VOLUME: float = 0.0001
-## Ngôn ngữ chọn được: mã locale -> tên hiển thị (theo thứ tự xoay vòng).
-const LANGUAGES: Dictionary = {"en": "English", "vi": "Tiếng Việt"}
 ## Độ dài một nhịp rung (ms).
 const HAPTIC_MS: int = 30
 
@@ -18,6 +16,7 @@ func _ready() -> void:
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) != OK:
+		data.language = Localization.match_locale(OS.get_locale())
 		return
 	var values: Dictionary = data.to_dict()
 	for k in values.keys():
@@ -62,9 +61,3 @@ func _set_bus_mute(bus_name: StringName, muted: bool) -> void:
 func vibrate() -> void:
 	if data.haptic_enabled:
 		Input.vibrate_handheld(HAPTIC_MS)
-
-## Mã ngôn ngữ kế tiếp trong LANGUAGES (xoay vòng).
-func next_language(current: String) -> String:
-	var codes: Array = LANGUAGES.keys()
-	var at: int = codes.find(current)
-	return str(codes[(at + 1) % codes.size()])

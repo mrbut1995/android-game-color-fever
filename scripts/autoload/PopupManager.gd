@@ -4,6 +4,7 @@ extends Node
 const POPUPS: Dictionary = {
 	PopupIds.PAUSE: "res://scenes/objects/ui/popups/pause_popup.tscn",
 	PopupIds.SETTINGS: "res://scenes/objects/ui/popups/settings_popup.tscn",
+	PopupIds.LANGUAGE: "res://scenes/objects/ui/popups/language_popup.tscn",
 	PopupIds.CONFIRM: "res://scenes/objects/ui/popups/confirm_popup.tscn",
 	PopupIds.REVIVE: "res://scenes/objects/ui/popups/revive_popup.tscn",
 	PopupIds.GAME_OVER: "res://scenes/objects/ui/popups/game_over_popup.tscn",

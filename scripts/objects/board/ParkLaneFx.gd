@@ -83,7 +83,8 @@ func setup(code: int, start: Vector2, stop: Vector2, cell_size: Vector2) -> void
 	var tint: Color = white_tint if code == BlockCodes.WHITE else palette.color_for(code)
 	_art.texture = palette.texture_for(code)
 	_streak.modulate = Color(tint.r, tint.g, tint.b, _streak.modulate.a)
-	_ring.modulate = Color(ring_color.r, ring_color.g, ring_color.b, _ring.modulate.a)
+	var accent: Color = ThemeCatalog.current(ring_color)
+	_ring.modulate = Color(accent.r, accent.g, accent.b, _ring.modulate.a)
 	_flier.size = cell_size
 	_art.offset_top = -palette.body_extra_height
 	_flier.pivot_offset = cell_size * HALF

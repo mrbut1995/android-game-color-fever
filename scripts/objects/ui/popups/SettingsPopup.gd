@@ -132,17 +132,17 @@ func _refresh_toggle_labels() -> void:
 	_paint_toggle(_hints_button.button_pressed, _hints_name, _hints_state)
 
 func _paint_toggle(on: bool, name_label: Label, state_label: Label) -> void:
-	name_label.self_modulate = COLOR_NAME_ON if on else COLOR_NAME_OFF
+	name_label.self_modulate = ThemeCatalog.current(COLOR_NAME_ON) if on else COLOR_NAME_OFF
 	state_label.text = TEXT_ON if on else TEXT_OFF
 	state_label.self_modulate = COLOR_STATE_ON if on else COLOR_STATE_OFF
 
 func _on_language_button_pressed() -> void:
-	SettingsManager.data.language = SettingsManager.next_language(SettingsManager.data.language)
-	SettingsManager.apply()
-	_refresh_language()
+	var popup: LanguagePopup = PopupManager.open(PopupIds.LANGUAGE) as LanguagePopup
+	if popup != null:
+		popup.closed.connect(_refresh_language)  # code-connect: runtime
 
 func _refresh_language() -> void:
-	_language_value.text = str(SettingsManager.LANGUAGES.get(SettingsManager.data.language, SettingsManager.data.language))
+	_language_value.text = str(LanguageCatalog.NAMES.get(SettingsManager.data.language, SettingsManager.data.language))
 
 func _on_theme_button_pressed(theme_id: StringName) -> void:
 	SettingsManager.data.theme_id = String(theme_id)
