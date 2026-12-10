@@ -5,19 +5,23 @@ class_name MainMenuScene
 ## Scene contract
 ## Exports:  (none)
 ## Emits:    (none)
-## Handlers wired in scene: _on_play_button_pressed, _on_sound_button_pressed, _on_settings_button_pressed, _on_best_button_pressed
+## Handlers wired in scene: _on_play_button_pressed, _on_sound_button_pressed, _on_settings_button_pressed, _on_best_button_pressed, _on_best_button_down, _on_best_button_up
 ## Subscribes in code (EventBus/Model): EventBus.settings_changed
 
 ## Mã màu của 10 khối lơ lửng, theo thứ tự node Floater0..9.
 const FLOATER_CODES: PackedInt32Array = [1, 2, 4, 6, 3, 5, 2, 1, 4, 6]
 ## Mỗi nhóm chữ số dài bấy nhiêu khi in điểm BEST (3,120).
 const DIGIT_GROUP: int = 3
+## Ô BEST khi đang nhấn: nhỏ lại và tối hơn một chút, thả ra thì bật về.
+const BEST_PRESS_SCALE: float = 0.94
+const BEST_PRESS_TINT: Color = Color(0.9, 0.82, 0.88, 1.0)
 
 @export var sound_on_icon: Texture2D
 @export var sound_off_icon: Texture2D
 
 @onready var _floaters: Control = %Floaters
 @onready var _best_value: Label = %BestValue
+@onready var _best_pill: Panel = %BestPill
 @onready var _sound_button: Button = %SoundButton
 @onready var _anim: MainMenuAnimationController = %AnimationController
 
@@ -61,3 +65,13 @@ func _on_settings_button_pressed() -> void:
 ## Chạm vào ô BEST: mở màn Ranking.
 func _on_best_button_pressed() -> void:
 	SceneManager.change_scene(SceneIds.RANKING)
+
+func _on_best_button_down() -> void:
+	_animate_best_pill(Vector2.ONE * BEST_PRESS_SCALE, BEST_PRESS_TINT)
+
+func _on_best_button_up() -> void:
+	_animate_best_pill(Vector2.ONE, Color.WHITE)
+
+func _animate_best_pill(target_scale: Vector2, target_tint: Color) -> void:
+	_best_pill.scale = target_scale
+	_best_pill.modulate = target_tint

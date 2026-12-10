@@ -47,6 +47,7 @@ expand_mode = 1
 
 [node name="BackButton" type="Button" parent="Canvas/UI" index="1"]
 layout_mode = 0
+custom_minimum_size = Vector2(46, 46)
 offset_left = 20.0
 offset_top = 36.0
 offset_right = 66.0
@@ -62,6 +63,8 @@ theme_override_styles/focus = SubResource("Empty")
 icon = ExtResource("4_back")
 icon_alignment = 1
 vertical_icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 25
 
 [node name="Title" type="Label" parent="Canvas/UI" index="2"]
 layout_mode = 0

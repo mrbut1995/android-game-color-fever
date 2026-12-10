@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_scene.tscn" id="base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/ThemedBackground.gd" id="themed"]
@@ -95,6 +95,20 @@ border_width_bottom = 3
 border_color = Color(0.8, 0.2902, 0.4314, 1.0)
 
 
+[sub_resource type="StyleBoxFlat" id="PillPressed"]
+bg_color = Color(1, 0.9098, 0.9529, 1.0)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_right = 23
+corner_radius_bottom_left = 23
+border_width_left = 3
+border_width_top = 6
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.949, 0.7765, 0.8588, 1.0)
+content_margin_left = 40.0
+content_margin_right = 6.0
+
 [sub_resource type="StyleBoxFlat" id="Pill"]
 bg_color = Color(1, 1, 1, 1.0)
 corner_radius_top_left = 23
@@ -106,7 +120,7 @@ border_width_top = 3
 border_width_right = 3
 border_width_bottom = 6
 border_color = Color(0.949, 0.7765, 0.8588, 1.0)
-content_margin_left = 36.0
+content_margin_left = 40.0
 content_margin_right = 6.0
 
 
@@ -298,6 +312,7 @@ expand_mode = 1
 
 [node name="BackButton" type="Button" parent="Canvas/UI" index="1"]
 layout_mode = 0
+custom_minimum_size = Vector2(46, 46)
 offset_left = 20.0
 offset_top = 36.0
 offset_right = 66.0
@@ -313,6 +328,8 @@ theme_override_styles/focus = SubResource("Empty")
 icon = ExtResource("back")
 icon_alignment = 1
 vertical_icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 25
 
 [node name="Title" type="Label" parent="Canvas/UI" index="2"]
 layout_mode = 0
@@ -329,27 +346,27 @@ vertical_alignment = 1
 
 [node name="PlayerButton" type="Button" parent="Canvas/UI" index="3"]
 layout_mode = 0
-offset_left = 244.0
+offset_left = 236.0
 offset_top = 36.0
-offset_right = 340.0
+offset_right = 344.0
 offset_bottom = 82.0
 focus_mode = 0
 theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1.0)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 theme_override_colors/font_hover_color = Color(0.8784, 0.2706, 0.4824, 1.0)
 theme_override_colors/font_pressed_color = Color(0.8784, 0.2706, 0.4824, 1.0)
 theme_override_styles/normal = SubResource("Pill")
 theme_override_styles/hover = SubResource("Pill")
-theme_override_styles/pressed = SubResource("Pill")
+theme_override_styles/pressed = SubResource("PillPressed")
 theme_override_styles/focus = SubResource("Empty")
 text = "Player"
 
 [node name="MiniMascot" parent="Canvas/UI/PlayerButton" index="0" instance=ExtResource("cell")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 38.0
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 34.0
 offset_bottom = 38.0
 mouse_filter = 2
 
@@ -464,7 +481,7 @@ offset_left = 236.0
 offset_top = 162.0
 offset_right = 332.0
 offset_bottom = 372.0
-step_height = 66.0
+step_height = 76.0
 mascot_size = 58.0
 
 [node name="Step" parent="Canvas/UI/PodiumThird" index="0"]

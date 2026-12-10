@@ -156,6 +156,7 @@ item_profile = ExtResource("98_itemp")
 [node name="PauseButton" type="Button" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
+custom_minimum_size = Vector2(44, 44)
 offset_left = 20.0
 offset_top = 22.0
 offset_right = 64.0
@@ -167,6 +168,8 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 icon = ExtResource("4_pause")
 icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 24
 
 [node name="Digits" type="HBoxContainer" parent="."]
 unique_name_in_owner = true

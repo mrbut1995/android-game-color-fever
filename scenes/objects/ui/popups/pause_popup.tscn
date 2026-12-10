@@ -1635,6 +1635,7 @@ horizontal_alignment = 1
 [node name="ResumeButton" type="Button" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
+custom_minimum_size = Vector2(128, 128)
 offset_left = 116.0
 offset_top = 396.0
 offset_right = 244.0
@@ -1647,6 +1648,8 @@ theme_override_styles/focus = SubResource("Small_none")
 icon = ExtResource("4_play")
 icon_alignment = 1
 vertical_icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 70
 
 [node name="ResumeLabel" type="Label" parent="."]
 layout_mode = 0
@@ -1664,6 +1667,7 @@ horizontal_alignment = 1
 [node name="RestartButton" type="Button" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
+custom_minimum_size = Vector2(66, 66)
 offset_left = 104.0
 offset_top = 590.0
 offset_right = 170.0
@@ -1682,10 +1686,13 @@ toggle_mode = false
 icon = ExtResource("5_replay")
 icon_alignment = 1
 vertical_icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 36
 
 [node name="HomeButton" type="Button" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
+custom_minimum_size = Vector2(66, 66)
 offset_left = 19.0
 offset_top = 590.0
 offset_right = 85.0
@@ -1704,10 +1711,13 @@ toggle_mode = false
 icon = ExtResource("12_home")
 icon_alignment = 1
 vertical_icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 36
 
 [node name="SoundButton" type="Button" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
+custom_minimum_size = Vector2(66, 66)
 offset_left = 189.0
 offset_top = 590.0
 offset_right = 255.0
@@ -1726,10 +1736,13 @@ toggle_mode = true
 icon = ExtResource("6_son")
 icon_alignment = 1
 vertical_icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 36
 
 [node name="HapticButton" type="Button" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
+custom_minimum_size = Vector2(66, 66)
 offset_left = 274.0
 offset_top = 590.0
 offset_right = 340.0
@@ -1748,6 +1761,8 @@ toggle_mode = true
 icon = ExtResource("7_hon")
 icon_alignment = 1
 vertical_icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 36
 
 [node name="RestartLabel" type="Label" parent="."]
 layout_mode = 0

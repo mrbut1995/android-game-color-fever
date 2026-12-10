@@ -50,3 +50,12 @@ func test_idle_animation_loops() -> void:
 	var anim: MainMenuAnimationController = menu.get_node("%AnimationController") as MainMenuAnimationController
 	assert_true(anim.debug_state().begins_with("idle@"))
 	menu.free()
+
+func test_best_button_press_gives_visual_feedback() -> void:
+	var menu: MainMenuScene = await _spawn()
+	var pill: Panel = menu.get_node("%BestPill") as Panel
+	menu._on_best_button_down()
+	assert_true(pill.scale.x < 1.0)
+	menu._on_best_button_up()
+	assert_eq(pill.scale, Vector2.ONE)
+	menu.free()
