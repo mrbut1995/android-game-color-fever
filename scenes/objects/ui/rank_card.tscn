@@ -17,18 +17,18 @@ border_color = Color(0.949, 0.7765, 0.8588, 1.0)
 
 [sub_resource type="StyleBoxFlat" id="Header"]
 bg_color = Color(1.0, 0.8902, 0.9333, 1.0)
-corner_radius_top_left = 19
-corner_radius_top_right = 19
-corner_radius_bottom_right = 19
-corner_radius_bottom_left = 19
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
 
 
 [sub_resource type="StyleBoxFlat" id="HeaderHot"]
 bg_color = Color(1.0, 0.3608, 0.5412, 1.0)
-corner_radius_top_left = 19
-corner_radius_top_right = 19
-corner_radius_bottom_right = 19
-corner_radius_bottom_left = 19
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
 
 
 [node name="RankCard" type="Panel"]
@@ -44,20 +44,20 @@ script = ExtResource("script")
 [node name="Header" type="Panel" parent="." index="0"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 3.0
-offset_top = 3.0
-offset_right = 93.0
-offset_bottom = 31.0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 86.0
+offset_bottom = 32.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Header")
 
 [node name="HeaderHot" type="Panel" parent="." index="1"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 3.0
-offset_top = 3.0
-offset_right = 93.0
-offset_bottom = 31.0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 86.0
+offset_bottom = 32.0
 visible = false
 mouse_filter = 2
 theme_override_styles/panel = SubResource("HeaderHot")

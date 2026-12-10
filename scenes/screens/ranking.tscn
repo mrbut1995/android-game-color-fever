@@ -364,6 +364,7 @@ text = "Player"
 [node name="MiniMascot" parent="Canvas/UI/PlayerButton" index="0" instance=ExtResource("cell")]
 unique_name_in_owner = true
 layout_mode = 0
+custom_minimum_size = Vector2(26, 26)
 offset_left = 8.0
 offset_top = 12.0
 offset_right = 34.0

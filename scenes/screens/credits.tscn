@@ -1,9 +1,14 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_scene.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/screens/CreditsScene.gd" id="2_script"]
 [ext_resource type="Script" path="res://scripts/objects/ui/ThemedBackground.gd" id="3_themed"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_back.svg" id="4_back"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/logo_letter.tscn" id="5_letter"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="6_cell"]
+[ext_resource type="Shader" path="res://assets/shaders/credits_fade.gdshader" id="7_fade"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_star.svg" id="8_star"]
+[ext_resource type="Script" path="res://scripts/screens/CreditsAnimationController.gd" id="9_anim"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
 offsets = PackedFloat32Array(0, 1)
@@ -26,9 +31,456 @@ border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 6
-border_color = Color(0.949, 0.7765, 0.8588, 1)
+border_color = Color(0.9490, 0.7765, 0.8588, 1)
+
+[sub_resource type="StyleBoxFlat" id="Chip"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.9490, 0.7765, 0.8588, 1)
+content_margin_left = 14
+content_margin_top = 3
+content_margin_right = 14
+content_margin_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="Prim"]
+bg_color = Color(1.0000, 0.3020, 0.5255, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+border_width_bottom = 6
+border_color = Color(0.8392, 0.2275, 0.4314, 1)
+
+[sub_resource type="StyleBoxFlat" id="Prim_p"]
+bg_color = Color(0.9098, 0.2667, 0.4784, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+border_width_bottom = 2
+border_color = Color(0.8392, 0.2275, 0.4314, 1)
+
+[sub_resource type="StyleBoxFlat" id="Pip0"]
+bg_color = Color(1.0000, 0.3608, 0.5412, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Pip1"]
+bg_color = Color(0.9490, 0.7176, 0.0196, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Pip2"]
+bg_color = Color(0.2431, 0.5451, 1.0000, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Pip3"]
+bg_color = Color(0.1765, 0.7451, 0.4784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Pip4"]
+bg_color = Color(0.5569, 0.3569, 0.8471, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[sub_resource type="ShaderMaterial" id="FadeMat"]
+shader = ExtResource("7_fade")
+
+[sub_resource type="Animation" id="Anim_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RollClip/Roll:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [20.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hero:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [70.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Floaters/Float0:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [250.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Floaters/Float1:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [262.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Floaters/Float2:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [600.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Floaters/Float3:position:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [610.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("TitleRow/L0:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("TitleRow/L1:position:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("TitleRow/L2:position:y")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("TitleRow/L3:position:y")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("TitleRow/L4:position:y")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("TitleRow/L5:position:y")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("TitleRow/L6:position:y")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Sparkle0:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [Vector2(0.4, 0.4)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Sparkle1:scale")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [Vector2(0.4, 0.4)]
+}
+
+[sub_resource type="Animation" id="Anim_idle"]
+resource_name = "idle"
+length = 10.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RollClip/Roll:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0),
+"update": 0,
+"values": [20.0, -540.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hero:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 1.3, 3.9, 6.5, 9.1, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [70.0, 64.0, 64.0, 64.0, 64.0, 70.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Floaters/Float0:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 1.3, 3.9, 6.5, 9.1, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [250.0, 244.0, 244.0, 244.0, 244.0, 250.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Floaters/Float1:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.8, 3.4, 6, 8.6, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [262.0, 256.0, 256.0, 256.0, 256.0, 262.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Floaters/Float2:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 1.8, 4.4, 7, 9.6, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [600.0, 594.0, 594.0, 594.0, 594.0, 600.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Floaters/Float3:position:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 1.1, 3.7, 6.3, 8.9, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [610.0, 604.0, 604.0, 604.0, 604.0, 610.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("TitleRow/L0:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0, 0.0, 0.4, 0.8, 1.05, 1.4, 3, 3.4, 3.65, 4, 5.6, 6, 6.25, 6.6, 8.2, 8.6, 8.85, 9.2, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.0, 0.0, -20.0, 0.0, -4.0, 0.0, -20.0, 0.0, -4.0, 0.0, -20.0, 0.0, -4.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("TitleRow/L1:position:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.12, 0.52, 0.92, 1.17, 1.52, 2.72, 3.12, 3.52, 3.77, 4.12, 5.32, 5.72, 6.12, 6.37, 6.72, 7.92, 8.32, 8.72, 8.97, 9.32, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("TitleRow/L2:position:y")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0, 0.24, 0.64, 1.04, 1.29, 1.64, 2.84, 3.24, 3.64, 3.89, 4.24, 5.44, 5.84, 6.24, 6.49, 6.84, 8.04, 8.44, 8.84, 9.09, 9.44, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("TitleRow/L3:position:y")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.36, 0.76, 1.16, 1.41, 1.76, 2.96, 3.36, 3.76, 4.01, 4.36, 5.56, 5.96, 6.36, 6.61, 6.96, 8.16, 8.56, 8.96, 9.21, 9.56, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("TitleRow/L4:position:y")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.0, 0.48, 0.88, 1.28, 1.53, 1.88, 3.08, 3.48, 3.88, 4.13, 4.48, 5.68, 6.08, 6.48, 6.73, 7.08, 8.28, 8.68, 9.08, 9.33, 9.68, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("TitleRow/L5:position:y")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.0, 0.6, 1, 1.4, 1.65, 2, 3.2, 3.6, 4, 4.25, 4.6, 5.8, 6.2, 6.6, 6.85, 7.2, 8.4, 8.8, 9.2, 9.45, 9.8, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("TitleRow/L6:position:y")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.0, 0.72, 1.12, 1.52, 1.77, 2.12, 3.32, 3.72, 4.12, 4.37, 4.72, 5.92, 6.32, 6.72, 6.97, 7.32, 8.52, 8.92, 9.32, 9.57, 9.92, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0, -20.0, 0.0, -4.0, 0.0, 0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Sparkle0:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0.0, 1.3, 3.9, 6.5, 9.1, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [Vector2(0.4, 0.4), Vector2(1.0, 1.0), Vector2(1.0, 1.0), Vector2(1.0, 1.0), Vector2(1.0, 1.0), Vector2(0.4, 0.4)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Sparkle1:scale")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.0, 0.6, 3.2, 5.8, 8.4, 10.4),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [Vector2(0.4, 0.4), Vector2(1.0, 1.0), Vector2(1.0, 1.0), Vector2(1.0, 1.0), Vector2(1.0, 1.0), Vector2(0.4, 0.4)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_main"]
+_data = {
+&"RESET": SubResource("Anim_reset"),
+&"idle": SubResource("Anim_idle")
+}
 
 [node name="Credits" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
@@ -45,7 +497,724 @@ script = ExtResource("3_themed")
 texture = SubResource("GradientTexture2D_bg")
 expand_mode = 1
 
-[node name="BackButton" type="Button" parent="Canvas/UI" index="1"]
+[node name="Floaters" type="Control" parent="Canvas/UI" index="1"]
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 780.0
+mouse_filter = 2
+unique_name_in_owner = true
+
+[node name="Float0" parent="Canvas/UI/Floaters" instance=ExtResource("6_cell")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 250.0
+offset_right = 34.0
+offset_bottom = 280.0
+mouse_filter = 2
+custom_minimum_size = Vector2(30, 30)
+modulate = Color(1, 1, 1, 0.6)
+
+[node name="Float1" parent="Canvas/UI/Floaters" instance=ExtResource("6_cell")]
+layout_mode = 0
+offset_left = 326.0
+offset_top = 262.0
+offset_right = 356.0
+offset_bottom = 292.0
+mouse_filter = 2
+custom_minimum_size = Vector2(30, 30)
+modulate = Color(1, 1, 1, 0.6)
+
+[node name="Float2" parent="Canvas/UI/Floaters" instance=ExtResource("6_cell")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 600.0
+offset_right = 34.0
+offset_bottom = 630.0
+mouse_filter = 2
+custom_minimum_size = Vector2(30, 30)
+modulate = Color(1, 1, 1, 0.6)
+
+[node name="Float3" parent="Canvas/UI/Floaters" instance=ExtResource("6_cell")]
+layout_mode = 0
+offset_left = 326.0
+offset_top = 610.0
+offset_right = 356.0
+offset_bottom = 640.0
+mouse_filter = 2
+custom_minimum_size = Vector2(30, 30)
+modulate = Color(1, 1, 1, 0.6)
+
+[node name="Sparkle0" type="TextureRect" parent="Canvas/UI" index="2"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 90.0
+offset_right = 318.0
+offset_bottom = 108.0
+mouse_filter = 2
+pivot_offset = Vector2(9, 9)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_star")
+expand_mode = 1
+
+[node name="Sparkle1" type="TextureRect" parent="Canvas/UI" index="3"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 100.0
+offset_right = 64.0
+offset_bottom = 118.0
+mouse_filter = 2
+pivot_offset = Vector2(9, 9)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_star")
+expand_mode = 1
+
+[node name="Hero" parent="Canvas/UI" index="4" instance=ExtResource("6_cell")]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 70.0
+offset_right = 222.0
+offset_bottom = 154.0
+mouse_filter = 2
+unique_name_in_owner = true
+
+[node name="TitleRow" type="Control" parent="Canvas/UI" index="5"]
+layout_mode = 0
+offset_left = 60.3
+offset_top = 166.0
+offset_right = 480.3
+offset_bottom = 242.0
+scale = Vector2(0.57, 0.57)
+mouse_filter = 2
+
+[node name="L0" parent="Canvas/UI/TitleRow" instance=ExtResource("5_letter")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 60.0
+offset_bottom = 76.0
+mouse_filter = 2
+letter = "C"
+fill = Color(1.0000, 0.3608, 0.5412, 1)
+shade = Color(0.7216, 0.1882, 0.3529, 1)
+
+[node name="L1" parent="Canvas/UI/TitleRow" instance=ExtResource("5_letter")]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 0.0
+offset_right = 120.0
+offset_bottom = 76.0
+mouse_filter = 2
+letter = "r"
+fill = Color(1.0000, 0.6039, 0.2353, 1)
+shade = Color(0.7216, 0.3843, 0.0588, 1)
+
+[node name="L2" parent="Canvas/UI/TitleRow" instance=ExtResource("5_letter")]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 0.0
+offset_right = 180.0
+offset_bottom = 76.0
+mouse_filter = 2
+letter = "e"
+fill = Color(0.9490, 0.7176, 0.0196, 1)
+shade = Color(0.6588, 0.4784, 0.0000, 1)
+
+[node name="L3" parent="Canvas/UI/TitleRow" instance=ExtResource("5_letter")]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 0.0
+offset_right = 240.0
+offset_bottom = 76.0
+mouse_filter = 2
+letter = "d"
+fill = Color(0.1765, 0.7451, 0.4784, 1)
+shade = Color(0.0902, 0.5020, 0.3098, 1)
+
+[node name="L4" parent="Canvas/UI/TitleRow" instance=ExtResource("5_letter")]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 0.0
+offset_right = 300.0
+offset_bottom = 76.0
+mouse_filter = 2
+letter = "i"
+fill = Color(0.2431, 0.5451, 1.0000, 1)
+shade = Color(0.1216, 0.3608, 0.7490, 1)
+
+[node name="L5" parent="Canvas/UI/TitleRow" instance=ExtResource("5_letter")]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 0.0
+offset_right = 360.0
+offset_bottom = 76.0
+mouse_filter = 2
+letter = "t"
+fill = Color(1.0000, 0.3608, 0.5412, 1)
+shade = Color(0.7216, 0.1882, 0.3529, 1)
+
+[node name="L6" parent="Canvas/UI/TitleRow" instance=ExtResource("5_letter")]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 0.0
+offset_right = 420.0
+offset_bottom = 76.0
+mouse_filter = 2
+letter = "s"
+fill = Color(1.0000, 0.6039, 0.2353, 1)
+shade = Color(0.7216, 0.3843, 0.0588, 1)
+
+[node name="RollClip" type="Control" parent="Canvas/UI" index="6"]
+layout_mode = 0
+offset_top = 236.0
+offset_right = 360.0
+offset_bottom = 706.0
+clip_contents = true
+mouse_filter = 2
+
+[node name="Roll" type="Control" parent="Canvas/UI/RollClip"]
+layout_mode = 0
+offset_top = 20.0
+offset_right = 360.0
+offset_bottom = 1140.0
+mouse_filter = 2
+material = SubResource("FadeMat")
+
+[node name="Entry0" type="Control" parent="Canvas/UI/RollClip/Roll"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 0.0
+offset_right = 360.0
+offset_bottom = 112.0
+mouse_filter = 2
+
+[node name="Chip" type="PanelContainer" parent="Canvas/UI/RollClip/Roll/Entry0"]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Chip")
+
+[node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry0/Chip"]
+use_parent_material = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_font_sizes/font_size = 11
+text = "GAME DESIGN & CODE"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry0"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 34.0
+offset_right = 360.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 23
+text = "Color Fever team"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pip" type="Panel" parent="Canvas/UI/RollClip/Roll/Entry0"]
+use_parent_material = true
+layout_mode = 0
+offset_left = 172.0
+offset_top = 80.0
+offset_right = 188.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Pip0")
+
+[node name="Entry1" type="Control" parent="Canvas/UI/RollClip/Roll"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 112.0
+offset_right = 360.0
+offset_bottom = 224.0
+mouse_filter = 2
+
+[node name="Chip" type="PanelContainer" parent="Canvas/UI/RollClip/Roll/Entry1"]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Chip")
+
+[node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry1/Chip"]
+use_parent_material = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7216, 0.5255, 0.0431, 1)
+theme_override_font_sizes/font_size = 11
+text = "ART"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry1"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 34.0
+offset_right = 360.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 23
+text = "Placeholder art (replace me)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pip" type="Panel" parent="Canvas/UI/RollClip/Roll/Entry1"]
+use_parent_material = true
+layout_mode = 0
+offset_left = 172.0
+offset_top = 80.0
+offset_right = 188.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Pip1")
+
+[node name="Entry2" type="Control" parent="Canvas/UI/RollClip/Roll"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 224.0
+offset_right = 360.0
+offset_bottom = 336.0
+mouse_filter = 2
+
+[node name="Chip" type="PanelContainer" parent="Canvas/UI/RollClip/Roll/Entry2"]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Chip")
+
+[node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry2/Chip"]
+use_parent_material = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1843, 0.4353, 0.8157, 1)
+theme_override_font_sizes/font_size = 11
+text = "MUSIC & SFX"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry2"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 34.0
+offset_right = 360.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 23
+text = "Placeholder audio (replace me)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pip" type="Panel" parent="Canvas/UI/RollClip/Roll/Entry2"]
+use_parent_material = true
+layout_mode = 0
+offset_left = 172.0
+offset_top = 80.0
+offset_right = 188.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Pip2")
+
+[node name="Entry3" type="Control" parent="Canvas/UI/RollClip/Roll"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 336.0
+offset_right = 360.0
+offset_bottom = 448.0
+mouse_filter = 2
+
+[node name="Chip" type="PanelContainer" parent="Canvas/UI/RollClip/Roll/Entry3"]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Chip")
+
+[node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry3/Chip"]
+use_parent_material = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0902, 0.5020, 0.3098, 1)
+theme_override_font_sizes/font_size = 11
+text = "BUILT WITH"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry3"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 34.0
+offset_right = 360.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 23
+text = "Godot Engine 4.4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pip" type="Panel" parent="Canvas/UI/RollClip/Roll/Entry3"]
+use_parent_material = true
+layout_mode = 0
+offset_left = 172.0
+offset_top = 80.0
+offset_right = 188.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Pip3")
+
+[node name="Entry4" type="Control" parent="Canvas/UI/RollClip/Roll"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 448.0
+offset_right = 360.0
+offset_bottom = 560.0
+mouse_filter = 2
+
+[node name="Chip" type="PanelContainer" parent="Canvas/UI/RollClip/Roll/Entry4"]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Chip")
+
+[node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry4/Chip"]
+use_parent_material = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4824, 0.3098, 0.7529, 1)
+theme_override_font_sizes/font_size = 11
+text = "SPECIAL THANKS"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry4"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 34.0
+offset_right = 360.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 23
+text = "You, for playing!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pip" type="Panel" parent="Canvas/UI/RollClip/Roll/Entry4"]
+use_parent_material = true
+layout_mode = 0
+offset_left = 172.0
+offset_top = 80.0
+offset_right = 188.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Pip4")
+
+[node name="Entry5" type="Control" parent="Canvas/UI/RollClip/Roll"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 560.0
+offset_right = 360.0
+offset_bottom = 672.0
+mouse_filter = 2
+
+[node name="Chip" type="PanelContainer" parent="Canvas/UI/RollClip/Roll/Entry5"]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Chip")
+
+[node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry5/Chip"]
+use_parent_material = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_font_sizes/font_size = 11
+text = "GAME DESIGN & CODE"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry5"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 34.0
+offset_right = 360.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 23
+text = "Color Fever team"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pip" type="Panel" parent="Canvas/UI/RollClip/Roll/Entry5"]
+use_parent_material = true
+layout_mode = 0
+offset_left = 172.0
+offset_top = 80.0
+offset_right = 188.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Pip0")
+
+[node name="Entry6" type="Control" parent="Canvas/UI/RollClip/Roll"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 672.0
+offset_right = 360.0
+offset_bottom = 784.0
+mouse_filter = 2
+
+[node name="Chip" type="PanelContainer" parent="Canvas/UI/RollClip/Roll/Entry6"]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Chip")
+
+[node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry6/Chip"]
+use_parent_material = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7216, 0.5255, 0.0431, 1)
+theme_override_font_sizes/font_size = 11
+text = "ART"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry6"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 34.0
+offset_right = 360.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 23
+text = "Placeholder art (replace me)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pip" type="Panel" parent="Canvas/UI/RollClip/Roll/Entry6"]
+use_parent_material = true
+layout_mode = 0
+offset_left = 172.0
+offset_top = 80.0
+offset_right = 188.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Pip1")
+
+[node name="Entry7" type="Control" parent="Canvas/UI/RollClip/Roll"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 784.0
+offset_right = 360.0
+offset_bottom = 896.0
+mouse_filter = 2
+
+[node name="Chip" type="PanelContainer" parent="Canvas/UI/RollClip/Roll/Entry7"]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Chip")
+
+[node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry7/Chip"]
+use_parent_material = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1843, 0.4353, 0.8157, 1)
+theme_override_font_sizes/font_size = 11
+text = "MUSIC & SFX"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry7"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 34.0
+offset_right = 360.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 23
+text = "Placeholder audio (replace me)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pip" type="Panel" parent="Canvas/UI/RollClip/Roll/Entry7"]
+use_parent_material = true
+layout_mode = 0
+offset_left = 172.0
+offset_top = 80.0
+offset_right = 188.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Pip2")
+
+[node name="Entry8" type="Control" parent="Canvas/UI/RollClip/Roll"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 896.0
+offset_right = 360.0
+offset_bottom = 1008.0
+mouse_filter = 2
+
+[node name="Chip" type="PanelContainer" parent="Canvas/UI/RollClip/Roll/Entry8"]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Chip")
+
+[node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry8/Chip"]
+use_parent_material = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0902, 0.5020, 0.3098, 1)
+theme_override_font_sizes/font_size = 11
+text = "BUILT WITH"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry8"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 34.0
+offset_right = 360.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 23
+text = "Godot Engine 4.4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pip" type="Panel" parent="Canvas/UI/RollClip/Roll/Entry8"]
+use_parent_material = true
+layout_mode = 0
+offset_left = 172.0
+offset_top = 80.0
+offset_right = 188.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Pip3")
+
+[node name="Entry9" type="Control" parent="Canvas/UI/RollClip/Roll"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 1008.0
+offset_right = 360.0
+offset_bottom = 1120.0
+mouse_filter = 2
+
+[node name="Chip" type="PanelContainer" parent="Canvas/UI/RollClip/Roll/Entry9"]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Chip")
+
+[node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry9/Chip"]
+use_parent_material = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4824, 0.3098, 0.7529, 1)
+theme_override_font_sizes/font_size = 11
+text = "SPECIAL THANKS"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry9"]
+use_parent_material = true
+layout_mode = 0
+offset_top = 34.0
+offset_right = 360.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 23
+text = "You, for playing!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pip" type="Panel" parent="Canvas/UI/RollClip/Roll/Entry9"]
+use_parent_material = true
+layout_mode = 0
+offset_left = 172.0
+offset_top = 80.0
+offset_right = 188.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Pip4")
+
+[node name="BottomBackButton" type="Button" parent="Canvas/UI" index="7"]
+layout_mode = 0
+custom_minimum_size = Vector2(312, 60)
+offset_left = 24.0
+offset_top = 706.0
+offset_right = 336.0
+offset_bottom = 766.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 24
+theme_override_styles/normal = SubResource("Prim")
+theme_override_styles/hover = SubResource("Prim")
+theme_override_styles/pressed = SubResource("Prim_p")
+theme_override_styles/focus = SubResource("Empty")
+text = "Back"
+icon = ExtResource("4_back")
+expand_icon = true
+
+[node name="BackButton" type="Button" parent="Canvas/UI" index="8"]
 layout_mode = 0
 custom_minimum_size = Vector2(46, 46)
 offset_left = 20.0
@@ -66,120 +1235,17 @@ vertical_icon_alignment = 1
 expand_icon = true
 theme_override_constants/icon_max_width = 25
 
-[node name="Title" type="Label" parent="Canvas/UI" index="2"]
-layout_mode = 0
-offset_top = 40.0
-offset_right = 360.0
-offset_bottom = 80.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1)
-theme_override_font_sizes/font_size = 28
-text = "Credits"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="AnimationController" type="Node" parent="Controllers" index="2"]
+unique_name_in_owner = true
+script = ExtResource("9_anim")
 
-[node name="Entries" type="VBoxContainer" parent="Canvas/UI" index="3"]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 140.0
-offset_right = 336.0
-offset_bottom = 640.0
-mouse_filter = 2
-theme_override_constants/separation = 26
-
-[node name="Entry0" type="VBoxContainer" parent="Canvas/UI/Entries" index="0"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 2
-
-[node name="Role" type="Label" parent="Canvas/UI/Entries/Entry0" index="0"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
-theme_override_font_sizes/font_size = 13
-text = "GAME DESIGN & CODE"
-horizontal_alignment = 1
-
-[node name="Name" type="Label" parent="Canvas/UI/Entries/Entry0" index="1"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
-theme_override_font_sizes/font_size = 22
-text = "Color Fever team"
-horizontal_alignment = 1
-
-[node name="Entry1" type="VBoxContainer" parent="Canvas/UI/Entries" index="1"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 2
-
-[node name="Role" type="Label" parent="Canvas/UI/Entries/Entry1" index="0"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
-theme_override_font_sizes/font_size = 13
-text = "ART"
-horizontal_alignment = 1
-
-[node name="Name" type="Label" parent="Canvas/UI/Entries/Entry1" index="1"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
-theme_override_font_sizes/font_size = 22
-text = "Placeholder art (replace me)"
-horizontal_alignment = 1
-
-[node name="Entry2" type="VBoxContainer" parent="Canvas/UI/Entries" index="2"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 2
-
-[node name="Role" type="Label" parent="Canvas/UI/Entries/Entry2" index="0"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
-theme_override_font_sizes/font_size = 13
-text = "MUSIC & SFX"
-horizontal_alignment = 1
-
-[node name="Name" type="Label" parent="Canvas/UI/Entries/Entry2" index="1"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
-theme_override_font_sizes/font_size = 22
-text = "Placeholder audio (replace me)"
-horizontal_alignment = 1
-
-[node name="Entry3" type="VBoxContainer" parent="Canvas/UI/Entries" index="3"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 2
-
-[node name="Role" type="Label" parent="Canvas/UI/Entries/Entry3" index="0"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
-theme_override_font_sizes/font_size = 13
-text = "BUILT WITH"
-horizontal_alignment = 1
-
-[node name="Name" type="Label" parent="Canvas/UI/Entries/Entry3" index="1"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
-theme_override_font_sizes/font_size = 22
-text = "Godot Engine 4.4"
-horizontal_alignment = 1
-
-[node name="Entry4" type="VBoxContainer" parent="Canvas/UI/Entries" index="4"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 2
-
-[node name="Role" type="Label" parent="Canvas/UI/Entries/Entry4" index="0"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
-theme_override_font_sizes/font_size = 13
-text = "SPECIAL THANKS"
-horizontal_alignment = 1
-
-[node name="Name" type="Label" parent="Canvas/UI/Entries/Entry4" index="1"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
-theme_override_font_sizes/font_size = 22
-text = "You, for playing!"
-horizontal_alignment = 1
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Controllers/AnimationController" index="0"]
+unique_name_in_owner = true
+root_node = NodePath("../../../Canvas/UI")
+libraries = {
+&"": SubResource("AnimationLibrary_main")
+}
 
 [connection signal="pressed" from="Canvas/UI/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Canvas/UI/BottomBackButton" to="." method="_on_back_button_pressed"]
+[connection signal="animation_finished" from="Controllers/AnimationController/AnimationPlayer" to="Controllers/AnimationController" method="_on_animation_player_animation_finished"]

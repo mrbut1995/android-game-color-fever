@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3]
+[gd_scene load_steps=62 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/SettingsPopup.gd" id="2_script"]
@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_palette.svg" id="10_palette"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_no_ads.svg" id="11_noads"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_close.svg" id="13_close"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_heart.svg" id="14_heart"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_replay.svg" id="15_replay"]
 
 [sub_resource type="StyleBoxFlat" id="Card"]
 bg_color = Color(1, 0.9647, 0.9804, 1)
@@ -152,6 +154,13 @@ corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="FootLine"]
+bg_color = Color(0.949, 0.7765, 0.8588, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxEmpty" id="Empty"]
 
@@ -459,7 +468,7 @@ layout_mode = 0
 offset_left = 24.0
 offset_top = 150.0
 offset_right = 336.0
-offset_bottom = 724.0
+offset_bottom = 734.0
 theme_override_styles/panel = SubResource("Card")
 
 [node name="Mascot" parent="Dialog" index="1" instance=ExtResource("4_cell")]
@@ -1135,47 +1144,80 @@ horizontal_alignment = 1
 [node name="CreditsButton" type="Button" parent="Dialog" index="17"]
 layout_mode = 0
 offset_left = 40.0
-offset_top = 658.0
+offset_top = 654.0
 offset_right = 176.0
-offset_bottom = 686.0
+offset_bottom = 696.0
 focus_mode = 0
-flat = true
-theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
+theme_override_colors/font_color = Color(0.7216, 0.1882, 0.3529, 1)
 theme_override_colors/font_hover_color = Color(0.8784, 0.2706, 0.4824, 1)
 theme_override_colors/font_pressed_color = Color(0.8784, 0.2706, 0.4824, 1)
-theme_override_font_sizes/font_size = 14
-theme_override_styles/focus = SubResource("Empty")
-text = "Credits"
 theme_override_colors/icon_normal_color = Color(0.8784, 0.2706, 0.4824, 1)
 theme_override_colors/icon_hover_color = Color(0.8784, 0.2706, 0.4824, 1)
 theme_override_colors/icon_pressed_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_constants/h_separation = 8
+theme_override_constants/icon_max_width = 18
+theme_override_styles/normal = SubResource("Pill")
+theme_override_styles/hover = SubResource("Pill")
+theme_override_styles/pressed = SubResource("Pill_p")
+theme_override_styles/focus = SubResource("Empty")
+text = "Credits"
+icon = ExtResource("14_heart")
+expand_icon = true
 
 [node name="RestoreButton" type="Button" parent="Dialog" index="18"]
 layout_mode = 0
 offset_left = 184.0
-offset_top = 658.0
+offset_top = 654.0
 offset_right = 320.0
-offset_bottom = 686.0
+offset_bottom = 696.0
 focus_mode = 0
-flat = true
-theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
+theme_override_colors/font_color = Color(0.7216, 0.1882, 0.3529, 1)
 theme_override_colors/font_hover_color = Color(0.8784, 0.2706, 0.4824, 1)
 theme_override_colors/font_pressed_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_colors/icon_normal_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_colors/icon_hover_color = Color(0.8784, 0.2706, 0.4824, 1)
+theme_override_colors/icon_pressed_color = Color(0.8784, 0.2706, 0.4824, 1)
 theme_override_font_sizes/font_size = 14
+theme_override_constants/h_separation = 8
+theme_override_constants/icon_max_width = 18
+theme_override_styles/normal = SubResource("Pill")
+theme_override_styles/hover = SubResource("Pill")
+theme_override_styles/pressed = SubResource("Pill_p")
 theme_override_styles/focus = SubResource("Empty")
 text = "Restore purchases"
+icon = ExtResource("15_replay")
+expand_icon = true
 
 [node name="VersionLabel" type="Label" parent="Dialog" index="19"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_top = 694.0
+offset_top = 703.0
 offset_right = 360.0
-offset_bottom = 714.0
+offset_bottom = 723.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7882, 0.6275, 0.7098, 1)
 theme_override_font_sizes/font_size = 12
 text = "v0.1.0"
 horizontal_alignment = 1
+
+[node name="VersionLineL" type="Panel" parent="Dialog" index="20"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 712.0
+offset_right = 142.0
+offset_bottom = 716.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("FootLine")
+
+[node name="VersionLineR" type="Panel" parent="Dialog" index="21"]
+layout_mode = 0
+offset_left = 218.0
+offset_top = 712.0
+offset_right = 270.0
+offset_bottom = 716.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("FootLine")
 
 [node name="AnimationController" type="Node" parent="." index="3"]
 unique_name_in_owner = true
