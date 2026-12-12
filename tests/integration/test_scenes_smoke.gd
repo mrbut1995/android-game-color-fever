@@ -4,7 +4,7 @@ extends TestCase
 
 const SCENES_DIR: String = "res://scenes"
 ## Scenes whose _ready changes the running scene (would hijack the test run).
-const SKIP_FILES: Array[String] = ["boot.tscn"]
+const SKIP_FILES: Array[String] = ["boot.tscn", "company_splash.tscn"]
 
 func test_all_scenes_instantiate_and_run_two_frames() -> void:
 	var paths: Array[String] = []

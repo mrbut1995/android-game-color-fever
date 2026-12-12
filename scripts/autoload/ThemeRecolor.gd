@@ -47,13 +47,13 @@ func _on_node_added(node: Node) -> void:
 func _is_skipped(node: Node) -> bool:
 	var current: Node = node
 	while current != null:
-		if current is BlockCell or current is LogoLetter or current is TimeSegment or current is TitleFx:
+		if current is BlockCell or current is LogoLetter or current is TimeSegment or current is TitleFx or current is SplashEmblem:
 			return true
 		current = current.get_parent()  # EXCEPTION(R2): duyệt ngược cây UI để bỏ qua khối game/logo
 	return false
 
 func _recolor_tree(node: Node) -> void:
-	if node is BlockCell or node is LogoLetter or node is TimeSegment or node is TitleFx:
+	if node is BlockCell or node is LogoLetter or node is TimeSegment or node is TitleFx or node is SplashEmblem:
 		return
 	_recolor_node(node)
 	for child in node.get_children():

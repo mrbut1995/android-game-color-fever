@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 805" width="900" height="805">
+<defs>
+<linearGradient id="horizTopGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#C8E5FF"/>
+      <stop offset="55%" stop-color="#BCE0FE"/>
+      <stop offset="100%" stop-color="#B0D8FE"/>
+    </linearGradient>
+<linearGradient id="horizHoleGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#69ADF4"/>
+      <stop offset="50%" stop-color="#7AB8F7"/>
+      <stop offset="100%" stop-color="#96CDFB"/>
+    </linearGradient>
+<linearGradient id="horizLightWallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F9FCFF"/>
+      <stop offset="100%" stop-color="#ECF5FE"/>
+    </linearGradient>
+<linearGradient id="vertFrontGrad" x1="10%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#E3F1FE"/>
+      <stop offset="45%" stop-color="#F3F9FF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+<linearGradient id="vertHoleGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#93CBFB"/>
+      <stop offset="50%" stop-color="#7AB8F7"/>
+      <stop offset="100%" stop-color="#69ADF4"/>
+    </linearGradient>
+</defs>
+<g transform="translate(260, 417)">
+      <!-- Lỗ trục bên trong -->
+      <path d="M -108.7,33 A 120,78 0 1,1 108.7,33 A 120,78 0 0,0 -108.7,33 Z" fill="url(#horizHoleGrad)"/>
+
+      <!-- Các mặt cạnh nổi khối 3D (xếp từ sau ra trước) -->
+      <path d="M -166.1,-69.7 L -203.1,-101.1 L -203.1,-35.1 L -166.1,-3.7 Z" fill="#74B4F5"/>
+      <path d="M 203.1,-101.1 L 166.1,-69.7 L 166.1,-3.7 L 203.1,-35.1 Z" fill="#75B5F5"/>
+
+      <path d="M -166.1,69.7 A 198,128 0 0,1 -193.7,26.6 L -193.7,92.6 A 198,128 0 0,0 -166.1,135.7 Z" fill="#79B7F7"/>
+      <path d="M -193.7,26.6 L -253.8,21.7 L -253.8,87.7 L -193.7,92.6 Z" fill="#7EBDF8"/>
+
+      <path d="M 193.7,26.6 A 198,128 0 0,1 166.1,69.7 L 166.1,135.7 A 198,128 0 0,0 193.7,92.6 Z" fill="#EEF6FF" stroke="#DCEEFF" stroke-width="0.6"/>
+      <path d="M 253.8,21.7 L 193.7,26.6 L 193.7,92.6 L 253.8,87.7 Z" fill="url(#horizLightWallGrad)" stroke="#DCEEFF" stroke-width="0.6"/>
+
+      <path d="M 107.8,107.4 A 198,128 0 0,1 41.2,125.2 L 41.2,191.2 A 198,128 0 0,0 107.8,173.4 Z" fill="#82BEF8"/>
+      <path d="M 155.9,131.7 L 107.8,107.4 L 107.8,173.4 L 155.9,197.7 Z" fill="#7CB9F7"/>
+      <path d="M 203.1,101.1 L 155.9,131.7 L 155.9,197.7 L 203.1,167.1 Z" fill="url(#horizLightWallGrad)" stroke="#DCEEFF" stroke-width="0.6"/>
+
+      <path d="M -41.2,125.2 A 198,128 0 0,1 -107.8,107.4 L -107.8,173.4 A 198,128 0 0,0 -41.2,191.2 Z" fill="#79B7F7"/>
+      <path d="M -155.9,131.7 L -203.1,101.1 L -203.1,167.1 L -155.9,197.7 Z" fill="#7CB9F7"/>
+      <path d="M -107.8,107.4 L -155.9,131.7 L -155.9,197.7 L -107.8,173.4 Z" fill="#F4F9FF" stroke="#DCEEFF" stroke-width="0.6"/>
+
+      <path d="M -33.4,164.6 L -41.2,125.2 L -41.2,191.2 L -33.4,230.6 Z" fill="#7BB9F7"/>
+      <path d="M 41.2,125.2 L 33.4,164.6 L 33.4,230.6 L 41.2,191.2 Z" fill="#EFF7FF"/>
+      <path d="M 33.4,164.6 L -33.4,164.6 L -33.4,230.6 L 33.4,230.6 Z" fill="url(#horizLightWallGrad)" stroke="#DCEEFF" stroke-width="0.6"/>
+
+      <!-- Mặt trên bánh răng (đục lỗ trong suốt bằng evenodd) -->
+      <path fill="url(#horizTopGrad)" fill-rule="evenodd" d="
+        M -41.2,-125.2 L -33.4,-164.6 L 33.4,-164.6 L 41.2,-125.2
+        A 198,128 0 0,1 107.8,-107.4 L 155.9,-131.7 L 203.1,-101.1 L 166.1,-69.7
+        A 198,128 0 0,1 193.7,-26.6 L 253.8,-21.7 L 253.8,21.7 L 193.7,26.6
+        A 198,128 0 0,1 166.1,69.7 L 203.1,101.1 L 155.9,131.7 L 107.8,107.4
+        A 198,128 0 0,1 41.2,125.2 L 33.4,164.6 L -33.4,164.6 L -41.2,125.2
+        A 198,128 0 0,1 -107.8,107.4 L -155.9,131.7 L -203.1,101.1 L -166.1,69.7
+        A 198,128 0 0,1 -193.7,26.6 L -253.8,21.7 L -253.8,-21.7 L -193.7,-26.6
+        A 198,128 0 0,1 -166.1,-69.7 L -203.1,-101.1 L -155.9,-131.7 L -107.8,-107.4
+        A 198,128 0 0,1 -41.2,-125.2 Z
+        M -120,0 A 120,78 0 1,0 120,0 A 120,78 0 1,0 -120,0 Z
+      "/>
+    </g>
+</svg>

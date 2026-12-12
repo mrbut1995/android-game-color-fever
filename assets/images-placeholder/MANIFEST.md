@@ -128,3 +128,7 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | ui/icon_close.svg | nút đóng popup Settings | 24x24 | center | 1 | placeholder | - |
 | ui/icon_back.svg | nút Back ở màn Credits | 24x24 | center | 1 | placeholder | - |
 | ui/icon_edit.svg | nút sửa tên ở màn Player | 24x24 | center | 1 | placeholder | - |
+| brand/logo_gear_top.svg | logo Invisible Gear: bánh răng trên (màn splash công ty) | 900x805 | top-left | 1 | final | - |
+| brand/logo_gear_left.svg | logo Invisible Gear: bánh răng trái (xếp chồng cùng khung với bánh răng trên) | 900x805 | top-left | 1 | final | - |
+| brand/logo_gear_vertical.svg | logo Invisible Gear: bánh răng đứng (xếp chồng cùng khung, tâm xoay ~ (732,605)) | 900x805 | top-left | 1 | final | - |
+| brand/original/*.svg | bản xanh gốc của logo (tham khảo, không dùng trong scene) | 900x805 | top-left | 1 | final | - |
