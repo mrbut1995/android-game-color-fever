@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=42 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/GameOverPopup.gd" id="2_script"]
@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_flame.svg" id="14_flame"]
 [ext_resource type="Shader" path="res://assets/shaders/iris_reveal.gdshader" id="15_iris"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/GameOverPopupAnimationController.gd" id="16_anim"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitButton.gd" id="fitbutton_s"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iris"]
 shader = ExtResource("15_iris")
@@ -1018,6 +1020,7 @@ expand_mode = 1
 visible = false
 
 [node name="CaptionLabel" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_top = 140.0
 offset_right = 360.0
@@ -1066,6 +1069,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Ribbon")
 
 [node name="RibbonLabel" type="Label" parent="Ribbon"]
+script = ExtResource("fitlabel_s")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4784, 0.2941, 0, 1)
 theme_override_font_sizes/font_size = 22
@@ -1084,6 +1088,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Chip")
 
 [node name="HintLabel" type="Label" parent="HintChip"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
@@ -1105,6 +1110,7 @@ script = ExtResource("8_x")
 digit_scene = ExtResource("9_x")
 
 [node name="GainLabel" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
@@ -1161,6 +1167,7 @@ mouse_filter = 2
 theme_override_constants/separation = 12
 
 [node name="PlayAgainButton" type="Button" parent="Buttons"]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
@@ -1180,6 +1187,7 @@ icon = ExtResource("4_x")
 expand_icon = true
 
 [node name="ShareButton" type="Button" parent="Buttons"]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
@@ -1198,6 +1206,7 @@ icon = ExtResource("6_x")
 expand_icon = true
 
 [node name="HomeButton" type="Button" parent="."]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 120.0

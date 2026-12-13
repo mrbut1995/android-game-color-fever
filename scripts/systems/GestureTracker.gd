@@ -24,6 +24,8 @@ var _phase: Phase = Phase.IDLE
 var _side: int = -1
 var _start: Vector2 = Vector2.ZERO
 var _start_ms: int = 0
+const ROTATE_ADVANCE: float = 0.8
+
 var _rotation_applied: int = 0
 var _ghost_visible: bool = false
 
@@ -122,12 +124,19 @@ func _lock_from_slot(d: Vector2) -> void:
 		aim_started.emit(_side)
 		_update_aim(d)
 
+## Xoay từng nấc một: mỗi sự kiện tối đa 1 nấc, và phải kéo đủ `ROTATE_ADVANCE` bước tính
+## từ nấc hiện tại mới sang nấc kế (tránh nhảy đôi khi tay run quanh ngưỡng).
 func _update_rotation(d: Vector2) -> void:
-	var target: int = roundi(_along(d) / _config.rotate_step)
-	var delta: int = target - _rotation_applied
-	if delta != 0:
-		_rotation_applied = target
-		rotated.emit(_side, delta)
+	var progress: float = _along(d) / _config.rotate_step - float(_rotation_applied)
+	var step: int = 0
+	if progress >= ROTATE_ADVANCE:
+		step = 1
+	elif progress <= -ROTATE_ADVANCE:
+		step = -1
+	if step == 0:
+		return
+	_rotation_applied += step
+	rotated.emit(_side, step)
 
 ## Quick Fire: kéo theo hướng nào thì bắn từ Slot đối diện hướng đó (kéo xuống = Slot TOP).
 func _lock_from_board(d: Vector2) -> void:

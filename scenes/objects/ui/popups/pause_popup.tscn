@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/PausePopup.gd" id="2_script"]
@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_sound_off.svg" id="8_soff"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_haptic_off.svg" id="9_hoff"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_home.svg" id="12_home"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitButton.gd" id="fitbutton_s"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iris"]
 shader = ExtResource("10_iris")
@@ -1579,6 +1581,7 @@ expand_mode = 1
 visible = false
 
 [node name="TitleLabel" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 0.0
 offset_top = 230.0
@@ -1609,6 +1612,7 @@ pivot_offset = Vector2(50, 50)
 mouse_filter = 2
 
 [node name="ZBig" type="Label" parent="Sleeper"]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 236.0
 offset_top = 244.0
@@ -1621,6 +1625,7 @@ text = "Z"
 horizontal_alignment = 1
 
 [node name="ZSmall" type="Label" parent="Sleeper"]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 258.0
 offset_top = 222.0
@@ -1633,6 +1638,7 @@ text = "z"
 horizontal_alignment = 1
 
 [node name="ResumeButton" type="Button" parent="."]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 0
 custom_minimum_size = Vector2(128, 128)
@@ -1652,6 +1658,7 @@ expand_icon = true
 theme_override_constants/icon_max_width = 70
 
 [node name="ResumeLabel" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 0.0
 offset_top = 536.0
@@ -1665,6 +1672,7 @@ text = "Resume"
 horizontal_alignment = 1
 
 [node name="RestartButton" type="Button" parent="."]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 0
 custom_minimum_size = Vector2(66, 66)
@@ -1690,6 +1698,7 @@ expand_icon = true
 theme_override_constants/icon_max_width = 36
 
 [node name="HomeButton" type="Button" parent="."]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 0
 custom_minimum_size = Vector2(66, 66)
@@ -1715,6 +1724,7 @@ expand_icon = true
 theme_override_constants/icon_max_width = 36
 
 [node name="SoundButton" type="Button" parent="."]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 0
 custom_minimum_size = Vector2(66, 66)
@@ -1740,6 +1750,7 @@ expand_icon = true
 theme_override_constants/icon_max_width = 36
 
 [node name="HapticButton" type="Button" parent="."]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 0
 custom_minimum_size = Vector2(66, 66)
@@ -1765,6 +1776,7 @@ expand_icon = true
 theme_override_constants/icon_max_width = 36
 
 [node name="RestartLabel" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 92.0
 offset_top = 662.0
@@ -1778,6 +1790,7 @@ text = "RESTART"
 horizontal_alignment = 1
 
 [node name="SoundLabel" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 177.0
 offset_top = 662.0
@@ -1791,6 +1804,7 @@ text = "SOUND"
 horizontal_alignment = 1
 
 [node name="HapticLabel" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 262.0
 offset_top = 662.0
@@ -1804,6 +1818,7 @@ text = "VIBRATE"
 horizontal_alignment = 1
 
 [node name="HomeLabel" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 7.0
 offset_top = 662.0

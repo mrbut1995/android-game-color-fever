@@ -24,6 +24,10 @@ const ACCENTS: Dictionary = {
 	SUNNY: {"hue": 0.0778, "sat": 1.0, "val": 0.82},
 }
 ## Họ màu của giao diện Candy được chuyển (hồng/tím): hue ~266..7 độ; hue gốc của màu nhấn là 340 độ.
+## Theme nền tối: chữ đặt thẳng trên nền phải sáng.
+const DARK_THEMES: Array[StringName] = [NIGHT]
+const LIGHT_INK: Color = Color(0.9373, 0.9137, 1.0, 1)
+const DARK_INK_MAX_VALUE: float = 0.55
 const SOURCE_HUE: float = 0.9444
 const FAMILY_MIN_HUE: float = 0.74
 const FAMILY_MAX_HUE: float = 0.02
@@ -58,6 +62,14 @@ static func recolor(color: Color, id: StringName) -> Color:
 	var new_sat: float = clampf(color.s * float(accent["sat"]), 0.0, 1.0)
 	var new_val: float = clampf(color.v * lerpf(1.0, float(accent["val"]), color.s), 0.0, 1.0)
 	return Color.from_hsv(new_hue, new_sat, new_val, color.a)
+
+## Chữ đặt thẳng trên nền: ở theme nền tối, màu chữ tối được đổi sang sáng; màu sáng giữ nguyên.
+static func on_background(color: Color, id: StringName) -> Color:
+	if not DARK_THEMES.has(id) or color.v > DARK_INK_MAX_VALUE:
+		return color
+	var light: Color = LIGHT_INK
+	light.a = color.a
+	return light
 
 ## Màu của giao diện (đang theo theme người chơi chọn).
 static func current(color: Color) -> Color:

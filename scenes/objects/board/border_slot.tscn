@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/board/BorderSlot.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="2_cell"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/bar_notch.svg" id="9_notch"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/bar_notch_selected.svg" id="10_notchs"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/slot_empty_rod_v.svg" id="5_rod_v"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plate"]
 bg_color = Color(1, 1, 1, 1)
@@ -278,6 +279,7 @@ theme_override_constants/separation = 3
 alignment = 1
 
 [node name="PlusLabel" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 visible = false
 layout_mode = 1

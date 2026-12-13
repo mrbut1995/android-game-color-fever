@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/ui/StatRow.gd" id="script"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_trophy.svg" id="icon"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
 
 [sub_resource type="StyleBoxFlat" id="IconBg"]
 bg_color = Color(1.0, 0.9451, 0.9647, 1.0)
@@ -44,6 +45,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="NameLabel" type="Label" parent="." index="2"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 62.0
@@ -57,6 +59,7 @@ text = "Games played"
 vertical_alignment = 1
 
 [node name="ValueLabel" type="Label" parent="." index="3"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 200.0

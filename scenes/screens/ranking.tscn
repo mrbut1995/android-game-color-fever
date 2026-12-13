@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_scene.tscn" id="base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/ThemedBackground.gd" id="themed"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/ui/rank_row.tscn" id="row"]
 [ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="cell"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/crown.svg" id="crown"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitButton.gd" id="fitbutton_s"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
 offsets = PackedFloat32Array(0, 1)
@@ -311,6 +313,7 @@ texture = SubResource("GradientTexture2D_bg")
 expand_mode = 1
 
 [node name="BackButton" type="Button" parent="Canvas/UI" index="1"]
+script = ExtResource("fitbutton_s")
 layout_mode = 0
 custom_minimum_size = Vector2(46, 46)
 offset_left = 20.0
@@ -332,6 +335,7 @@ expand_icon = true
 theme_override_constants/icon_max_width = 25
 
 [node name="Title" type="Label" parent="Canvas/UI" index="2"]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 0.0
 offset_top = 40.0
@@ -345,6 +349,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PlayerButton" type="Button" parent="Canvas/UI" index="3"]
+script = ExtResource("fitbutton_s")
 layout_mode = 0
 offset_left = 236.0
 offset_top = 36.0
@@ -393,6 +398,7 @@ grow_vertical = 2
 theme_override_constants/separation = 4
 
 [node name="DayTab" type="Button" parent="Canvas/UI/TabsBar/Tabs" index="0"]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -412,6 +418,7 @@ button_group = SubResource("ButtonGroup_tabs")
 text = "Day"
 
 [node name="WeekTab" type="Button" parent="Canvas/UI/TabsBar/Tabs" index="1"]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -431,6 +438,7 @@ button_group = SubResource("ButtonGroup_tabs")
 text = "Week"
 
 [node name="MonthTab" type="Button" parent="Canvas/UI/TabsBar/Tabs" index="2"]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -541,6 +549,7 @@ offset_bottom = 84.0
 mouse_filter = 2
 
 [node name="YouCaption" type="Label" parent="Canvas/UI/YouCard" index="1"]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 96.0
 offset_top = 12.0
@@ -553,6 +562,7 @@ text = "YOU"
 vertical_alignment = 1
 
 [node name="YouName" type="Label" parent="Canvas/UI/YouCard" index="2"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 96.0
@@ -566,6 +576,7 @@ text = "Player"
 vertical_alignment = 1
 
 [node name="YouSub" type="Label" parent="Canvas/UI/YouCard" index="3"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 96.0
@@ -579,6 +590,7 @@ text = "Score 0"
 vertical_alignment = 1
 
 [node name="RankCaption" type="Label" parent="Canvas/UI/YouCard" index="4"]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 232.0
 offset_top = 10.0
@@ -592,6 +604,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="YouRank" type="Label" parent="Canvas/UI/YouCard" index="5"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 232.0
@@ -606,6 +619,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="YouDeltaUp" type="Label" parent="Canvas/UI/YouCard" index="6"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 232.0
@@ -620,6 +634,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="YouDeltaDown" type="Label" parent="Canvas/UI/YouCard" index="7"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 232.0

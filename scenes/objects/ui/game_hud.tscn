@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/ui/GameHud.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ui/score_digit.tscn" id="2_digit"]
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/ui/combo_burst.tscn" id="99_combo"]
 [ext_resource type="Resource" path="res://data/config/enter/enter_hud_item.tres" id="98_itemp"]
 [ext_resource type="Script" path="res://scripts/objects/ui/HudFlashAnimationController.gd" id="97_flash"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitButton.gd" id="fitbutton_s"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
 bg_color = Color(1, 1, 1, 1)
@@ -154,6 +156,7 @@ digit_scene = ExtResource("2_digit")
 item_profile = ExtResource("98_itemp")
 
 [node name="PauseButton" type="Button" parent="."]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 0
 custom_minimum_size = Vector2(44, 44)
@@ -285,6 +288,7 @@ texture = ExtResource("6_star")
 expand_mode = 1
 
 [node name="TurnLabel" type="Label" parent="LevelChip/Row"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)

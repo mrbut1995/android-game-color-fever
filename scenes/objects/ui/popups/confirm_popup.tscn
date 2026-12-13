@@ -1,8 +1,10 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/ConfirmPopup.gd" id="2_script"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/ConfirmPopupAnimationController.gd" id="3_anim"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitButton.gd" id="fitbutton_s"]
 
 [sub_resource type="StyleBoxFlat" id="Card"]
 bg_color = Color(1, 0.9647, 0.9804, 1)
@@ -129,6 +131,7 @@ color = Color(0.2902, 0.1686, 0.3686, 0.45)
 theme_override_styles/panel = SubResource("Card")
 
 [node name="TitleLabel" type="Label" parent="Panel/Content" index="0"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -136,6 +139,7 @@ text = "Confirm"
 horizontal_alignment = 1
 
 [node name="MessageLabel" type="Label" parent="Panel/Content" index="1"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 2
 text = "Are you sure?"
@@ -148,10 +152,12 @@ alignment = 1
 theme_override_constants/separation = 12
 
 [node name="YesButton" type="Button" parent="Panel/Content/Buttons" index="0"]
+script = ExtResource("fitbutton_s")
 layout_mode = 2
 text = "Yes"
 
 [node name="NoButton" type="Button" parent="Panel/Content/Buttons" index="1"]
+script = ExtResource("fitbutton_s")
 layout_mode = 2
 text = "No"
 

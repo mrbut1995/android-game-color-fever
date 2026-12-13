@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_scene.tscn" id="base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/ThemedBackground.gd" id="themed"]
@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_trophy.svg" id="trophy"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_hint.svg" id="hint"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_heart.svg" id="heart"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitButton.gd" id="fitbutton_s"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
 offsets = PackedFloat32Array(0, 1)
@@ -159,6 +161,7 @@ texture = SubResource("GradientTexture2D_bg")
 expand_mode = 1
 
 [node name="BackButton" type="Button" parent="Canvas/UI" index="1"]
+script = ExtResource("fitbutton_s")
 layout_mode = 0
 custom_minimum_size = Vector2(46, 46)
 offset_left = 20.0
@@ -180,6 +183,7 @@ expand_icon = true
 theme_override_constants/icon_max_width = 25
 
 [node name="Title" type="Label" parent="Canvas/UI" index="2"]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 0.0
 offset_top = 40.0
@@ -220,6 +224,7 @@ offset_bottom = 78.0
 mouse_filter = 2
 
 [node name="NameLabel" type="Label" parent="Canvas/UI/ProfileCard" index="2"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 100.0
@@ -258,6 +263,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Lv")
 
 [node name="LevelLabel" type="Label" parent="Canvas/UI/ProfileCard/LevelChip"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 0.0
@@ -281,6 +287,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Cty")
 
 [node name="CountryLabel" type="Label" parent="Canvas/UI/ProfileCard/CountryChip"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 0.0
@@ -308,6 +315,7 @@ max_value = 250.0
 show_percentage = false
 
 [node name="XpLabel" type="Label" parent="Canvas/UI/ProfileCard" index="7"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 100.0
@@ -321,6 +329,7 @@ text = "0 XP"
 vertical_alignment = 1
 
 [node name="EditButton" type="Button" parent="Canvas/UI/ProfileCard" index="8"]
+script = ExtResource("fitbutton_s")
 layout_mode = 0
 offset_left = 260.0
 offset_top = 26.0
@@ -342,6 +351,7 @@ expand_icon = true
 theme_override_constants/icon_max_width = 22
 
 [node name="MyRankLabel" type="Label" parent="Canvas/UI" index="4"]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 28.0
 offset_top = 220.0
@@ -393,6 +403,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Card")
 
 [node name="ChartTitle" type="Label" parent="Canvas/UI/ChartCard" index="0"]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_left = 16.0
 offset_top = 10.0
@@ -405,6 +416,7 @@ text = "LAST 7 DAYS"
 vertical_alignment = 1
 
 [node name="ChartBest" type="Label" parent="Canvas/UI/ChartCard" index="1"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 140.0

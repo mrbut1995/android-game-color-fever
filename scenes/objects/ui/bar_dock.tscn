@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/ui/BarDock.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="2_cell"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/objects/ui/BarDockAnimationController.gd" id="4_anim"]
 [ext_resource type="Resource" path="res://data/config/enter/dock_ic.tres" id="8_ic"]
 [ext_resource type="Resource" path="res://data/config/enter/dock_rise.tres" id="9_rise"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_line"]
 bg_color = Color(0.8784, 0.2706, 0.4824, 0.28)
@@ -65,6 +66,7 @@ enter_profile = ExtResource("8_ic")
 rise_profile = ExtResource("9_rise")
 
 [node name="Caption" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0

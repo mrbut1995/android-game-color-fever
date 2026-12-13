@@ -196,3 +196,17 @@ func test_quick_fire_shows_ghost_once_past_distance() -> void:
 	tracker.drag(Vector2(166, 230))
 	assert_eq(_ghost_events, ["ghost:0:true"] as Array[String])
 	assert_true(_moves.is_empty())
+
+func test_big_jump_in_one_event_rotates_only_one_step() -> void:
+	var tracker: GestureTracker = _make([true, false, false, false])
+	tracker.press(Vector2(100, 20), 0)
+	tracker.drag(Vector2(200, 20))
+	assert_eq(_events, ["rot:0:1"] as Array[String])
+
+func test_jitter_around_threshold_does_not_double_rotate() -> void:
+	var tracker: GestureTracker = _make([true, false, false, false])
+	tracker.press(Vector2(100, 20), 0)
+	tracker.drag(Vector2(140, 20))
+	tracker.drag(Vector2(137, 20))
+	tracker.drag(Vector2(141, 20))
+	assert_eq(_events, ["rot:0:1"] as Array[String])

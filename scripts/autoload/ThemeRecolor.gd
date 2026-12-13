@@ -16,6 +16,8 @@ const THEME_COLOR_NAMES: PackedStringArray = ["font_color", "font_hover_color", 
 const MODULATE_PROPS: PackedStringArray = ["modulate", "self_modulate"]
 ## Hai màu coi là giống nhau khi tổng lệch RGB nhỏ hơn mức này.
 const SAME_COLOR_EPSILON: float = 0.002
+## Control trong nhóm này nằm thẳng trên nền (không có thẻ trắng), nên chữ phải đọc được trên nền tối.
+const BG_INK_GROUP: StringName = &"bg_ink"
 
 var _theme_id: StringName = ThemeCatalog.CANDY
 ## Gốc màu của StyleBox: {instance_id: {prop: Color}}.
@@ -84,7 +86,7 @@ func _recolor_control(control: Control) -> void:
 		if control.has_theme_color_override(color_name):
 			var key: String = "%d:%s" % [control.get_instance_id(), color_name]
 			var current: Color = control.get_theme_color(color_name)
-			var mapped: Color = _next_color(key, current)
+			var mapped: Color = _next_color(key, current, control.is_in_group(BG_INK_GROUP) and color_name == "font_color")
 			if not mapped.is_equal_approx(current):
 				control.add_theme_color_override(color_name, mapped)  # EXCEPTION(R2): đổi màu giao diện theo theme lúc chạy
 
@@ -119,7 +121,7 @@ func _recolor_property(obj: Object, prop: String) -> void:
 	if not mapped.is_equal_approx(current):
 		obj.set(prop, mapped)
 
-func _next_color(key: String, current: Color) -> Color:
+func _next_color(key: String, current: Color, on_background: bool = false) -> Color:
 	var original: Color = current
 	if _records.has(key):
 		var record: Array = _records[key]
@@ -127,6 +129,8 @@ func _next_color(key: String, current: Color) -> Color:
 		if absf(written.r - current.r) + absf(written.g - current.g) + absf(written.b - current.b) < SAME_COLOR_EPSILON:
 			original = record[0]
 	var mapped: Color = ThemeCatalog.recolor(original, _theme_id)
+	if on_background:
+		mapped = ThemeCatalog.on_background(mapped, _theme_id)
 	mapped.a = current.a
 	_records[key] = [original, mapped]
 	return mapped

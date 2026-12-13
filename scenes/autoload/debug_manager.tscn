@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/autoload/DebugManager.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
 
 [node name="DebugManager" type="Node"]
 process_mode = 3
@@ -11,6 +12,7 @@ unique_name_in_owner = true
 layer = 128
 
 [node name="FpsLabel" type="Label" parent="Overlay"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 visible = false
 offset_left = 8.0

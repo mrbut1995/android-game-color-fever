@@ -57,3 +57,10 @@ func test_mint_and_night_recolor_move_the_accent_hue() -> void:
 	var pink: Color = Color(0.8784, 0.2706, 0.4824, 1.0)
 	assert_true(absf(ThemeCatalog.recolor(pink, ThemeCatalog.MINT).h - 0.4583) < 0.02)
 	assert_true(absf(ThemeCatalog.recolor(pink, ThemeCatalog.NIGHT).h - 0.75) < 0.02)
+
+func test_dark_ink_becomes_light_on_night_only() -> void:
+	var ink: Color = Color(0.2902, 0.1686, 0.3686, 1)
+	assert_true(ThemeCatalog.on_background(ink, ThemeCatalog.NIGHT).v > 0.9)
+	assert_eq(ThemeCatalog.on_background(ink, ThemeCatalog.CANDY), ink)
+	var white: Color = Color(1, 1, 1, 1)
+	assert_eq(ThemeCatalog.on_background(white, ThemeCatalog.NIGHT), white)

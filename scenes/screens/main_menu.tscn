@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_scene.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/screens/MainMenuScene.gd" id="2_script"]
@@ -13,6 +13,8 @@
 [ext_resource type="Script" path="res://scripts/screens/MainMenuAnimationController.gd" id="11_anim"]
 [ext_resource type="Script" path="res://scripts/objects/ui/ThemedBackground.gd" id="99_themed"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ui/title_fx.tscn" id="12_fx"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitButton.gd" id="fitbutton_s"]
 
 [sub_resource type="StyleBoxFlat" id="Play_n"]
 bg_color = Color(1, 0.3608, 0.5412, 1)
@@ -1411,6 +1413,7 @@ fill = Color(1.0, 0.3608, 0.5412, 1.0)
 shade = Color(0.7216, 0.1882, 0.3529, 1.0)
 
 [node name="Tagline" type="Label" parent="Canvas/UI" index="4"]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_top = 304.0
 offset_right = 360.0
@@ -1451,6 +1454,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Ripple")
 
 [node name="PlayButton" type="Button" parent="Canvas/UI/Play" index="2"]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_right = 132.0
@@ -1466,6 +1470,7 @@ icon_alignment = 1
 expand_icon = false
 
 [node name="PlayLabel" type="Label" parent="Canvas/UI" index="6"]
+script = ExtResource("fitlabel_s")
 layout_mode = 0
 offset_top = 556.0
 offset_right = 360.0
@@ -1510,6 +1515,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="BestCaption" type="Label" parent="Canvas/UI/BestPill/Row" index="1"]
+script = ExtResource("fitlabel_s")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
 theme_override_font_sizes/font_size = 12
@@ -1517,6 +1523,7 @@ text = "BEST"
 vertical_alignment = 1
 
 [node name="BestValue" type="Label" parent="Canvas/UI/BestPill/Row" index="2"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
@@ -1525,6 +1532,7 @@ text = "0"
 vertical_alignment = 1
 
 [node name="SoundButton" type="Button" parent="Canvas/UI" index="8"]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 0
 custom_minimum_size = Vector2(54, 54)
@@ -1548,6 +1556,7 @@ theme_override_constants/h_separation = 0
 expand_icon = true
 
 [node name="SettingsButton" type="Button" parent="Canvas/UI" index="9"]
+script = ExtResource("fitbutton_s")
 layout_mode = 0
 custom_minimum_size = Vector2(54, 54)
 offset_left = 267.0
@@ -1570,6 +1579,7 @@ theme_override_constants/h_separation = 0
 expand_icon = true
 
 [node name="BestButton" type="Button" parent="Canvas/UI" index="10"]
+script = ExtResource("fitbutton_s")
 layout_mode = 0
 offset_left = 39.0
 offset_top = 653.0

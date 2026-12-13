@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_scene.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/screens/CreditsScene.gd" id="2_script"]
@@ -9,6 +9,8 @@
 [ext_resource type="Shader" path="res://assets/shaders/credits_fade.gdshader" id="7_fade"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_star.svg" id="8_star"]
 [ext_resource type="Script" path="res://scripts/screens/CreditsAnimationController.gd" id="9_anim"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitButton.gd" id="fitbutton_s"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
 offsets = PackedFloat32Array(0, 1)
@@ -700,6 +702,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Chip")
 
 [node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry0/Chip"]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1)
@@ -707,7 +710,8 @@ theme_override_font_sizes/font_size = 11
 text = "GAME DESIGN & CODE"
 horizontal_alignment = 1
 
-[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry0"]
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry0" groups=["bg_ink"]]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 0
 offset_top = 34.0
@@ -751,6 +755,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Chip")
 
 [node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry1/Chip"]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7216, 0.5255, 0.0431, 1)
@@ -758,7 +763,8 @@ theme_override_font_sizes/font_size = 11
 text = "ART"
 horizontal_alignment = 1
 
-[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry1"]
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry1" groups=["bg_ink"]]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 0
 offset_top = 34.0
@@ -802,6 +808,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Chip")
 
 [node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry2/Chip"]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.1843, 0.4353, 0.8157, 1)
@@ -809,7 +816,8 @@ theme_override_font_sizes/font_size = 11
 text = "MUSIC & SFX"
 horizontal_alignment = 1
 
-[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry2"]
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry2" groups=["bg_ink"]]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 0
 offset_top = 34.0
@@ -853,6 +861,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Chip")
 
 [node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry3/Chip"]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.0902, 0.5020, 0.3098, 1)
@@ -860,7 +869,8 @@ theme_override_font_sizes/font_size = 11
 text = "BUILT WITH"
 horizontal_alignment = 1
 
-[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry3"]
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry3" groups=["bg_ink"]]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 0
 offset_top = 34.0
@@ -904,6 +914,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Chip")
 
 [node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry4/Chip"]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4824, 0.3098, 0.7529, 1)
@@ -911,7 +922,8 @@ theme_override_font_sizes/font_size = 11
 text = "SPECIAL THANKS"
 horizontal_alignment = 1
 
-[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry4"]
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry4" groups=["bg_ink"]]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 0
 offset_top = 34.0
@@ -955,6 +967,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Chip")
 
 [node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry5/Chip"]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1)
@@ -962,7 +975,8 @@ theme_override_font_sizes/font_size = 11
 text = "GAME DESIGN & CODE"
 horizontal_alignment = 1
 
-[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry5"]
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry5" groups=["bg_ink"]]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 0
 offset_top = 34.0
@@ -1006,6 +1020,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Chip")
 
 [node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry6/Chip"]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7216, 0.5255, 0.0431, 1)
@@ -1013,7 +1028,8 @@ theme_override_font_sizes/font_size = 11
 text = "ART"
 horizontal_alignment = 1
 
-[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry6"]
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry6" groups=["bg_ink"]]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 0
 offset_top = 34.0
@@ -1057,6 +1073,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Chip")
 
 [node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry7/Chip"]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.1843, 0.4353, 0.8157, 1)
@@ -1064,7 +1081,8 @@ theme_override_font_sizes/font_size = 11
 text = "MUSIC & SFX"
 horizontal_alignment = 1
 
-[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry7"]
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry7" groups=["bg_ink"]]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 0
 offset_top = 34.0
@@ -1108,6 +1126,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Chip")
 
 [node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry8/Chip"]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.0902, 0.5020, 0.3098, 1)
@@ -1115,7 +1134,8 @@ theme_override_font_sizes/font_size = 11
 text = "BUILT WITH"
 horizontal_alignment = 1
 
-[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry8"]
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry8" groups=["bg_ink"]]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 0
 offset_top = 34.0
@@ -1159,6 +1179,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Chip")
 
 [node name="Role" type="Label" parent="Canvas/UI/RollClip/Roll/Entry9/Chip"]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4824, 0.3098, 0.7529, 1)
@@ -1166,7 +1187,8 @@ theme_override_font_sizes/font_size = 11
 text = "SPECIAL THANKS"
 horizontal_alignment = 1
 
-[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry9"]
+[node name="Name" type="Label" parent="Canvas/UI/RollClip/Roll/Entry9" groups=["bg_ink"]]
+script = ExtResource("fitlabel_s")
 use_parent_material = true
 layout_mode = 0
 offset_top = 34.0
@@ -1190,6 +1212,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Pip4")
 
 [node name="BottomBackButton" type="Button" parent="Canvas/UI" index="7"]
+script = ExtResource("fitbutton_s")
 layout_mode = 0
 custom_minimum_size = Vector2(312, 60)
 offset_left = 24.0
@@ -1215,6 +1238,7 @@ icon = ExtResource("4_back")
 expand_icon = true
 
 [node name="BackButton" type="Button" parent="Canvas/UI" index="8"]
+script = ExtResource("fitbutton_s")
 layout_mode = 0
 custom_minimum_size = Vector2(46, 46)
 offset_left = 20.0

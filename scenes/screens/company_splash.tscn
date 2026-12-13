@@ -628,7 +628,7 @@ tracks/49/keys = {
 tracks/50/type = "value"
 tracks/50/imported = false
 tracks/50/enabled = true
-tracks/50/path = NodePath("Content/Presents:modulate:a")
+tracks/50/path = NodePath("Content/Studio:modulate:a")
 tracks/50/interp = 1
 tracks/50/loop_wrap = true
 tracks/50/keys = {
@@ -640,46 +640,70 @@ tracks/50/keys = {
 tracks/51/type = "value"
 tracks/51/imported = false
 tracks/51/enabled = true
-tracks/51/path = NodePath("Content/Presents:position:y")
+tracks/51/path = NodePath("Content/Studio:position:y")
 tracks/51/interp = 1
 tracks/51/loop_wrap = true
 tracks/51/keys = {
 "times": PackedFloat32Array(0.0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [548.0]
+"values": [506.0]
 }
 tracks/52/type = "value"
 tracks/52/imported = false
 tracks/52/enabled = true
-tracks/52/path = NodePath("Content/Sparkle0:scale")
+tracks/52/path = NodePath("Content/Presents:modulate:a")
 tracks/52/interp = 1
 tracks/52/loop_wrap = true
 tracks/52/keys = {
 "times": PackedFloat32Array(0.0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [0.0]
 }
 tracks/53/type = "value"
 tracks/53/imported = false
 tracks/53/enabled = true
-tracks/53/path = NodePath("Content/Sparkle1:scale")
+tracks/53/path = NodePath("Content/Presents:position:y")
 tracks/53/interp = 1
 tracks/53/loop_wrap = true
 tracks/53/keys = {
 "times": PackedFloat32Array(0.0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [558.0]
 }
 tracks/54/type = "value"
 tracks/54/imported = false
 tracks/54/enabled = true
-tracks/54/path = NodePath("Content/Sparkle2:scale")
+tracks/54/path = NodePath("Content/Sparkle0:scale")
 tracks/54/interp = 1
 tracks/54/loop_wrap = true
 tracks/54/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/55/type = "value"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("Content/Sparkle1:scale")
+tracks/55/interp = 1
+tracks/55/loop_wrap = true
+tracks/55/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("Content/Sparkle2:scale")
+tracks/56/interp = 1
+tracks/56/loop_wrap = true
+tracks/56/keys = {
 "times": PackedFloat32Array(0.0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -1292,11 +1316,11 @@ tracks/49/keys = {
 tracks/50/type = "value"
 tracks/50/imported = false
 tracks/50/enabled = true
-tracks/50/path = NodePath("Content/Presents:modulate:a")
+tracks/50/path = NodePath("Content/Studio:modulate:a")
 tracks/50/interp = 1
 tracks/50/loop_wrap = true
 tracks/50/keys = {
-"times": PackedFloat32Array(0.0, 2.5, 3.2),
+"times": PackedFloat32Array(0.0, 2.9, 3.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -1304,46 +1328,70 @@ tracks/50/keys = {
 tracks/51/type = "value"
 tracks/51/imported = false
 tracks/51/enabled = true
-tracks/51/path = NodePath("Content/Presents:position:y")
+tracks/51/path = NodePath("Content/Studio:position:y")
 tracks/51/interp = 1
 tracks/51/loop_wrap = true
 tracks/51/keys = {
-"times": PackedFloat32Array(0.0, 2.5, 3.2),
+"times": PackedFloat32Array(0.0, 2.9, 3.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [548.0, 548.0, 538.0]
+"values": [506.0, 506.0, 496.0]
 }
 tracks/52/type = "value"
 tracks/52/imported = false
 tracks/52/enabled = true
-tracks/52/path = NodePath("Content/Sparkle0:scale")
+tracks/52/path = NodePath("Content/Presents:modulate:a")
 tracks/52/interp = 1
 tracks/52/loop_wrap = true
 tracks/52/keys = {
+"times": PackedFloat32Array(0.0, 3.4, 3.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/53/type = "value"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("Content/Presents:position:y")
+tracks/53/interp = 1
+tracks/53/loop_wrap = true
+tracks/53/keys = {
+"times": PackedFloat32Array(0.0, 3.4, 3.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [558.0, 558.0, 548.0]
+}
+tracks/54/type = "value"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("Content/Sparkle0:scale")
+tracks/54/interp = 1
+tracks/54/loop_wrap = true
+tracks/54/keys = {
 "times": PackedFloat32Array(0.0, 0.3, 1.5, 2.7, 4.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 0), Vector2(1, 1), Vector2(0, 0), Vector2(0, 0)]
 }
-tracks/53/type = "value"
-tracks/53/imported = false
-tracks/53/enabled = true
-tracks/53/path = NodePath("Content/Sparkle1:scale")
-tracks/53/interp = 1
-tracks/53/loop_wrap = true
-tracks/53/keys = {
+tracks/55/type = "value"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("Content/Sparkle1:scale")
+tracks/55/interp = 1
+tracks/55/loop_wrap = true
+tracks/55/keys = {
 "times": PackedFloat32Array(0.0, 1, 2.2, 3.4, 4.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 0), Vector2(1, 1), Vector2(0, 0), Vector2(0, 0)]
 }
-tracks/54/type = "value"
-tracks/54/imported = false
-tracks/54/enabled = true
-tracks/54/path = NodePath("Content/Sparkle2:scale")
-tracks/54/interp = 1
-tracks/54/loop_wrap = true
-tracks/54/keys = {
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("Content/Sparkle2:scale")
+tracks/56/interp = 1
+tracks/56/loop_wrap = true
+tracks/56/keys = {
 "times": PackedFloat32Array(0.0, 1.7, 2.9, 4.1, 4.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
@@ -1628,11 +1676,24 @@ shade = Color(0.6588, 0.4784, 0.0000, 1)
 scale = Vector2(0, 0)
 modulate = Color(1, 1, 1, 0)
 
-[node name="Presents" type="Label" parent="Canvas/UI/Content" index="5"]
+[node name="Studio" type="Label" parent="Canvas/UI/Content" index="5"]
 layout_mode = 0
-offset_top = 538.0
+offset_top = 496.0
 offset_right = 360.0
-offset_bottom = 562.0
+offset_bottom = 530.0
+theme_override_colors/font_color = Color(0.4824, 0.3098, 0.7529, 1)
+theme_override_font_sizes/font_size = 24
+text = "S T U D I O"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="Presents" type="Label" parent="Canvas/UI/Content" index="6"]
+layout_mode = 0
+offset_top = 548.0
+offset_right = 360.0
+offset_bottom = 572.0
 theme_override_colors/font_color = Color(0.6902, 0.4784, 0.5843, 1)
 theme_override_font_sizes/font_size = 13
 text = "P R E S E N T S"

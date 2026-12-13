@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/fx/ClearCelebration.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/objects/fx/ClearCelebrationAnimationController.gd" id="2_anim"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
 
 [sub_resource type="Gradient" id="Gradient_confetti"]
 offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1)
@@ -120,6 +121,7 @@ scale_amount_max = 9.0
 color_initial_ramp = SubResource("Gradient_confetti")
 
 [node name="Text" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0

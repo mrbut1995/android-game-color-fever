@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/fx/ScoreStamp.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/objects/fx/ScoreStampAnimationController.gd" id="2_anim"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
 
 [sub_resource type="Animation" id="Animation_reset"]
 resource_name = "RESET"
@@ -146,6 +147,7 @@ mouse_filter = 2
 script = ExtResource("1_script")
 
 [node name="Text" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0

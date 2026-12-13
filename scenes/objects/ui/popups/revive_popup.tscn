@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_popup.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/RevivePopup.gd" id="2_script"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="8_block"]
 [ext_resource type="Script" path="res://scripts/objects/ui/CountdownRing.gd" id="9_ring"]
 [ext_resource type="Script" path="res://scripts/objects/ui/popups/RevivePopupAnimationController.gd" id="10_anim"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitButton.gd" id="fitbutton_s"]
 
 [sub_resource type="Gradient" id="Gradient_back"]
 offsets = PackedFloat32Array(0, 0.21, 0.27, 1)
@@ -966,6 +968,7 @@ expand_mode = 1
 visible = false
 
 [node name="TitleLabel" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_top = 206.0
@@ -1031,6 +1034,7 @@ mouse_filter = 2
 script = ExtResource("9_ring")
 
 [node name="ReviveButton" type="Button" parent="."]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 124.0
@@ -1068,6 +1072,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="ReviveLabel" type="Label" parent="ReviveButton/Center/Texts"]
+script = ExtResource("fitlabel_s")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.0549, 0.2902, 0.1686, 1)
 theme_override_font_sizes/font_size = 20
@@ -1075,6 +1080,7 @@ text = "Revive"
 horizontal_alignment = 1
 
 [node name="HintLabel" type="Label" parent="ReviveButton/Center/Texts"]
+script = ExtResource("fitlabel_s")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.0549, 0.2902, 0.1686, 0.75)
 theme_override_font_sizes/font_size = 11
@@ -1093,6 +1099,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("AdBadge")
 
 [node name="AdLabel" type="Label" parent="AdBadge"]
+script = ExtResource("fitlabel_s")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4784, 0.2941, 0, 1)
 theme_override_font_sizes/font_size = 12
@@ -1100,6 +1107,7 @@ text = "AD"
 horizontal_alignment = 1
 
 [node name="NoThanksButton" type="Button" parent="."]
+script = ExtResource("fitbutton_s")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 90.0

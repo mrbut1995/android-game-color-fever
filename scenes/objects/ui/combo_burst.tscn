@@ -1,8 +1,9 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/ui/ComboBadge.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/objects/ui/ComboBadgeAnimationController.gd" id="2_anim"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/combo_burst.svg" id="3_burst"]
+[ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ring"]
 draw_center = false
@@ -1410,6 +1411,7 @@ texture = ExtResource("3_burst")
 expand_mode = 1
 
 [node name="ComboLabel" type="Label" parent="Badge"]
+script = ExtResource("fitlabel_s")
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -1564,6 +1566,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_spark_p")
 
 [node name="Tag" type="Label" parent="."]
+script = ExtResource("fitlabel_s")
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = -16.0

@@ -1,6 +1,6 @@
 extends BaseScene
 class_name CompanySplashScene
-## Màn splash công ty (CS4 + animation CG4 "Dây chuyền"): logo ba bánh răng Invisible Gear lần lượt rơi, lăn, tông vào nhau, tên công ty bị đẩy vào từng chữ, rồi sang màn splash game.
+## Màn splash công ty (CS4 + animation CG4 "Dây chuyền"): logo ba bánh răng InvisibleGear Studio lần lượt rơi, lăn, tông vào nhau, tên công ty bị đẩy vào từng chữ, rồi sang màn splash game.
 ## Chạm màn hình để bỏ qua.
 ##
 ## Scene contract
