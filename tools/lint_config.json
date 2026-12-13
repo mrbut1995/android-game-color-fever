@@ -1,5 +1,6 @@
 {
   "exempt_dirs": [
+    "addons",
     "scripts/editor",
     "tests",
     "tools",
@@ -23,7 +24,10 @@
     "GridMath",
     "SimClock",
     "StateMachine",
-    "StopCommand"
+    "StopCommand",
+    "PlayGamesEventsClient",
+    "PlayGamesPlayersClient",
+    "PlayGamesSnapshotsClient"
   ],
   "need_test_dirs": [
     "scripts/models",

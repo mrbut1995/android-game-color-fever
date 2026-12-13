@@ -6,7 +6,7 @@ class_name RankingScene
 ## Scene contract
 ## Exports:  (none)
 ## Emits:    (none)
-## Handlers wired in scene: _on_back_button_pressed, _on_player_button_pressed, _on_tab_pressed (binds: period), _on_animation_controller_animation_finished
+## Handlers wired in scene: _on_back_button_pressed, _on_player_button_pressed, _on_global_button_pressed, _on_achievements_button_pressed, _on_tab_pressed (binds: period), _on_animation_controller_animation_finished
 ## Subscribes in code (EventBus/Model): (none)
 
 const TEXT_NO_SCORE: String = "Play a game to get ranked"
@@ -28,6 +28,8 @@ const PODIUM_SLOTS: int = 3
 
 ## Các kỳ đã xem trong lần mở này; rời màn thì lưu hạng để lần sau hiện mũi tên.
 var _shown: Dictionary = {}
+## Kỳ đang xem (để mở đúng bảng Google Play).
+var _period: int = PlayerStats.Period.DAY
 
 func _on_scene_ready() -> void:
 	SaveManager.load_profile()
@@ -37,6 +39,7 @@ func _on_scene_ready() -> void:
 	_anim.play_enter()
 
 func _show_period(period: int) -> void:
+	_period = period
 	var profile: PlayerProfile = SaveManager.profile
 	var board: RankingBoard = RankingBoard.build(profile, period, PlayerStats.now_unix())
 	_shown[period] = board
@@ -67,6 +70,12 @@ func _on_back_button_pressed() -> void:
 
 func _on_player_button_pressed() -> void:
 	_leave_to(SceneIds.PLAYER)
+
+func _on_global_button_pressed() -> void:
+	GameServices.show_leaderboard(_period)
+
+func _on_achievements_button_pressed() -> void:
+	GameServices.show_achievements()
 
 func _on_tab_pressed(period: int) -> void:
 	_show_period(period)

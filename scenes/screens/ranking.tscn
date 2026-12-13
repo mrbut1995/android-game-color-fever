@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/base/base_scene.tscn" id="base"]
 [ext_resource type="Script" path="res://scripts/objects/ui/ThemedBackground.gd" id="themed"]
@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="cell"]
 [ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/crown.svg" id="crown"]
 [ext_resource type="Script" path="res://scripts/objects/ui/FitButton.gd" id="fitbutton_s"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_trophy.svg" id="trophy"]
+[ext_resource type="Texture2D" path="res://assets/images-placeholder/ui/icon_star.svg" id="star"]
 [ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
@@ -110,6 +112,34 @@ border_width_bottom = 3
 border_color = Color(0.949, 0.7765, 0.8588, 1.0)
 content_margin_left = 40.0
 content_margin_right = 6.0
+
+[sub_resource type="StyleBoxFlat" id="GpPill"]
+bg_color = Color(1, 1, 1, 1.0)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.949, 0.7765, 0.8588, 1.0)
+content_margin_left = 8.0
+content_margin_right = 8.0
+
+[sub_resource type="StyleBoxFlat" id="GpPillPressed"]
+bg_color = Color(1, 0.9098, 0.9529, 1.0)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.7765, 0.8588, 1.0)
+content_margin_left = 8.0
+content_margin_right = 8.0
 
 [sub_resource type="StyleBoxFlat" id="Pill"]
 bg_color = Color(1, 1, 1, 1.0)
@@ -659,6 +689,50 @@ libraries = {
 &"": SubResource("AnimationLibrary_main")
 }
 
+[node name="GlobalButton" type="Button" parent="Canvas/UI"]
+unique_name_in_owner = true
+script = ExtResource("fitbutton_s")
+layout_mode = 0
+offset_left = 24.0
+offset_top = 150.0
+offset_right = 176.0
+offset_bottom = 180.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_colors/font_hover_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_colors/font_pressed_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_constants/icon_max_width = 16
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("GpPill")
+theme_override_styles/hover = SubResource("GpPill")
+theme_override_styles/pressed = SubResource("GpPillPressed")
+theme_override_styles/focus = SubResource("Empty")
+text = "Global"
+icon = ExtResource("trophy")
+expand_icon = true
+
+[node name="AchievementsButton" type="Button" parent="Canvas/UI"]
+unique_name_in_owner = true
+script = ExtResource("fitbutton_s")
+layout_mode = 0
+offset_left = 184.0
+offset_top = 150.0
+offset_right = 336.0
+offset_bottom = 180.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_colors/font_hover_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_colors/font_pressed_color = Color(0.8784, 0.2706, 0.4824, 1.0)
+theme_override_constants/icon_max_width = 16
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("GpPill")
+theme_override_styles/hover = SubResource("GpPill")
+theme_override_styles/pressed = SubResource("GpPillPressed")
+theme_override_styles/focus = SubResource("Empty")
+text = "Achievements"
+icon = ExtResource("star")
+expand_icon = true
+
 [connection signal="pressed" from="Canvas/UI/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="Canvas/UI/PlayerButton" to="." method="_on_player_button_pressed"]
 [connection signal="pressed" from="Canvas/UI/TabsBar/Tabs/DayTab" to="." method="_on_tab_pressed" binds= [0]]
@@ -666,3 +740,5 @@ libraries = {
 [connection signal="pressed" from="Canvas/UI/TabsBar/Tabs/MonthTab" to="." method="_on_tab_pressed" binds= [2]]
 [connection signal="animation_finished" from="Controllers/AnimationController" to="." method="_on_animation_controller_animation_finished"]
 [connection signal="animation_finished" from="Controllers/AnimationController/AnimationPlayer" to="Controllers/AnimationController" method="_on_animation_player_animation_finished"]
+[connection signal="pressed" from="Canvas/UI/GlobalButton" to="." method="_on_global_button_pressed"]
+[connection signal="pressed" from="Canvas/UI/AchievementsButton" to="." method="_on_achievements_button_pressed"]

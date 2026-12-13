@@ -12,4 +12,5 @@ signal popup_closed(popup_id: StringName)
 signal scene_changed(scene_id: StringName)
 signal settings_changed
 signal achievement_unlocked(id: StringName)
+signal achievement_progress(id: StringName, steps: int)
 signal game_paused(is_paused: bool)

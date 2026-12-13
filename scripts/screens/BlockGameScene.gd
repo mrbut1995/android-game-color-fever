@@ -109,6 +109,10 @@ func _on_actions_game_over(reason: GameActions.Reason) -> void:
 		if revived and _actions.revive():
 			return
 	PlayerStats.record_run(SaveManager.profile, _state.score, _state.best_multiplier(), PlayerStats.now_unix())
+	_actions.stats.score = _state.score
+	_actions.stats.apply_to(SaveManager.profile)
+	AchievementManager.unlock_for_run(SaveManager.profile, _actions.stats, PlayerStats.now_unix())
+	GameServices.submit_score(_state.score)
 	SaveManager.save_profile()
 	summary.title = "Game Over"
 	var action: StringName = await PopupManager.show_game_over(summary)

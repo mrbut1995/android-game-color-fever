@@ -28,6 +28,7 @@ buses/default_bus_layout="res://data/config/default_bus_layout.tres"
 GameLog="*res://scripts/autoload/GameLog.gd"
 App="*res://scripts/autoload/App.gd"
 EventBus="*res://scripts/autoload/EventBus.gd"
+GodotPlayGameServices="*res://addons/GodotPlayGameServices/scripts/autoloads/godot_play_game_services.gd"
 DataManager="*res://scripts/autoload/DataManager.gd"
 Localization="*res://scripts/autoload/Localization.gd"
 SettingsManager="*res://scripts/autoload/SettingsManager.gd"
@@ -40,6 +41,7 @@ SceneTransition="*res://scenes/autoload/scene_transition.tscn"
 SceneManager="*res://scripts/autoload/SceneManager.gd"
 PopupManager="*res://scripts/autoload/PopupManager.gd"
 AchievementManager="*res://scripts/autoload/AchievementManager.gd"
+GameServices="*res://scenes/autoload/game_services.tscn"
 DebugManager="*res://scenes/autoload/debug_manager.tscn"
 
 [debug]
@@ -53,6 +55,10 @@ window/size/viewport_width=360
 window/size/viewport_height=780
 window/stretch/mode="canvas_items"
 window/handheld/orientation=1
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/GodotPlayGameServices/plugin.cfg")
 
 [importer_defaults]
 

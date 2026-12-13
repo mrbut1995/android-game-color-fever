@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/autoload/GameServices.gd" id="1_script"]
+[ext_resource type="Script" path="res://addons/GodotPlayGameServices/scripts/sign_in/sign_in_client.gd" id="2_signin"]
+[ext_resource type="Script" path="res://addons/GodotPlayGameServices/scripts/achievements/achievements_client.gd" id="3_ach"]
+[ext_resource type="Script" path="res://addons/GodotPlayGameServices/scripts/leaderboards/leaderboards_client.gd" id="4_lb"]
+
+[node name="GameServices" type="Node"]
+script = ExtResource("1_script")
+
+[node name="SignIn" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_signin")
+
+[node name="Achievements" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_ach")
+
+[node name="Leaderboards" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_lb")
+
+[connection signal="user_authenticated" from="SignIn" to="." method="_on_sign_in_user_authenticated"]
+[connection signal="score_submitted" from="Leaderboards" to="." method="_on_leaderboards_score_submitted"]
+[connection signal="score_loaded" from="Leaderboards" to="." method="_on_leaderboards_score_loaded"]

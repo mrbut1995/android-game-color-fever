@@ -19,6 +19,8 @@ var state: GameState
 var is_over: bool = false
 var last_reason: Reason = Reason.TIME_UP
 var revives_used: int = 0
+## Số liệu ván này (thành tựu).
+var stats: RunStats = RunStats.new()
 var _config: GameConfig
 var _rng: RandomNumberGenerator
 var _aiming: bool = false
@@ -41,6 +43,7 @@ func tick(delta: float) -> void:
 			state.start_clock()
 		return
 	state.advance_time(delta)
+	stats.add_time(delta)
 	if _coyote_left >= 0.0:
 		_coyote_left -= delta
 		if _coyote_left < 0.0:
@@ -76,6 +79,7 @@ func rotate(side: int, steps: int) -> void:
 	# Quẹt xoay một thanh thì thanh đó thành thanh đang chọn.
 	if state.selected_slot != side:
 		state.select_slot(side)
+	stats.on_rotated(steps)
 	rotated.emit(side, steps)
 	_check_deadlock()
 
@@ -115,6 +119,9 @@ func fire(side: int) -> bool:
 	state.refill_time(bonus_sec)
 	if not state.clock_running:
 		state.start_clock()
+	stats.on_fired(result, line, state.board)
+	stats.score = state.score
+	stats.best_streak = state.best_streak
 	fired.emit(side, result, line, gained)
 	_check_deadlock()
 	return true
@@ -129,6 +136,7 @@ func revive() -> bool:
 	if not can_revive():
 		return false
 	revives_used += 1
+	stats.on_revived(state.score)
 	is_over = false
 	_coyote_left = -1.0
 	if last_reason == Reason.DEADLOCK:

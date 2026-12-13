@@ -23,6 +23,16 @@ var joined_unix: int = 0
 var daily_scores: Dictionary = {}
 ## Kỳ xếp hạng ("0","1","2") -> hạng ở lần xem trước, để hiện mũi tên lên/xuống.
 var last_ranks: Dictionary = {}
+## Bộ đếm trọn đời cho thành tựu (cộng dồn cuối mỗi ván, xem RunStats.apply_to).
+var fires_total: int = 0
+var rotates_total: int = 0
+var perfect_total: int = 0
+var lines_total: int = 0
+var strips_total: int = 0
+## Id các theme giao diện đã dùng (thành tựu all_themes).
+var themes_used: Array = []
+## Mã khối bị bóc lớp ("5" = cam...) -> số lần.
+var strip_counts: Dictionary = {}
 
 func add_item(item_id: StringName, quantity: int = 1) -> void:
 	var key: String = String(item_id)
@@ -52,6 +62,13 @@ func to_dict() -> Dictionary:
 		"joined_unix": joined_unix,
 		"daily_scores": daily_scores,
 		"last_ranks": last_ranks,
+		"fires_total": fires_total,
+		"rotates_total": rotates_total,
+		"perfect_total": perfect_total,
+		"lines_total": lines_total,
+		"strips_total": strips_total,
+		"themes_used": themes_used,
+		"strip_counts": strip_counts,
 	}
 
 func from_dict(data: Dictionary) -> void:
@@ -70,3 +87,10 @@ func from_dict(data: Dictionary) -> void:
 	joined_unix = int(data.get("joined_unix", joined_unix))
 	daily_scores = data.get("daily_scores", {})
 	last_ranks = data.get("last_ranks", {})
+	fires_total = int(data.get("fires_total", fires_total))
+	rotates_total = int(data.get("rotates_total", rotates_total))
+	perfect_total = int(data.get("perfect_total", perfect_total))
+	lines_total = int(data.get("lines_total", lines_total))
+	strips_total = int(data.get("strips_total", strips_total))
+	themes_used = data.get("themes_used", [])
+	strip_counts = data.get("strip_counts", {})
