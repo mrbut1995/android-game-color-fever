@@ -31,6 +31,9 @@ var lines_total: int = 0
 var strips_total: int = 0
 ## Id các theme giao diện đã dùng (thành tựu all_themes).
 var themes_used: Array = []
+## Thời điểm (unix) các lần Retry trong cửa sổ quảng cáo, và lần cuối quảng cáo xen kẽ hiện (xem AdPolicy).
+var retry_times: Array = []
+var last_ad_unix: float = 0.0
 ## Mã khối bị bóc lớp ("5" = cam...) -> số lần.
 var strip_counts: Dictionary = {}
 
@@ -68,6 +71,8 @@ func to_dict() -> Dictionary:
 		"lines_total": lines_total,
 		"strips_total": strips_total,
 		"themes_used": themes_used,
+		"retry_times": retry_times,
+		"last_ad_unix": last_ad_unix,
 		"strip_counts": strip_counts,
 	}
 
@@ -93,4 +98,6 @@ func from_dict(data: Dictionary) -> void:
 	lines_total = int(data.get("lines_total", lines_total))
 	strips_total = int(data.get("strips_total", strips_total))
 	themes_used = data.get("themes_used", [])
+	retry_times = data.get("retry_times", [])
+	last_ad_unix = float(data.get("last_ad_unix", last_ad_unix))
 	strip_counts = data.get("strip_counts", {})

@@ -27,7 +27,8 @@
     "StopCommand",
     "PlayGamesEventsClient",
     "PlayGamesPlayersClient",
-    "PlayGamesSnapshotsClient"
+    "PlayGamesSnapshotsClient",
+    "InlineAdaptiveBanner"
   ],
   "need_test_dirs": [
     "scripts/models",

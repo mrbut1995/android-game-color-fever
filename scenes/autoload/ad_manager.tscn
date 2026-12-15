@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/autoload/AdManager.gd" id="1_script"]
+[ext_resource type="Script" path="res://addons/AdmobPlugin/Admob.gd" id="2_admob"]
+
+[node name="AdManager" type="Node"]
+script = ExtResource("1_script")
+
+[node name="Admob" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_admob")
+is_real = false
+banner_position = 1
+banner_size = 5
+banner_anchor_to_safe_area = true
+android_debug_application_id = "ca-app-pub-3940256099942544~3347511713"
+remove_interstitial_ads_after_displayed = true
+remove_banner_ads_after_scene = false
+remove_interstitial_ads_after_scene = false
+
+[node name="InterstitialGuard" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 90.0
+one_shot = true
+
+[connection signal="initialization_completed" from="Admob" to="." method="_on_admob_initialization_completed"]
+[connection signal="banner_ad_loaded" from="Admob" to="." method="_on_admob_banner_ad_loaded"]
+[connection signal="banner_ad_failed_to_load" from="Admob" to="." method="_on_admob_banner_ad_failed_to_load"]
+[connection signal="interstitial_ad_failed_to_load" from="Admob" to="." method="_on_admob_interstitial_ad_failed_to_load"]
+[connection signal="interstitial_ad_loaded" from="Admob" to="." method="_on_admob_interstitial_ad_loaded"]
+[connection signal="interstitial_ad_dismissed_full_screen_content" from="Admob" to="." method="_on_admob_interstitial_ad_dismissed"]
+[connection signal="interstitial_ad_failed_to_show_full_screen_content" from="Admob" to="." method="_on_admob_interstitial_ad_failed_to_show"]
+[connection signal="consent_info_updated" from="Admob" to="." method="_on_admob_consent_info_updated"]
+[connection signal="consent_info_update_failed" from="Admob" to="." method="_on_admob_consent_info_update_failed"]
+[connection signal="consent_form_loaded" from="Admob" to="." method="_on_admob_consent_form_loaded"]
+[connection signal="consent_form_dismissed" from="Admob" to="." method="_on_admob_consent_form_dismissed"]
+[connection signal="consent_form_failed_to_load" from="Admob" to="." method="_on_admob_consent_form_failed_to_load"]
+[connection signal="timeout" from="InterstitialGuard" to="." method="_on_interstitial_guard_timeout"]

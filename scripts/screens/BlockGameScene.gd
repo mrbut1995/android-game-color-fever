@@ -117,9 +117,14 @@ func _on_actions_game_over(reason: GameActions.Reason) -> void:
 	summary.title = "Game Over"
 	var action: StringName = await PopupManager.show_game_over(summary)
 	if action == GameOverPopup.ACTION_PLAY_AGAIN:
-		_start_run()
+		await _retry()
 	else:
 		SceneManager.change_scene(SceneIds.MAIN_MENU)
+
+## Retry (Play again / Restart): có thể hiện quảng cáo xen kẽ theo AdPolicy rồi mới chạy lại ván.
+func _retry() -> void:
+	await AdManager.maybe_show_on_retry()
+	_start_run()
 
 func _on_hud_pause_requested() -> void:
 	_open_pause()
@@ -129,7 +134,7 @@ func _open_pause() -> void:
 	GameLog.info("game", "mở Pause")
 	var action: StringName = await PopupManager.show_pause()
 	if action == PausePopup.ACTION_RESTART:
-		_start_run()
+		await _retry()
 	elif action == PausePopup.ACTION_HOME:
 		SceneManager.change_scene(SceneIds.MAIN_MENU)
 

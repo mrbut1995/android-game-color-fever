@@ -250,7 +250,7 @@ def main() -> int:
     for p in iter_files(exts={".gd"}):
         if not is_exempt(p):
             check_gd(p, findings)
-        elif not p.startswith("tools/"):
+        elif not p.startswith(("tools/", "addons/")):  # addons: mã bên thứ ba (connect("tên", callable) hợp lệ ở Godot 4)
             check_godot3_only(p, findings)
     for p in iter_files(exts={".tscn"}):
         check_scene(p, findings)

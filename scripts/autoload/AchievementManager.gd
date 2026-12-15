@@ -36,6 +36,7 @@ func unlock(id: StringName) -> void:
 	if is_unlocked(id):
 		return
 	SaveManager.profile.achievements.append(String(id))
+	GameLog.info("achievement", "mở %s (%d/%d)" % [id, SaveManager.profile.achievements.size(), DEFINITIONS.size()])
 	EventBus.achievement_unlocked.emit(id)
 
 func _on_item_picked_up(_model: ItemModel, _by: WorldEntity) -> void:

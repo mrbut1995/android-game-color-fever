@@ -12,6 +12,7 @@ extends Node
 signal status_changed
 
 const ANDROID_OS: String = "Android"
+const LOG_TAG: String = "play"
 
 @onready var _sign_in: PlayGamesSignInClient = %SignIn
 @onready var _achievements: PlayGamesAchievementsClient = %Achievements
@@ -28,6 +29,9 @@ func _enter_tree() -> void:
 	# Phải khởi tạo plugin trước khi các client con chạy _ready.
 	if OS.get_name() == ANDROID_OS:
 		_available = GodotPlayGameServices.initialize() == GodotPlayGameServices.PlayGamesPluginError.OK
+		GameLog.info(LOG_TAG, "initialize plugin available=%s" % _available)
+	else:
+		GameLog.info(LOG_TAG, "bỏ qua: không phải Android (os=%s)" % OS.get_name())
 
 func _ready() -> void:
 	EventBus.achievement_unlocked.connect(_on_achievement_unlocked)  # code-connect: EventBus
@@ -44,32 +48,45 @@ func is_signed_in() -> bool:
 ## Đăng nhập thủ công (nút người chơi bấm).
 func sign_in() -> void:
 	if _available:
+		GameLog.info(LOG_TAG, "sign_in yêu cầu đăng nhập thủ công")
 		_sign_in.sign_in()
 
 ## Gửi điểm một ván lên bảng xếp hạng. Chưa đăng nhập thì giữ điểm cao nhất và gửi sau khi đăng nhập.
 func submit_score(score: int) -> void:
-	if not _available or score <= 0 or not PlayGamesIds.is_configured(PlayGamesIds.LEADERBOARD_BEST):
+	if not _available or score <= 0:
+		return
+	if not PlayGamesIds.is_configured(PlayGamesIds.LEADERBOARD_BEST):
+		GameLog.warn(LOG_TAG, "submit_score bỏ qua: chưa điền ID leaderboard (PlayGamesIds.LEADERBOARD_BEST)")
 		return
 	if _signed_in:
+		GameLog.info(LOG_TAG, "submit_score score=%d" % score)
 		_leaderboards.submit_score(PlayGamesIds.LEADERBOARD_BEST, score)
 	else:
 		_pending_score = maxi(_pending_score, score)
+		GameLog.info(LOG_TAG, "submit_score chờ đăng nhập pending=%d" % _pending_score)
 
 ## Mở bảng xếp hạng Google Play theo kỳ (PlayerStats.Period: DAY/WEEK/MONTH; MONTH dùng All time vì Google không có kỳ tháng).
 func show_leaderboard(period: int) -> void:
-	if not _available or not PlayGamesIds.is_configured(PlayGamesIds.LEADERBOARD_BEST):
+	if not _available:
+		return
+	if not PlayGamesIds.is_configured(PlayGamesIds.LEADERBOARD_BEST):
+		GameLog.warn(LOG_TAG, "show_leaderboard bỏ qua: chưa điền ID leaderboard")
 		return
 	if not _signed_in:
+		GameLog.info(LOG_TAG, "show_leaderboard chưa đăng nhập -> sign_in")
 		_sign_in.sign_in()
 		return
+	GameLog.info(LOG_TAG, "show_leaderboard period=%d" % period)
 	_leaderboards.show_leaderboard_for_time_span(PlayGamesIds.LEADERBOARD_BEST, _time_span(period))
 
 func show_achievements() -> void:
 	if not _available:
 		return
 	if not _signed_in:
+		GameLog.info(LOG_TAG, "show_achievements chưa đăng nhập -> sign_in")
 		_sign_in.sign_in()
 		return
+	GameLog.info(LOG_TAG, "show_achievements")
 	_achievements.show_achievements()
 
 static func _time_span(period: int) -> int:
@@ -84,19 +101,25 @@ func _on_achievement_unlocked(id: StringName) -> void:
 	if not _available or not _signed_in or AchievementRules.is_incremental(id):
 		return
 	var remote: String = PlayGamesIds.achievement_id(id)
-	if not remote.is_empty():
-		_achievements.unlock_achievement(remote)
+	if remote.is_empty():
+		GameLog.info(LOG_TAG, "unlock %s chỉ lưu local (chưa điền ID Google)" % id)
+		return
+	GameLog.info(LOG_TAG, "unlock %s -> %s" % [id, remote])
+	_achievements.unlock_achievement(remote)
 
 ## Thành tựu tăng dần: đặt thẳng số bước hiện có (Google tự chặn không cho giảm).
 func _on_achievement_progress(id: StringName, steps: int) -> void:
 	if not _available or not _signed_in or steps <= 0:
 		return
 	var remote: String = PlayGamesIds.achievement_id(id)
-	if not remote.is_empty():
-		_achievements.set_achievement_steps(remote, steps)
+	if remote.is_empty():
+		return
+	GameLog.info(LOG_TAG, "steps %s=%d -> %s" % [id, steps, remote])
+	_achievements.set_achievement_steps(remote, steps)
 
 ## Điểm vừa gửi xong: hỏi lại hạng của người chơi để xét thành tựu top_10_daily / rank_one.
 func _on_leaderboards_score_submitted(is_submitted: bool, leaderboard_id: String) -> void:
+	GameLog.info(LOG_TAG, "score_submitted ok=%s id=%s" % [is_submitted, leaderboard_id])
 	if is_submitted and leaderboard_id == PlayGamesIds.LEADERBOARD_BEST:
 		_request_ranks()
 
@@ -119,6 +142,7 @@ func _on_leaderboards_score_loaded(leaderboard_id: String, score: PlayGamesLeade
 		return
 	var span: int = _rank_queue.pop_front()
 	var rank: int = score.rank if score != null else 0
+	GameLog.info(LOG_TAG, "rank span=%d rank=%d" % [span, rank])
 	var changed: bool = false
 	for id in AchievementRules.rank_earned(span, rank):
 		if not AchievementManager.is_unlocked(id):
@@ -131,6 +155,7 @@ func _on_leaderboards_score_loaded(leaderboard_id: String, score: PlayGamesLeade
 
 func _on_sign_in_user_authenticated(is_authenticated: bool) -> void:
 	_signed_in = is_authenticated
+	GameLog.info(LOG_TAG, "user_authenticated signed_in=%s" % is_authenticated)
 	if is_authenticated:
 		_flush_after_sign_in()
 	status_changed.emit()
