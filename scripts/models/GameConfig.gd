@@ -71,6 +71,16 @@ class_name GameConfig
 ## Chỉ hiện hint trong bấy nhiêu lượt bắn đầu của ván (mỗi lượt hướng dẫn lại từ đầu).
 @export_range(0, 20) var hint_max_turns: int = 5
 
+@export_group("Rotation")
+## Số đoạn thanh Rotation (cố định ở mọi giai đoạn); mỗi nấc xoay trừ `rotation_cost_per_step`.
+@export_range(1, 20) var rotation_max: int = 10
+@export_range(0, 5) var rotation_refill_per_shot: int = 1
+@export_range(1, 5) var rotation_cost_per_step: int = 1
+
+@export_group("Spawn")
+## Board có từ bấy nhiêu ô trở lên thì không báo trước và bỏ qua lượt spawn.
+@export_range(1, 25) var spawn_board_max_occupied: int = 20
+
 @export_group("Difficulty")
 @export var stages: Array[StageDefinition] = []
 

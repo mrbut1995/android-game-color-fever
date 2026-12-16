@@ -20,6 +20,7 @@ Every SVG in this folder MUST have a row. Status: `placeholder` | `replaced`.
 | blocks/cell_empty.svg | data/config/block_palette.tres board_empty | 44x44 | top-left | 1 | placeholder | - |
 | blocks/slot_empty.svg | data/config/block_palette.tres slot_empty | 44x44 | top-left | 1 | placeholder | - |
 | blocks/slot_missing.svg | data/config/block_palette.tres slot_missing (dashed, EMPTY slot) | 44x44 | top-left | 1 | placeholder | - |
+| blocks/slot_lock.svg | data/config/block_palette.tres slot_lock (ô Lock trên thanh) | 44x44 | top-left | 1 | placeholder | - |
 | blocks/ghost_beam.svg | data/config/block_palette.tres ghost_beam | 44x44 | top-left | 1 | placeholder | - |
 | blocks/ghost_landing.svg | data/config/block_palette.tres ghost_landing (tinted by modulate) | 44x44 | top-left | 1 | placeholder | - |
 | blocks/ghost_destroy.svg | data/config/block_palette.tres ghost_destroy | 44x44 | top-left | 1 | placeholder | - |

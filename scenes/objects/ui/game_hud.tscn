@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/ui/GameHud.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ui/score_digit.tscn" id="2_digit"]
@@ -39,6 +39,17 @@ corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
 content_margin_left = 14.0
 content_margin_right = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_time"]
+bg_color = Color(1, 1, 1, 1)
+border_width_bottom = 5
+border_color = Color(0.9490, 0.7765, 0.8588, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 4.0
+content_margin_right = 4.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
@@ -294,6 +305,27 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
 theme_override_font_sizes/font_size = 20
 text = "1"
+
+[node name="TimeChip" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 296.0
+offset_top = 24.0
+offset_right = 340.0
+offset_bottom = 64.0
+pivot_offset = Vector2(22, 20)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_time")
+
+[node name="TimeLabel" type="Label" parent="TimeChip"]
+script = ExtResource("fitlabel_s")
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
+theme_override_font_sizes/font_size = 20
+text = "14"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ComboBurst" parent="." instance=ExtResource("99_combo")]
 unique_name_in_owner = true

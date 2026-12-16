@@ -19,10 +19,10 @@ static func pick_with_reason(state: GameState, learned: Array[String]) -> Array:
 		var empty: int = _first_empty(state)
 		if empty >= 0:
 			return [HintPick.new(HintPick.Kind.PARK, empty), "chưa chọn thanh, còn Slot trống"]
-	if not learned.has(HintPick.KEY_ROTATE):
-		var holder: int = _first_with_bar(state)
+	if not learned.has(HintPick.KEY_ROTATE) and state.rotation_left > 0:
+		var holder: int = _first_rotatable(state)
 		if holder >= 0:
-			return [HintPick.new(HintPick.Kind.ROTATE, holder), "có thanh, chưa xoay trong lượt"]
+			return [HintPick.new(HintPick.Kind.ROTATE, holder), "có thanh xoay được, chưa xoay trong lượt"]
 	var shooter: int = _first_shootable(state)
 	if shooter >= 0:
 		return [HintPick.new(HintPick.Kind.FIRE, shooter), "có thanh bắn được ngay"]
@@ -47,9 +47,10 @@ static func _ordered_sides(state: GameState) -> Array[int]:
 			sides.append(side)
 	return sides
 
-static func _first_with_bar(state: GameState) -> int:
+## Slot có thanh mà xoay thêm được ít nhất một trạng thái (còn Rotation, Lock không chặn cả hai hướng).
+static func _first_rotatable(state: GameState) -> int:
 	for side in _ordered_sides(state):
-		if state.has_bar(side):
+		if state.has_bar(side) and RotationRules.reachable(state.slots[side], state.rotation_left, state.config.rotation_cost_per_step).size() > 1:
 			return side
 	return -1
 
@@ -62,13 +63,13 @@ static func _first_shootable(state: GameState) -> int:
 			return side
 	return -1
 
-## Slot có thanh mà xoay đi một nấc nào đó thì bắn được.
+## Slot có thanh mà xoay tới một trạng thái còn tới được (theo Rotation và Lock) thì bắn được.
 static func _first_turnable(state: GameState) -> int:
 	for side in _ordered_sides(state):
 		if not state.has_bar(side):
 			continue
-		for offset in range(1, BoardSpec.BAR_SIZE):
-			var bar: PackedInt32Array = LaneRules.rotate_bar(state.slots[side], offset)
+		var states: Array[PackedInt32Array] = RotationRules.reachable(state.slots[side], state.rotation_left, state.config.rotation_cost_per_step)
+		for bar in states:
 			if not FireResolver.resolve(state.config, state.board, side, bar).rejected:
 				return side
 	return -1

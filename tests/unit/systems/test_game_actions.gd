@@ -6,6 +6,14 @@ var _park_started_count: int = 0
 var _park_bar_seen: PackedInt32Array = PackedInt32Array()
 var _slot_during_park: bool = true
 var _parked_actions: GameActions
+var _denied_count: int = 0
+var _spawned_count: int = 0
+
+func _on_rotate_denied(_side: int) -> void:
+	_denied_count += 1
+
+func _on_spawned(_cells: PackedInt32Array, _codes: PackedInt32Array, _line: LineClearResult, _gained: int) -> void:
+	_spawned_count += 1
 
 func _on_park_started(_side: int, bar: PackedInt32Array) -> void:
 	_park_started_count += 1
@@ -295,3 +303,115 @@ func test_rotate_emits_rotated_signal() -> void:
 	actions.rotate(BoardSpec.BOTTOM, 1)
 	assert_eq(_rotated_sides.size(), 1)
 	assert_eq(_rotated_sides[0], BoardSpec.BOTTOM)
+
+func test_rotate_costs_one_segment_per_step() -> void:
+	var actions: GameActions = _make()
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([1, 0, 0, 0, 0]))
+	assert_eq(actions.state.rotation_left, 10)
+	assert_eq(actions.rotate(BoardSpec.TOP, 2), 2)
+	assert_eq(actions.state.rotation_left, 8)
+	assert_eq(actions.rotate(BoardSpec.TOP, -1), -1)
+	assert_eq(actions.state.rotation_left, 7)
+
+func test_rotate_is_denied_without_segments() -> void:
+	var actions: GameActions = _make()
+	_denied_count = 0
+	actions.rotate_denied.connect(_on_rotate_denied)
+	var bar: PackedInt32Array = PackedInt32Array([1, 0, 0, 0, 0])
+	actions.state.set_slot(BoardSpec.TOP, bar)
+	actions.state.spend_rotation(10)
+	assert_eq(actions.rotate(BoardSpec.TOP, 1), 0)
+	assert_eq(actions.state.slots[BoardSpec.TOP], bar, "bar unchanged")
+	assert_eq(actions.state.rotation_left, 0, "denied rotation costs nothing")
+	assert_eq(_denied_count, 1)
+
+func test_lock_cannot_wrap_over_the_edge() -> void:
+	var actions: GameActions = _make()
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([BlockCodes.LOCK, 1, 0, 0, 0]))
+	assert_eq(actions.rotate(BoardSpec.TOP, -1), 0)
+	assert_eq(actions.state.rotation_left, 10)
+	assert_eq(actions.rotate(BoardSpec.TOP, 1), 1)
+	assert_eq(actions.state.slots[BoardSpec.TOP], PackedInt32Array([0, BlockCodes.LOCK, 1, 0, 0]))
+	assert_eq(actions.state.rotation_left, 9)
+
+func test_lock_lane_does_not_fire_or_count_as_colour() -> void:
+	var actions: GameActions = _make()
+	actions.state.set_board(_blank_board())
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([BlockCodes.LOCK, 1, 0, 0, 0]))
+	var result: FireResult = FireResolver.resolve(actions.state.config, actions.state.board, BoardSpec.TOP, actions.state.slots[BoardSpec.TOP])
+	assert_eq(result.color_blocks, 1)
+	assert_eq(result.board[LaneRules.board_index(BoardSpec.TOP, 0, 4)], BlockCodes.EMPTY)
+
+func test_accepted_shot_refills_one_segment() -> void:
+	var actions: GameActions = _make()
+	actions.state.set_board(_blank_board())
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([1, 0, 0, 0, 0]))
+	actions.state.spend_rotation(4)
+	assert_true(actions.fire(BoardSpec.TOP))
+	assert_eq(actions.state.rotation_left, 7)
+	actions.state.set_slot(BoardSpec.RIGHT, PackedInt32Array([1, 0, 0, 0, 0]))
+	actions.state.spend_rotation(10)
+	actions.state.refill_rotation(99)
+	assert_eq(actions.state.rotation_left, 10, "never above the max")
+
+func test_rejected_shot_does_not_refill() -> void:
+	var actions: GameActions = _make()
+	var board: PackedInt32Array = _blank_board()
+	board[LaneRules.board_index(BoardSpec.TOP, 0, 0)] = BlockCodes.BLACK
+	actions.state.set_board(board)
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([1, 0, 0, 0, 0]))
+	actions.state.spend_rotation(5)
+	assert_false(actions.fire(BoardSpec.TOP))
+	assert_eq(actions.state.rotation_left, 5)
+
+func test_deadlock_counts_only_reachable_rotations() -> void:
+	var actions: GameActions = _make()
+	var board: PackedInt32Array = _blank_board()
+	for lane in BoardSpec.BAR_SIZE:
+		board[LaneRules.board_index(BoardSpec.TOP, lane, 0)] = BlockCodes.BLACK
+	board[LaneRules.board_index(BoardSpec.TOP, 4, 0)] = BlockCodes.EMPTY
+	actions.state.set_board(board)
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([1, 0, 0, 0, 0]))
+	assert_true(actions.has_valid_shot(BoardSpec.TOP), "one step back reaches the open lane")
+	actions.state.spend_rotation(1)
+	assert_true(actions.has_valid_shot(BoardSpec.TOP), "still reachable with segments left")
+	actions.state.spend_rotation(9)
+	assert_false(actions.has_valid_shot(BoardSpec.TOP), "no segments left: only the current state counts")
+
+func test_spawn_is_previewed_then_placed() -> void:
+	var config: GameConfig = GameConfig.new()
+	var stage: StageDefinition = StageDefinition.new()
+	stage.max_turn = -1
+	stage.spawn_every_n = 2
+	config.stages.append(stage)
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 21
+	var actions: GameActions = GameActions.new(GameStateFactory.new_run(config, rng), rng)
+	_spawned_count = 0
+	actions.spawned.connect(_on_spawned)
+	actions.state.set_board(_blank_board())
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([1, 0, 0, 0, 0]))
+	assert_true(actions.fire(BoardSpec.TOP))
+	assert_false(actions.state.spawn_preview.is_empty(), "preview appears one turn before spawn")
+	var cell: int = actions.state.spawn_preview.cells[0]
+	var code: int = actions.state.spawn_preview.codes[0]
+	var lane: int = 1 if cell != 21 else 2
+	var bar: PackedInt32Array = PackedInt32Array([0, 0, 0, 0, 0])
+	bar[lane] = 2
+	actions.state.set_slot(BoardSpec.TOP, bar)
+	assert_true(actions.fire(BoardSpec.TOP))
+	assert_true(actions.state.spawn_preview.is_empty())
+	assert_eq(_spawned_count, 1)
+	assert_eq(actions.state.board[cell], code)
+
+func test_revive_refills_rotation_and_clears_preview() -> void:
+	var actions: GameActions = _make()
+	var plan: SpawnPlan = SpawnPlan.new()
+	plan.add(0, BlockCodes.RED)
+	actions.state.set_spawn_preview(plan)
+	actions.park(BoardSpec.TOP)
+	actions.state.spend_rotation(8)
+	actions.tick(actions.state.time_left + 0.1)
+	assert_true(actions.revive())
+	assert_eq(actions.state.rotation_left, 10)
+	assert_true(actions.state.spawn_preview.is_empty())

@@ -15,3 +15,21 @@ class_name StageDefinition
 @export var weight_black: int = 0
 ## Tổng số ô Đen tối đa trên Board + Slot + Dock.
 @export var black_cap: int = 0
+
+@export_group("Lock (thanh có ô khoá)")
+## Xác suất (%) thanh sinh ra có Lock.
+@export_range(0, 100) var lock_chance: int = 0
+## Trọng số số Lock trên thanh: 1 / 2 / 3.
+@export var lock_weight_1: int = 100
+@export var lock_weight_2: int = 0
+@export var lock_weight_3: int = 0
+@export_group("Board spawn")
+## Cứ N cú bắn được chấp nhận thì spawn một lần; 0 = giai đoạn này không spawn.
+@export var spawn_every_n: int = 0
+## Số khối mỗi lần spawn; `spawn_high_weight`% lần spawn sẽ có `spawn_count_high` khối.
+@export var spawn_count: int = 1
+@export var spawn_count_high: int = 2
+@export_range(0, 100) var spawn_high_weight: int = 0
+## Xác suất (%) khối spawn là khối pha / khối Đen.
+@export_range(0, 100) var spawn_mixed_chance: int = 0
+@export_range(0, 100) var spawn_black_chance: int = 0

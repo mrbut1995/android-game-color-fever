@@ -22,6 +22,8 @@ class_name BlockPalette
 @export var board_empty: Texture2D
 @export var slot_empty: Texture2D
 @export var slot_missing: Texture2D
+## Ô Lock trên thanh (Slot/Dock).
+@export var slot_lock: Texture2D
 @export var ghost_beam: Texture2D
 @export var ghost_landing: Texture2D
 @export var ghost_shift: Texture2D

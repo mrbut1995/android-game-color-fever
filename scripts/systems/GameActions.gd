@@ -11,6 +11,10 @@ signal fired(side: int, result: FireResult, line: LineClearResult, gained: int)
 signal rejected(side: int)
 ## Người chơi xoay thanh của Slot (steps khác 0).
 signal rotated(side: int, steps: int)
+## Xoay bị cấm (hết đoạn Rotation hoặc Lock chạm mép): View rung nhẹ, không tốn đoạn.
+signal rotate_denied(side: int)
+## Khối spawn vừa xuất hiện trên board (`cells`/`codes` là kế hoạch báo trước; ô đã có khối bị bỏ qua). `line` là đường do spawn tạo ra.
+signal spawned(cells: PackedInt32Array, codes: PackedInt32Array, line: LineClearResult, gained: int)
 signal game_over(reason: Reason)
 
 enum Reason { TIME_UP, DEADLOCK }
@@ -71,17 +75,31 @@ func toggle_select(side: int) -> void:
 		return
 	state.select_slot(-1 if state.selected_slot == side else side)
 
-## Xoay vòng thanh của Slot, không bắn.
-func rotate(side: int, steps: int) -> void:
-	if is_over or not state.has_bar(side):
-		return
-	state.set_slot(side, LaneRules.rotate_bar(state.slots[side], steps))
+## Xoay thanh của Slot (không bắn), từng nấc một. Mỗi nấc trừ Rotation; dừng khi hết đoạn hoặc Lock chạm mép.
+## Trả về số nấc đã xoay (mang dấu của `steps`), 0 nếu bị cấm hoàn toàn.
+func rotate(side: int, steps: int) -> int:
+	if is_over or not state.has_bar(side) or steps == 0:
+		return 0
+	var direction: int = 1 if steps > 0 else -1
+	var bar: PackedInt32Array = state.slots[side]
+	var applied: int = 0
+	for i in absi(steps):
+		if state.rotation_left < _config.rotation_cost_per_step or not RotationRules.can_step(bar, direction):
+			break
+		bar = RotationRules.step(bar, direction)
+		state.spend_rotation(_config.rotation_cost_per_step)
+		applied += 1
+	if applied == 0:
+		rotate_denied.emit(side)
+		return 0
+	state.set_slot(side, bar)
 	# Quẹt xoay một thanh thì thanh đó thành thanh đang chọn.
 	if state.selected_slot != side:
 		state.select_slot(side)
-	stats.on_rotated(steps)
-	rotated.emit(side, steps)
+	stats.on_rotated(applied)
+	rotated.emit(side, applied * direction)
 	_check_deadlock()
+	return applied * direction
 
 ## Bắn Slot. Trả về false nếu bị Reject (tràn viền) hoặc không bắn được.
 func fire(side: int) -> bool:
@@ -117,12 +135,14 @@ func fire(side: int) -> bool:
 	var bonus_sec: float = _config.perfect_sec_per_block * float(result.color_blocks) if perfect else 0.0
 	state.set_progress(state.score + gained, new_streak, state.fire_turn + 1)
 	state.refill_time(bonus_sec)
+	state.refill_rotation(_config.rotation_refill_per_shot)
 	if not state.clock_running:
 		state.start_clock()
 	stats.on_fired(result, line, state.board)
 	stats.score = state.score
 	stats.best_streak = state.best_streak
 	fired.emit(side, result, line, gained)
+	_process_spawn()
 	_check_deadlock()
 	return true
 
@@ -143,6 +163,8 @@ func revive() -> bool:
 		_border_sweep()
 	state.set_progress(state.score, 0, state.fire_turn)
 	state.refill_time(0.0)
+	state.reset_rotation()
+	state.clear_spawn_preview()
 	_countdown_left = _config.revive_countdown_sec
 	return true
 
@@ -171,10 +193,9 @@ func _border_sweep() -> void:
 		core_blacks.remove_at(pick)
 	state.set_board(cells)
 
-## true nếu Slot có ít nhất một vị trí xoay bắn được.
+## true nếu Slot có ít nhất một trạng thái xoay còn tới được (theo Rotation và Lock) mà bắn được.
 func has_valid_shot(side: int) -> bool:
-	for offset in BoardSpec.BAR_SIZE:
-		var bar: PackedInt32Array = LaneRules.rotate_bar(state.slots[side], offset)
+	for bar in RotationRules.reachable(state.slots[side], state.rotation_left, _config.rotation_cost_per_step):
 		if not FireResolver.resolve(_config, state.board, side, bar).rejected:
 			return true
 	return false
@@ -186,6 +207,46 @@ func is_deadlocked() -> bool:
 		if has_valid_shot(side):
 			return false
 	return true
+
+## Cuối cú bắn được chấp nhận: spawn các ô đã báo trước (nếu tới lượt), rồi báo trước đợt kế.
+func _process_spawn() -> void:
+	var t: int = state.turns_played()
+	var stage: StageDefinition = _config.stage_for(state.fire_turn)
+	if not state.spawn_preview.is_empty():
+		if stage.spawn_every_n <= 0:
+			state.clear_spawn_preview()
+		elif SpawnRules.is_spawn_turn(stage, t):
+			_apply_spawn()
+	if state.spawn_preview.is_empty() and SpawnRules.is_preview_turn(stage, t):
+		var plan: SpawnPlan = SpawnRules.plan(_config, stage, state.board, _black_in_play(), _rng)
+		if not plan.is_empty():
+			state.set_spawn_preview(plan)
+
+## Đặt khối spawn lên board, quét đường: đường do spawn xoá được cộng thưởng và streak +1.
+func _apply_spawn() -> void:
+	var pending: SpawnPlan = state.spawn_preview
+	state.clear_spawn_preview()
+	var placed: PackedInt32Array = SpawnRules.apply(_config, state.board, pending)
+	if placed == state.board:
+		return
+	state.set_board(placed)
+	var line: LineClearResult = LineClear.scan(_config, state.board)
+	var gained: int = 0
+	if not line.cleared.is_empty():
+		var cleared_board: PackedInt32Array = state.board.duplicate()
+		for index in line.cleared:
+			cleared_board[index] = BlockCodes.EMPTY
+		state.set_board(cleared_board)
+		var new_streak: int = state.streak + 1
+		state.streak = new_streak
+		state.best_streak = maxi(state.best_streak, new_streak)
+		gained = roundi(float(line.bonus) * state.multiplier())
+		state.spawn_lines += line.lines
+		stats.spawn_lines += line.lines
+		stats.best_streak = state.best_streak
+		state.set_progress(state.score + gained, new_streak, state.fire_turn)
+		stats.score = state.score
+	spawned.emit(pending.cells, pending.codes, line, gained)
 
 func _check_deadlock() -> void:
 	if not is_over and is_deadlocked():

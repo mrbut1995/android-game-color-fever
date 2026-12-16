@@ -99,9 +99,11 @@ func bind(state: GameState, actions: GameActions) -> void:
 	_actions = actions
 	_setup_gestures()
 	_actions.rejected.connect(_on_actions_rejected)  # code-connect: model
+	_actions.rotate_denied.connect(_on_actions_rotate_denied)  # code-connect: model
 	_actions.fire_started.connect(_on_actions_fire_started)  # code-connect: model
 	_state.board_changed.connect(_refresh)  # code-connect: model
 	_state.slots_changed.connect(_refresh)  # code-connect: model
+	_state.spawn_preview_changed.connect(_refresh_ghost)  # code-connect: model
 	_refresh()
 
 ## Hình chữ nhật (toạ độ toàn cục) của Slot `side`: để màn chơi đặt hint tay đúng chỗ.
@@ -152,9 +154,18 @@ func _refresh_ghost() -> void:
 		side = -1
 	for i in BoardSpec.CELL_COUNT:
 		_cells[i].set_ghost(map.kinds[i] as GhostMap.Kind, map.colors[i])
+	_show_spawn_preview(map)
 	_sync_blocked_lanes(side, map)
 	if side >= 0:
 		_spawn_ghost_lanes(side, map)
+
+## Ô báo trước spawn: khối mờ đúng màu sẽ xuất hiện (chỉ ở ô trống chưa có Ghost Preview).
+func _show_spawn_preview(map: GhostMap) -> void:
+	var plan: SpawnPlan = _state.spawn_preview
+	for j in plan.cells.size():
+		var cell: int = plan.cells[j]
+		if _state.board[cell] == BlockCodes.EMPTY and map.kinds[cell] == GhostMap.Kind.NONE:
+			_cells[cell].set_ghost(GhostMap.Kind.LANDING, plan.codes[j])
 
 ## Khối bắn của làn bị chặn (WARN ngay ô đầu) hiện đỏ + ký hiệu cấm trên bản sao đang kéo.
 func _sync_blocked_lanes(side: int, map: GhostMap) -> void:
@@ -172,7 +183,7 @@ func _spawn_ghost_lanes(side: int, map: GhostMap) -> void:
 	for lane in BoardSpec.BAR_SIZE:
 		var code: int = _state.slots[side][lane]
 		var end_depth: int = _ghost_end_depth(side, lane, map)
-		if code == BlockCodes.EMPTY or end_depth < 0:
+		if not BlockCodes.is_shootable(code) or end_depth < 0:
 			continue
 		var start: Vector2 = _center_in(_ghost_layer, slot.cell_at(lane)) + half_cell
 		var stop: Vector2 = _center_in(_ghost_layer, _cells[LaneRules.board_index(side, lane, end_depth)]) - half_cell + inward * ghost_lane_overlap
@@ -247,8 +258,9 @@ func _on_gestures_select_toggled(side: int) -> void:
 
 func _on_gestures_rotated(side: int, steps: int) -> void:
 	GameLog.info("gesture", "rotated side=%d steps=%d" % [side, steps])
-	_actions.rotate(side, steps)
-	_slot_views[side].play_rotate(steps)
+	var applied: int = _actions.rotate(side, steps)
+	if applied != 0:
+		_slot_views[side].play_rotate(applied)
 
 func _on_gestures_aim_started(side: int) -> void:
 	GameLog.info("gesture", "aim_started side=%d" % side)
@@ -285,6 +297,11 @@ func _end_aim_view(side: int) -> void:
 	_aim_side = -1
 	_ghost_side = -1
 	_refresh_ghost()
+
+## Xoay bị cấm (hết Rotation hoặc Lock chạm mép): thanh rung nhẹ, không tốn đoạn.
+func _on_actions_rotate_denied(side: int) -> void:
+	GameLog.info("action", "rotate_denied side=%d (còn %d đoạn)" % [side, _state.rotation_left])
+	_slot_views[side].shake()
 
 func _on_actions_rejected(side: int) -> void:
 	GameLog.warn("action", "rejected side=%d" % side)
@@ -377,7 +394,7 @@ func _on_slot_empty_cells_shown() -> void:
 	park_flight_started.emit()
 	var to_layer: Transform2D = _fx_layer.get_global_transform().affine_inverse()
 	for i in BoardSpec.BAR_SIZE:
-		if _park_bar[i] == BlockCodes.EMPTY:
+		if not BlockCodes.is_shootable(_park_bar[i]):
 			continue
 		var node: ParkLaneFx = park_fx_scene.instantiate() as ParkLaneFx
 		_fx_layer.add_child(node)

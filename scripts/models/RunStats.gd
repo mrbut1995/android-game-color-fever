@@ -13,6 +13,7 @@ var lines: int = 0
 var best_lines_per_shot: int = 0
 ## Mã khối bị bóc lớp trong ván -> số lần.
 var strips: Dictionary = {}
+var spawn_lines: int = 0
 var board_cleared: bool = false
 var revived: bool = false
 var score_at_revive: int = 0

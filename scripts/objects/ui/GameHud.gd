@@ -1,12 +1,12 @@
 extends Control
 class_name GameHud
-## View: HUD màn chơi (mockup AG): điểm dạng ô chữ số, thanh đếm ngược 10 đoạn, sticker combo, chip lượt bắn, nút Pause.
+## View: HUD màn chơi (mockup AG): điểm dạng ô chữ số, thanh Rotation 10 đoạn, đồng hồ lượt dạng số đếm ngược ở góc phải trên, sticker combo, chip lượt bắn, nút Pause.
 ##
 ## Scene contract
-## Exports:  digit_scene (ScoreDigit), score_min_rate, score_catchup, urgent_segments, item_profile, enter_* + enter_progress (AnimationPlayer điều khiển)
+## Exports:  digit_scene (ScoreDigit), score_min_rate, score_catchup, urgent_segments, urgent_seconds, urgent_color, item_profile, enter_* + enter_progress (AnimationPlayer điều khiển)
 ## Emits:    pause_requested
 ## Handlers wired in scene: _on_pause_button_pressed
-## Subscribes in code (EventBus/Model): GameState.hud_changed, GameState.time_changed
+## Subscribes in code (EventBus/Model): GameState.hud_changed, GameState.time_changed, GameState.rotation_changed
 
 signal pause_requested
 
@@ -33,6 +33,8 @@ const HALF: float = 0.5
 @onready var _digits_box: HBoxContainer = %Digits
 @onready var _segments_box: HBoxContainer = %Segments
 @onready var _turn_label: Label = %TurnLabel
+@onready var _time_chip: Control = %TimeChip
+@onready var _time_label: Label = %TimeLabel
 @onready var _combo: ComboBadge = %ComboBurst
 @onready var _flash: HudFlashAnimationController = %AnimationController
 @onready var _spark: CPUParticles2D = %Spark
@@ -40,8 +42,11 @@ const HALF: float = 0.5
 ## Điểm đếm tăng dần: tốc độ tối thiểu (điểm/giây) và phần chênh còn lại được đuổi kịp mỗi giây.
 @export var score_min_rate: float = 120.0
 @export var score_catchup: float = 7.0
-## Còn từng này đoạn trở xuống thì thanh đếm ngược chuyển màu cảnh báo.
+## Còn từng này đoạn Rotation trở xuống thì thanh chuyển màu cảnh báo.
 @export var urgent_segments: int = 3
+## Còn từng này giây trở xuống thì số đồng hồ đổi màu cảnh báo.
+@export var urgent_seconds: int = 3
+@export var urgent_color: Color = Color(1.0, 0.7, 0.75, 1.0)
 
 var _state: GameState
 var _shown_score: float = 0.0
@@ -60,7 +65,7 @@ func _ready() -> void:
 	for child in _segments_box.get_children():
 		_segments.append(child as TimeSegment)
 		_segments[_segments.size() - 1].fly_right = _segments.size() % 2 == 0
-	_items = [_pause_button, _digits_box, _segments_box, _chip]
+	_items = [_pause_button, _digits_box, _segments_box, _chip, _time_chip]
 	for item in _items:
 		_item_homes.append(item.position)
 
@@ -69,8 +74,10 @@ func bind(state: GameState) -> void:
 	_held = 0
 	_state.hud_changed.connect(_refresh_stats)  # code-connect: model
 	_state.time_changed.connect(_on_state_time_changed)  # code-connect: model
+	_state.rotation_changed.connect(_on_state_rotation_changed)  # code-connect: model
 	_refresh_stats()
 	_on_state_time_changed(_state.time_ratio())
+	_on_state_rotation_changed(_state.rotation_left)
 
 ## Điểm HUD đang đuổi theo (điểm model trừ phần chip chưa bay tới).
 func _target_score() -> int:
@@ -137,11 +144,17 @@ func _resize_digits(count: int) -> void:
 		var extra: ScoreDigit = _digits.pop_back() as ScoreDigit
 		extra.queue_free()
 
-func _on_state_time_changed(ratio: float) -> void:
-	var filled: int = ceili(ratio * float(_segments.size()))
-	var urgent: bool = filled > 0 and filled <= urgent_segments
+## Đồng hồ lượt: số giây còn lại (làm tròn lên) ở góc phải trên, đổi màu khi sắp hết giờ.
+func _on_state_time_changed(_ratio: float) -> void:
+	var seconds: int = _state.seconds_left()
+	_time_label.text = str(seconds)
+	_time_chip.modulate = urgent_color if seconds <= urgent_seconds and _state.clock_running else Color.WHITE
+
+## Thanh Rotation: mỗi đoạn còn lại là một nấc xoay.
+func _on_state_rotation_changed(left: int) -> void:
+	var urgent: bool = left > 0 and left <= urgent_segments
 	for i in _segments.size():
-		_segments[i].set_filled(i < filled, urgent, urgent and i == filled - 1)
+		_segments[i].set_filled(i < left, urgent, urgent and i == left - 1)
 
 func _on_pause_button_pressed() -> void:
 	pause_requested.emit()

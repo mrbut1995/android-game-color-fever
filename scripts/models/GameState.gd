@@ -9,6 +9,10 @@ signal dock_changed
 signal hud_changed
 signal time_changed(ratio: float)
 signal time_ran_out
+## Số đoạn Rotation còn lại đổi.
+signal rotation_changed(left: int)
+## Ô báo trước spawn đổi (thêm / dọn).
+signal spawn_preview_changed
 
 var config: GameConfig
 var board: PackedInt32Array = PackedInt32Array()
@@ -20,6 +24,12 @@ var selected_slot: int = -1
 var score: int = 0
 var streak: int = 0
 var fire_turn: int = 1
+## Số đoạn Rotation còn lại (dùng chung 4 Slot).
+var rotation_left: int = 0
+## Ô báo trước spawn (hiện mờ trên board, chưa phải khối thật).
+var spawn_preview: SpawnPlan = SpawnPlan.new()
+## Số đường xoá do khối spawn tạo ra trong ván.
+var spawn_lines: int = 0
 ## Thống kê ván để hiển thị ở popup tổng kết.
 var best_streak: int = 0
 var lines_cleared: int = 0
@@ -35,6 +45,7 @@ func _init(p_config: GameConfig) -> void:
 	dock.resize(BoardSpec.BAR_SIZE)
 	for i in BoardSpec.SLOT_COUNT:
 		slots.append(PackedInt32Array())
+	rotation_left = config.rotation_max
 	refill_time(0.0)
 
 func set_board(cells: PackedInt32Array) -> void:
@@ -114,3 +125,31 @@ func advance_time(delta: float) -> void:
 	if time_left <= 0.0:
 		clock_running = false
 		time_ran_out.emit()
+
+## Trừ `amount` đoạn Rotation (không xuống dưới 0).
+func spend_rotation(amount: int) -> void:
+	rotation_left = maxi(0, rotation_left - amount)
+	rotation_changed.emit(rotation_left)
+
+## Nạp thêm `amount` đoạn Rotation (không vượt `rotation_max`).
+func refill_rotation(amount: int) -> void:
+	rotation_left = mini(config.rotation_max, rotation_left + amount)
+	rotation_changed.emit(rotation_left)
+
+func reset_rotation() -> void:
+	rotation_left = config.rotation_max
+	rotation_changed.emit(rotation_left)
+
+func set_spawn_preview(plan: SpawnPlan) -> void:
+	spawn_preview = plan
+	spawn_preview_changed.emit()
+
+func clear_spawn_preview() -> void:
+	if spawn_preview.is_empty():
+		return
+	spawn_preview = SpawnPlan.new()
+	spawn_preview_changed.emit()
+
+## Số giây còn lại (làm tròn lên) để hiển thị đồng hồ số.
+func seconds_left() -> int:
+	return ceili(time_left)

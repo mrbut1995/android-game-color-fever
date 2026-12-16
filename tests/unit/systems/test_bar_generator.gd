@@ -49,3 +49,54 @@ func test_stage_lookup_follows_fire_turn() -> void:
 	config.stages = [early, late] as Array[StageDefinition]
 	assert_eq(config.stage_for(10), early)
 	assert_eq(config.stage_for(11), late)
+
+func _lock_stage() -> StageDefinition:
+	var stage: StageDefinition = StageDefinition.new()
+	stage.k_low = 4
+	stage.k_high = 5
+	stage.k_low_weight = 50
+	stage.weight_basic = 100
+	stage.weight_mixed = 0
+	stage.weight_white = 0
+	stage.weight_black = 0
+	stage.lock_chance = 100
+	stage.lock_weight_1 = 0
+	stage.lock_weight_2 = 0
+	stage.lock_weight_3 = 100
+	return stage
+
+func test_locks_reduce_block_count_and_keep_a_colour() -> void:
+	var config: GameConfig = GameConfig.new()
+	config.stages.append(_lock_stage())
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 3
+	for i in 50:
+		var bar: PackedInt32Array = BarGenerator.generate(config, 1, 0, rng)
+		var locks: int = 0
+		var colours: int = 0
+		for code in bar:
+			if code == BlockCodes.LOCK:
+				locks += 1
+			elif BlockCodes.is_shootable(code):
+				colours += 1
+		assert_eq(locks, 3)
+		assert_true(colours >= 1 and colours <= 2, "k = min(k, 5 - locks)")
+
+func test_bar_always_has_a_colour_block() -> void:
+	var stage: StageDefinition = StageDefinition.new()
+	stage.k_low = 1
+	stage.k_high = 1
+	stage.weight_basic = 0
+	stage.weight_mixed = 0
+	stage.weight_white = 100
+	stage.weight_black = 0
+	var config: GameConfig = GameConfig.new()
+	config.stages.append(stage)
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 9
+	for i in 30:
+		var bar: PackedInt32Array = BarGenerator.generate(config, 1, 0, rng)
+		var colour: bool = false
+		for code in bar:
+			colour = colour or BlockCodes.is_basic(code) or BlockCodes.is_mixed(code)
+		assert_true(colour, "white-only bar is converted to a colour block")

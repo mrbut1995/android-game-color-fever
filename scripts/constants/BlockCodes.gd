@@ -11,9 +11,18 @@ const ORANGE: int = 5
 const GREEN: int = 6
 const WHITE: int = 7
 const BLACK: int = 8
+## Ô khoá: chỉ tồn tại trên thanh (Slot/Dock), không bao giờ nằm trên board. Trong luật bắn coi như ô trống.
+const LOCK: int = 9
 
 static func is_basic(code: int) -> bool:
 	return code == RED or code == BLUE or code == YELLOW
 
 static func is_mixed(code: int) -> bool:
 	return code == PURPLE or code == ORANGE or code == GREEN
+
+static func is_lock(code: int) -> bool:
+	return code == LOCK
+
+## Ô có khối thật để bắn (không trống, không phải Lock).
+static func is_shootable(code: int) -> bool:
+	return code != EMPTY and code != LOCK

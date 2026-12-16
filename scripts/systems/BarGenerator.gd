@@ -6,22 +6,49 @@ const BASIC_COLORS: Array[int] = [BlockCodes.RED, BlockCodes.BLUE, BlockCodes.YE
 const MIXED_COLORS: Array[int] = [BlockCodes.PURPLE, BlockCodes.ORANGE, BlockCodes.GREEN]
 
 ## `black_in_play` = số ô Đen đang có trên Board + Slot (để áp trần Đen toàn cục).
+## Thứ tự: Lock (xác suất + số lượng + vị trí) → k = min(k, 5 - L), tối thiểu 1 → bốc khối cho các làn còn lại → luôn có >= 1 khối màu.
 static func generate(config: GameConfig, fire_turn: int, black_in_play: int, rng: RandomNumberGenerator) -> PackedInt32Array:
 	var stage: StageDefinition = config.stage_for(fire_turn)
 	var bar: PackedInt32Array = PackedInt32Array()
 	bar.resize(BoardSpec.BAR_SIZE)
-	var count: int = stage.k_low if rng.randi_range(1, 100) <= stage.k_low_weight else stage.k_high
 	var lanes: Array[int] = []
 	for i in BoardSpec.BAR_SIZE:
 		lanes.append(i)
 	_shuffle(lanes, rng)
+	var locks: int = _roll_lock_count(stage, rng)
+	for i in locks:
+		bar[lanes[i]] = BlockCodes.LOCK
+	var count: int = stage.k_low if rng.randi_range(1, 100) <= stage.k_low_weight else stage.k_high
+	count = maxi(1, mini(count, BoardSpec.BAR_SIZE - locks))
 	var blacks: int = black_in_play
-	for i in mini(count, BoardSpec.BAR_SIZE):
+	for i in count:
 		var code: int = _roll_code(stage, blacks < stage.black_cap, rng)
 		if code == BlockCodes.BLACK:
 			blacks += 1
-		bar[lanes[i]] = code
+		bar[lanes[locks + i]] = code
+	_ensure_color(bar, lanes[locks], rng)
 	return bar
+
+## Số Lock của thanh: 0 nếu không trúng `lock_chance`, ngược lại 1..3 theo trọng số.
+static func _roll_lock_count(stage: StageDefinition, rng: RandomNumberGenerator) -> int:
+	if stage.lock_chance <= 0 or rng.randi_range(1, 100) > stage.lock_chance:
+		return 0
+	var total: int = stage.lock_weight_1 + stage.lock_weight_2 + stage.lock_weight_3
+	if total <= 0:
+		return 1
+	var roll: int = rng.randi_range(0, total - 1)
+	if roll < stage.lock_weight_1:
+		return 1
+	if roll < stage.lock_weight_1 + stage.lock_weight_2:
+		return 2
+	return 3
+
+## Thanh chỉ toàn Trắng/Đen thì đổi một ô thành khối cơ bản.
+static func _ensure_color(bar: PackedInt32Array, fallback_lane: int, rng: RandomNumberGenerator) -> void:
+	for code in bar:
+		if BlockCodes.is_basic(code) or BlockCodes.is_mixed(code):
+			return
+	bar[fallback_lane] = BASIC_COLORS[rng.randi_range(0, BASIC_COLORS.size() - 1)]
 
 static func _shuffle(items: Array[int], rng: RandomNumberGenerator) -> void:
 	for i in range(items.size() - 1, 0, -1):

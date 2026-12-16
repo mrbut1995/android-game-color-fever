@@ -104,6 +104,10 @@ func set_code(code: int) -> void:
 		_art.texture = palette.slot_empty if is_slot_cell else palette.board_empty
 		_show_face(false)
 		return
+	if code == BlockCodes.LOCK:
+		_art.texture = palette.slot_lock
+		_show_face(false)
+		return
 	var body: Texture2D = palette.body_texture_for(code)
 	if body == null or palette.eyes_texture_for(code) == null or palette.face_texture_for(code) == null:
 		_art.texture = palette.texture_for(code)

@@ -8,7 +8,7 @@ static func resolve(config: GameConfig, board: PackedInt32Array, side: int, bar:
 	var last: int = BoardSpec.GRID_SIZE - 1
 	for lane in BoardSpec.BAR_SIZE:
 		var a: int = bar[lane]
-		if a == BlockCodes.EMPTY:
+		if not BlockCodes.is_shootable(a):
 			continue
 		if a != BlockCodes.BLACK:
 			result.color_blocks += 1

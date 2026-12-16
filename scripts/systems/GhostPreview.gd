@@ -7,7 +7,7 @@ static func build(board: PackedInt32Array, side: int, bar: PackedInt32Array) -> 
 	var map: GhostMap = GhostMap.new()
 	for lane in BoardSpec.BAR_SIZE:
 		var a: int = bar[lane]
-		if a == BlockCodes.EMPTY:
+		if not BlockCodes.is_shootable(a):
 			continue
 		_preview_lane(map, board, side, lane, a)
 	return map
