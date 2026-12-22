@@ -8,3 +8,5 @@ tools/__pycache__/
 ai_helper/session_*/files/
 ai_helper/session_*/out/
 ai_helper/session_*/context.txt
+build/
+android/
