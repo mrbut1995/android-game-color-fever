@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/board/CrossArena.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/objects/board/block_cell.tscn" id="2_cell"]
@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/board/park_lane_fx.tscn" id="5_park"]
 
 [ext_resource type="PackedScene" path="res://scenes/objects/board/ghost_lane.tscn" id="8_lane"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/revive_debris.tscn" id="10_debris"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/revive_burst.tscn" id="11_burst"]
+[ext_resource type="PackedScene" path="res://scenes/objects/board/revive_wave.tscn" id="12_wave"]
 [ext_resource type="Resource" path="res://data/config/block_palette.tres" id="9_palette"]
 [ext_resource type="Resource" path="res://data/config/enter/enter_board_frame.tres" id="6_framep"]
 [ext_resource type="Resource" path="res://data/config/enter/enter_board_cell.tres" id="7_cellp"]
@@ -31,6 +34,9 @@ script = ExtResource("1_script")
 cell_scene = ExtResource("2_cell")
 fire_fx_scene = ExtResource("4_fx")
 park_fx_scene = ExtResource("5_park")
+revive_debris_scene = ExtResource("10_debris")
+revive_burst_scene = ExtResource("11_burst")
+revive_wave_scene = ExtResource("12_wave")
 palette = ExtResource("9_palette")
 ghost_lane_scene = ExtResource("8_lane")
 frame_profile = ExtResource("6_framep")

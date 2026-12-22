@@ -233,6 +233,29 @@ func test_revive_after_deadlock_sweeps_border() -> void:
 	assert_true(actions.state.all_slots_full(), "bars stay on the slots")
 	assert_false(actions.is_deadlocked())
 
+func test_border_sweep_reports_the_swept_blocks() -> void:
+	var actions: GameActions = _make()
+	var board: PackedInt32Array = PackedInt32Array()
+	board.resize(BoardSpec.CELL_COUNT)
+	board.fill(BlockCodes.BLUE)
+	actions.state.set_board(board)
+	for side in 3:
+		actions.state.set_slot(side, PackedInt32Array([1, 1, 1, 1, 1]))
+	actions.state.set_dock(PackedInt32Array([1, 1, 1, 1, 1]))
+	actions.park(BoardSpec.LEFT)
+	actions.border_swept.connect(_on_border_swept)
+	assert_true(actions.revive())
+	assert_eq(_swept_cells.size(), 16, "16 ô viền bị quét")
+	assert_eq(_swept_codes.size(), 16)
+	assert_eq(_swept_codes[0], BlockCodes.BLUE)
+
+var _swept_cells: PackedInt32Array = PackedInt32Array()
+var _swept_codes: PackedInt32Array = PackedInt32Array()
+
+func _on_border_swept(cells: PackedInt32Array, codes: PackedInt32Array) -> void:
+	_swept_cells = cells
+	_swept_codes = codes
+
 func test_run_stats_track_best_streak_and_lines() -> void:
 	var actions: GameActions = _make()
 	var board: PackedInt32Array = _blank_board()
@@ -342,15 +365,55 @@ func test_lock_lane_does_not_fire_or_count_as_colour() -> void:
 	assert_eq(result.color_blocks, 1)
 	assert_eq(result.board[LaneRules.board_index(BoardSpec.TOP, 0, 4)], BlockCodes.EMPTY)
 
-func test_accepted_shot_refills_one_segment() -> void:
+## Bắn một thanh [1,...] vào board có sẵn `blocks` khối cùng màu đỏ ở đầu các làn (mỗi làn bị phá một khối).
+func _destroy_shot(actions: GameActions, destroyed: int, spend: int) -> void:
+	var board: PackedInt32Array = _blank_board()
+	var bar: PackedInt32Array = PackedInt32Array([0, 0, 0, 0, 0])
+	for lane in destroyed:
+		board[LaneRules.board_index(BoardSpec.TOP, lane, 4)] = BlockCodes.RED
+		bar[lane] = BlockCodes.RED
+	actions.state.set_board(board)
+	actions.state.set_slot(BoardSpec.TOP, bar)
+	actions.state.spend_rotation(spend)
+
+func test_destroying_blocks_refills_one_segment_each() -> void:
+	var actions: GameActions = _make()
+	_destroy_shot(actions, 2, 6)
+	assert_true(actions.fire(BoardSpec.TOP))
+	assert_eq(actions.state.rotation_left, 6, "10 - 6 + 2 destroyed")
+
+func test_refill_is_capped_per_shot() -> void:
+	var actions: GameActions = _make()
+	_destroy_shot(actions, 5, 8)
+	assert_true(actions.fire(BoardSpec.TOP))
+	assert_eq(actions.state.rotation_left, 5, "10 - 8 + cap of 3")
+
+func test_landing_without_destroying_does_not_refill() -> void:
 	var actions: GameActions = _make()
 	actions.state.set_board(_blank_board())
 	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([1, 0, 0, 0, 0]))
 	actions.state.spend_rotation(4)
 	assert_true(actions.fire(BoardSpec.TOP))
-	assert_eq(actions.state.rotation_left, 7)
-	actions.state.set_slot(BoardSpec.RIGHT, PackedInt32Array([1, 0, 0, 0, 0]))
+	assert_eq(actions.state.rotation_left, 6, "no destroyed block, no refill")
+
+func test_strip_does_not_refill() -> void:
+	var actions: GameActions = _make()
+	var board: PackedInt32Array = _blank_board()
+	board[LaneRules.board_index(BoardSpec.TOP, 0, 4)] = BlockCodes.ORANGE
+	actions.state.set_board(board)
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([BlockCodes.RED, 0, 0, 0, 0]))
+	actions.state.spend_rotation(5)
+	assert_true(actions.fire(BoardSpec.TOP))
+	assert_eq(actions.state.rotation_left, 5, "peeling a layer is not destroying")
+
+func test_rotation_floor_after_an_accepted_shot() -> void:
+	var actions: GameActions = _make()
+	actions.state.set_board(_blank_board())
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([1, 0, 0, 0, 0]))
 	actions.state.spend_rotation(10)
+	assert_eq(actions.state.rotation_left, 0)
+	assert_true(actions.fire(BoardSpec.TOP))
+	assert_eq(actions.state.rotation_left, 1, "floor of one segment")
 	actions.state.refill_rotation(99)
 	assert_eq(actions.state.rotation_left, 10, "never above the max")
 

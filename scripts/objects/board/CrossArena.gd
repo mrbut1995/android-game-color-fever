@@ -4,7 +4,7 @@ class_name CrossArena
 ## Slot nằm trong cây node theo thứ tự BoardSpec.TOP, RIGHT, BOTTOM, LEFT.
 ##
 ## Scene contract
-## Exports:  cell_scene (BlockCell), fire_fx_scene (FireLaneFx), park_fx_scene (ParkLaneFx), lane_stagger_sec, park_stagger_sec, palette, ghost_lane_*, enter_* + enter_progress (AnimationPlayer điều khiển)
+## Exports:  cell_scene (BlockCell), fire_fx_scene (FireLaneFx), park_fx_scene (ParkLaneFx), revive_debris_scene (ReviveDebris), revive_burst_scene (ReviveBurst), revive_stagger_sec, revive_wave_scene (ReviveWave), revive_row_stagger_sec, lane_stagger_sec, park_stagger_sec, palette, appear_max_cells, ghost_lane_*, enter_* + enter_progress (AnimationPlayer điều khiển)
 ## Emits:    park_flight_started, park_fx_finished, fire_fx_finished
 ## Handlers wired in scene: _on_slot_empty_cells_shown
 ## Subscribes in code (EventBus/Model): GameState.board_changed, GameState.slots_changed, GameActions.rejected / fire_started, FireLaneFx.finished, GestureTracker.*
@@ -47,6 +47,18 @@ signal fire_fx_finished
 @export var cell_start_units: float = 4.0
 @export var cell_ripple_units: float = 1.1
 @export var cell_duration_units: float = 7.0
+## Số ô tối đa cùng "xuất hiện" trong một lần vẽ lại; nhiều hơn (ván mới, hồi sinh) thì không chạy animation.
+@export_range(1, 25) var appear_max_cells: int = 6
+@export_group("Revive (quét ô viền)")
+@export var revive_debris_scene: PackedScene
+@export var revive_burst_scene: PackedScene
+## Làn sáng vàng quét qua board khi hồi sinh sau hết giờ.
+@export var revive_wave_scene: PackedScene
+## Cách nhau bao lâu giữa hai hàng khi màu quay lại (theo làn sáng quét xuống).
+@export_range(0.0, 0.5, 0.01) var revive_row_stagger_sec: float = 0.24
+## Cách nhau bao lâu giữa hai khối ô viền liên tiếp bị hất văng (theo chiều kim đồng hồ).
+@export_range(0.0, 0.2, 0.005) var revive_stagger_sec: float = 0.035
+@export_group("")
 ## 0 = Board chưa hiện, 1 = đã ổn định; do AnimationPlayer điều khiển (Slot có enter_progress riêng).
 @export var enter_progress: float = 1.0:
 	set(value):
@@ -61,6 +73,8 @@ signal fire_fx_finished
 
 ## Điểm giữa của một ô theo tỉ lệ kích thước.
 const HALF: float = 0.5
+## Chỉ số ô chính giữa board 5x5.
+const CENTER_CELL: int = 12
 
 ## Tắt khi có popup hoặc game over.
 var input_enabled: bool = true
@@ -74,6 +88,8 @@ var _ghost_side: int = -1
 var _aim_side: int = -1
 var _cells: Array[BlockCell] = []
 ## Trong lúc animation bắn: View vẫn hiển thị board cũ (đã bỏ khối bị va) và Slot đang bắn để trống.
+## Board đã hiển thị ở lần vẽ lại trước (để biết ô nào vừa có khối mới); rỗng = chưa vẽ lần nào.
+var _shown_prev: PackedInt32Array = PackedInt32Array()
 var _fx_active: bool = false
 var _fx_side: int = -1
 var _fx_board: PackedInt32Array = PackedInt32Array()
@@ -93,6 +109,9 @@ func bind(state: GameState, actions: GameActions) -> void:
 	GameLog.info("arena", "bind (ván mới)")
 	GameLog.register_dump(_log_all_slots.bind("F9"))
 	_clear_fx()
+	for cell in _cells:
+		cell.gray = 0.0
+	_shown_prev = PackedInt32Array()
 	_ghost_side = -1
 	_aim_side = -1
 	_state = state
@@ -101,6 +120,10 @@ func bind(state: GameState, actions: GameActions) -> void:
 	_actions.rejected.connect(_on_actions_rejected)  # code-connect: model
 	_actions.rotate_denied.connect(_on_actions_rotate_denied)  # code-connect: model
 	_actions.fire_started.connect(_on_actions_fire_started)  # code-connect: model
+	_actions.spawned.connect(_on_actions_spawned)  # code-connect: model
+	_actions.border_swept.connect(_on_actions_border_swept)  # code-connect: model
+	_actions.game_over.connect(_on_actions_game_over)  # code-connect: model
+	_actions.revived.connect(_on_actions_revived)  # code-connect: model
 	_state.board_changed.connect(_refresh)  # code-connect: model
 	_state.slots_changed.connect(_refresh)  # code-connect: model
 	_state.spawn_preview_changed.connect(_refresh_ghost)  # code-connect: model
@@ -113,8 +136,13 @@ func slot_global_rect(side: int) -> Rect2:
 func _refresh() -> void:
 	_gestures.set_occupied(_occupied())
 	var shown: PackedInt32Array = _fx_board if _fx_active else _state.board
+	var arrived: Array[int] = _arrived_cells(shown)
 	for i in BoardSpec.CELL_COUNT:
 		_cells[i].set_code(shown[i])
+	_shown_prev = shown.duplicate()
+	if arrived.size() <= appear_max_cells:
+		for i in arrived:
+			_cells[i].play_appear(false)
 	for side in BoardSpec.SLOT_COUNT:
 		if _fx_active and side == _fx_side:
 			continue
@@ -124,6 +152,83 @@ func _refresh() -> void:
 			_slot_views[side].show_empty()
 		_slot_views[side].set_selected(side == _state.selected_slot)
 	_refresh_ghost()
+
+## Ô trống ở lần vẽ trước mà nay có khối (khối bắn đáp xuống, khối spawn). Không tính lúc đang animation bắn hay đang vào màn.
+func _arrived_cells(shown: PackedInt32Array) -> Array[int]:
+	var result: Array[int] = []
+	if _shown_prev.size() != shown.size() or _fx_active or enter_progress < 1.0:
+		return result
+	for i in shown.size():
+		if _shown_prev[i] == BlockCodes.EMPTY and shown[i] != BlockCodes.EMPTY:
+			result.append(i)
+	return result
+
+## Khối spawn rơi từ trên xuống (mockup B); ô nào đã bị quét đường xoá thì bỏ qua.
+func _on_actions_spawned(cells: PackedInt32Array, _codes: PackedInt32Array, _line: LineClearResult, _gained: int) -> void:
+	for i in cells:
+		if _state.board[i] != BlockCodes.EMPTY:
+			_cells[i].play_appear(true)
+
+## Revive quét ô viền (mockup R4): khối ô viền bị hất văng ra ngoài theo chiều kim đồng hồ, ô trong rung chấn, tâm board loé sáng.
+func _on_actions_border_swept(cells: PackedInt32Array, codes: PackedInt32Array) -> void:
+	if revive_debris_scene == null or revive_burst_scene == null:
+		return
+	var center: Vector2 = _center_in_layer(_cells[CENTER_CELL])
+	var order: Array[int] = []
+	for index in cells:
+		order.append(index)
+	order.sort_custom(func(a: int, b: int) -> bool: return _clockwise_rank(a) < _clockwise_rank(b))
+	var step: int = 0
+	for index in order:
+		var node: ReviveDebris = revive_debris_scene.instantiate() as ReviveDebris
+		_fx_layer.add_child(node)
+		var at: Vector2 = _center_in_layer(_cells[index])
+		var spin_sign: float = 1.0 if step % 2 == 0 else -1.0
+		node.setup(codes[cells.find(index)], at, _cells[index].size, at - center, spin_sign)
+		node.play(float(step) * revive_stagger_sec)
+		step += 1
+	var burst: ReviveBurst = revive_burst_scene.instantiate() as ReviveBurst
+	_fx_layer.add_child(burst)
+	burst.position = center
+	burst.play()
+	for i in BoardSpec.CELL_COUNT:
+		if _state.board[i] != BlockCodes.EMPTY:
+			_cells[i].play_quake()
+
+## Hết giờ: board xám lại như đứng hình (chờ popup Revive / Game Over).
+func _on_actions_game_over(reason: GameActions.Reason) -> void:
+	if reason != GameActions.Reason.TIME_UP:
+		return
+	for cell in _cells:
+		cell.play_gray_on()
+
+## Hồi sinh sau hết giờ (mockup V1): làn sáng vàng quét xuống, màu quay lại từng hàng theo làn sáng.
+func _on_actions_revived(reason: GameActions.Reason) -> void:
+	if reason != GameActions.Reason.TIME_UP:
+		return
+	if revive_wave_scene != null:
+		var wave: ReviveWave = revive_wave_scene.instantiate() as ReviveWave
+		_fx_layer.add_child(wave)
+		var first: Control = _cells[0]
+		var last: Control = _cells[BoardSpec.CELL_COUNT - 1]
+		var top_left: Vector2 = _center_in_layer(first) - first.size * HALF
+		var bottom_right: Vector2 = _center_in_layer(last) + last.size * HALF
+		wave.play(Rect2(top_left, bottom_right - top_left))
+	for i in BoardSpec.CELL_COUNT:
+		_cells[i].play_uncolor(float(i / BoardSpec.GRID_SIZE) * revive_row_stagger_sec)
+
+## Thứ tự đi vòng ô viền theo chiều kim đồng hồ, bắt đầu từ góc trên trái.
+func _clockwise_rank(index: int) -> int:
+	var last: int = BoardSpec.GRID_SIZE - 1
+	var row: int = index / BoardSpec.GRID_SIZE
+	var col: int = index % BoardSpec.GRID_SIZE
+	if row == 0:
+		return col
+	if col == last:
+		return last + row
+	if row == last:
+		return last * 2 + (last - col)
+	return last * 3 + (last - row)
 
 ## Tổng thời gian (đơn vị) của phần khung + ô Board.
 func _enter_span_units() -> float:

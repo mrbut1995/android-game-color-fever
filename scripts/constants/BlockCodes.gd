@@ -26,3 +26,16 @@ static func is_lock(code: int) -> bool:
 ## Ô có khối thật để bắn (không trống, không phải Lock).
 static func is_shootable(code: int) -> bool:
 	return code != EMPTY and code != LOCK
+
+## Khối trộn vẽ thành hai khối chồng: khối nằm dưới là màu cơ bản có bit thấp nhất (đỏ cho tím/cam, xanh dương cho lục).
+## Khối cơ bản/trắng/đen trả về chính nó.
+static func stack_bottom(code: int) -> int:
+	if not is_mixed(code):
+		return code
+	return code & -code
+
+## Khối nằm trên của chồng (màu còn lại của khối trộn); khối không trộn trả về chính nó.
+static func stack_top(code: int) -> int:
+	if not is_mixed(code):
+		return code
+	return code ^ stack_bottom(code)

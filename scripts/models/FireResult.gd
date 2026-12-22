@@ -8,6 +8,8 @@ var rejected: bool = false
 var hit_score: int = 0
 ## Số khối trên thanh đã hủy hoặc bóc lớp thành công (không tính khối Đen).
 var hits: int = 0
+## Số khối bị phá (DESTROY: hai khối cùng màu triệt tiêu, hoặc khối Trắng phá). Không tính bóc lớp (STRIP), bị chặn, hay khối xoá do đường.
+var destroyed: int = 0
 ## Số ô màu (1..7, không tính Đen) trên thanh.
 var color_blocks: int = 0
 ## Mô tả từng khối trên thanh (theo thứ tự làn) để dựng animation. Rỗng nếu bị Reject.

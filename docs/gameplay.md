@@ -8,7 +8,7 @@ Tài liệu liên quan: [blocks.md](blocks.md), [hints.md](hints.md), [achieveme
 
 ## Tóm tắt thay đổi so với bản trước
 
-1. **Thanh 10 đoạn màu là thanh Rotation** (không còn là thanh thời gian). Mỗi nấc xoay trừ 1 đoạn, dùng chung cho 4 Slot, **nạp một phần**: mỗi cú bắn được chấp nhận nạp lại +1 đoạn (tối đa 10).
+1. **Thanh 10 đoạn màu là thanh Rotation** (không còn là thanh thời gian). Mỗi nấc xoay trừ 1 đoạn, dùng chung cho 4 Slot, **không tự nạp theo lượt**: Rotation chỉ tăng khi bắn **phá vỡ khối** (+1 đoạn cho mỗi khối bị phá, tối đa +3 mỗi cú bắn, tối đa 10 đoạn) và luôn được đảm bảo tối thiểu 1 đoạn sau mỗi cú bắn được chấp nhận.
 2. **Đồng hồ lượt giữ nguyên luật**, chỉ đổi hiển thị thành số đếm ngược ở góc phải (giao diện do bạn làm).
 3. **Khối Trắng hiếm hơn** ở mọi giai đoạn.
 4. **Lock cell** trên thanh: không được vòng qua mép khi xoay.
@@ -79,7 +79,10 @@ Vuốt dọc theo thanh để xoay vòng: ô `i` chuyển sang ô `i + bước`,
 Luật mới:
 - **Chi phí:** mỗi nấc xoay trừ **1 đoạn** của thanh Rotation (dùng chung cho 4 Slot). Xoay thử ở Slot A rồi đổi sang Slot B vẫn tiếp tục trừ.
 - **Hết đoạn (0):** khoá xoay. Vẫn Park, chọn, bắn được.
-- **Nạp lại (nạp một phần):** mỗi cú bắn **được chấp nhận** nạp lại **+1 đoạn**, không vượt quá 10. Bắn bị từ chối thì không nạp. Ván mới và Revive bắt đầu ở mức đầy (10).
+- **Nạp lại (từ phá khối):** mỗi cú bắn **được chấp nhận** nạp **+1 đoạn cho mỗi khối bị phá (DESTROY)**, tối đa **+3 đoạn mỗi cú bắn**, không vượt quá 10. Không có nạp cố định theo lượt.
+- **Cái gì tính là "phá":** chỉ DESTROY (hai khối cùng màu triệt tiêu, hoặc khối Trắng phá). **Không tính** bóc lớp (STRIP), bị chặn (BLOCKED), và khối bị xoá do đường hàng/cột.
+- **Sàn tối thiểu:** sau mỗi cú bắn được chấp nhận, Rotation luôn **≥ 1 đoạn** (`rotation_floor_after_shot`), để người chơi không bị kẹt chỉ vì hết Rotation.
+- Bắn bị từ chối thì không nạp. Ván mới và Revive bắt đầu ở mức đầy (10).
 - **Lock không vòng qua mép:** nếu xoay làm một Lock cell đi từ ô 1 sang ô 5 (hoặc ngược lại) thì nấc xoay đó bị **cấm**. Hướng ngược lại vẫn xoay được. Các khối khác vẫn xoay vòng bình thường quanh Lock.
 - **Xoay bị cấm** (do Lock hoặc hết đoạn) **không tốn đoạn**, có phản hồi rung/lắc nhẹ.
 
@@ -99,7 +102,7 @@ Vuốt từ thanh vào phía trong bàn. Cả 5 làn của thanh bắn vào boar
 1. Xử lý va chạm từng làn (mục 5).
 2. Slot được dọn trống (Lock biến mất cùng thanh).
 3. Quét hàng/cột để xoá (mục 6).
-4. Tính điểm, cập nhật streak, nạp lại thời gian và **nạp +1 đoạn Rotation** (mục 7, 9).
+4. Tính điểm, cập nhật streak, nạp lại thời gian và **nạp Rotation theo số khối bị phá** (mục 4.2, 9.2).
 5. **(MỚI)** Xử lý board spawn (mục 8.2).
 
 **Bắn bị từ chối:** nếu khối đầu tiên của một làn bị chặn ngay ở độ sâu 0 (hàng ngoài cùng đã bị chặn), cú bắn không được áp dụng. Không có gì thay đổi, Slot chỉ được chọn lại, Rotation không nạp lại.
@@ -213,7 +216,7 @@ Thứ tự sinh một thanh:
 | 4 | 10 | 50% | 85 / 15 / 0 | 3 | 1 |
 | 5 | 10 | 60% | 70 / 25 / 5 | 3 | 1 (60%) hoặc 2 (40%) |
 
-Rotation tối đa cố định **10 đoạn** ở mọi giai đoạn (mô phỏng cho thấy mức tối đa 3, 6 hay 10 cho kết quả gần như nhau khi nạp một phần; độ khó đến từ tốc độ nạp lại chứ không phải sức chứa).
+Rotation tối đa cố định **10 đoạn** ở mọi giai đoạn. Với luật nạp từ phá khối, mức tối đa có ảnh hưởng (6 đoạn khó hơn 10 đoạn một chút trong mô phỏng), nên giữ 10 để khớp thanh 10 đoạn hiện tại.
 
 Khối Trắng chỉ còn 2-3% vì khi board tự sinh khối, Trắng là van xả cuối cùng. Không nên giảm thấp hơn 2%.
 
@@ -250,12 +253,14 @@ Từ giai đoạn 2, hệ thống tự đặt khối lên board, **báo trước
 - Sau mỗi cú bắn, thời gian được nạp lại: `min(1,35 × T, T + thưởng)`, với thưởng chủ yếu từ Perfect Bar.
 - Hết giờ là **TIME_UP**.
 - **Coyote Time:** nếu hết giờ đúng lúc người chơi đang ngắm, game cho thêm **0,4 giây** ân hạn. Hủy ngắm hoặc bị từ chối bắn trong lúc này thì ván kết thúc.
-- **Hiển thị (ĐỔI):** số giây đếm ngược ở góc phải, đập nhịp và đổi màu khi còn ≤ 3 giây.
+- **Hiển thị (ĐỔI):** số giây đếm ngược ở góc phải, đập nhịp và là vòng tròn cạn dần (`TimeDial`), chuyển đỏ và rung khi còn ≤ 3 giây.
 
 ### 9.2 Thanh Rotation (MỚI)
 - Thanh 10 đoạn màu (thay cho thanh thời gian cũ). Mỗi nấc xoay hợp lệ trừ 1 đoạn.
 - Dùng chung cho 4 Slot.
-- Nạp +1 đoạn sau mỗi cú bắn được chấp nhận, tối đa 10. Dùng nhanh sẽ cạn dần qua nhiều lượt, nên người chơi phải cân nhắc xoay nhiều hay ít.
+- Nạp **+1 đoạn cho mỗi khối bị phá** (DESTROY) trong cú bắn, tối đa +3 mỗi cú bắn và tối đa 10 đoạn. Không nạp theo lượt.
+- Sau mỗi cú bắn được chấp nhận, Rotation luôn ít nhất 1 đoạn.
+- Người bắn chính xác (phá nhiều khối) có nhiều đoạn xoay hơn. Bắn trượt hoặc chỉ bóc lớp thì không được nạp thêm.
 - Khi đoạn cuối cạn, hiệu ứng cảnh báo (tái dùng `drain` / `warn` của `TimeSegment`).
 
 ---
@@ -269,7 +274,7 @@ Từ giai đoạn 2, hệ thống tự đặt khối lên board, **báo trước
 
 **Trạng thái xoay còn tới được (MỚI):** một trạng thái xoay của thanh là tới được nếu số nấc tối thiểu để đến đó (có tính hướng cấm do Lock) **không vượt quá số đoạn Rotation còn lại**. Bắn "được" nghĩa là không bị từ chối (mục 4.3).
 
-Hệ quả: nếu Rotation về 0 và mọi thanh đều bắn bị từ chối ở trạng thái hiện tại thì ván kết thúc **ngay**, không đợi hết giờ (vì Rotation chỉ nạp lại sau khi bắn).
+Hệ quả: nếu Rotation về 0 giữa lượt và mọi thanh đều bắn bị từ chối ở trạng thái hiện tại thì ván kết thúc **ngay**, không đợi hết giờ (vì Rotation chỉ nạp lại sau khi bắn). Nhờ sàn tối thiểu 1 đoạn sau mỗi cú bắn được chấp nhận, trường hợp này chỉ xảy ra khi người chơi tự dùng hết đoạn trong lượt.
 
 Khi kết thúc, popup Game Over hiện ra với điểm và nút Play again. Điểm được ghi vào hồ sơ, bảng xếp hạng, thành tựu và (trên Android) gửi lên Google Play Games.
 
@@ -378,7 +383,10 @@ Tất cả nằm trong `GameConfig` (`data/config/game_config.tres`). Các tham 
 | Gợi ý | `hint_max_turns` | 5 |
 | | `hint_time_scale` / `hint_beginner_time_scale` | 0,3 / 0,55 |
 | **Rotation (MỚI)** | `rotation_max` / `rotation_segments` (hiển thị) | 10 / 10 |
-| | `rotation_refill_per_shot` | 1 (nạp một phần) |
+| | `rotation_refill_per_shot` | 0 (không nạp cố định theo lượt) |
+| | `rotation_refill_per_destroyed_block` | 1 |
+| | `rotation_refill_cap_per_shot` | 3 |
+| | `rotation_floor_after_shot` | 1 |
 | | `rotation_cost_per_step` | 1 |
 | **Lock (MỚI)** | `lock_chance` theo giai đoạn | 0 / 0 / 30 / 50 / 60 (%) |
 | | `lock_count_weights` | xem mục 8.1 |
@@ -394,7 +402,8 @@ Khi thay đổi luật, nhớ cập nhật tài liệu này cùng test trong `te
 
 ## 16. Các điểm cần kiểm chứng khi chơi thử
 
-- Rotation nạp +1 mỗi cú bắn: có quá chật khi Lock ở mép cần tới 4 nấc không? Nếu chật, thử nạp +2 (mô phỏng cho thấy +2 gần như không làm khó hơn nạp đầy).
+- Rotation nạp +1 mỗi khối bị phá (trần +3 mỗi cú, sàn 1 đoạn): mô phỏng cho chỉ số khó khoảng 122 (bot Smart) và 135 (bot Casual) so với luật cũ = 100. Có quá chật cho người chơi chưa quen, đặc biệt khi Lock ở mép cần tới 4 nấc không? Nếu chật, nâng sàn lên 2 (chỉ số khó giảm còn 120 / 120). Nếu quá dễ, bỏ sàn (124 / 150) nhưng sẽ có ván thua chỉ vì hết Rotation.
+- Luật "nạp +1 mỗi lượt cộng thưởng +1 khi phá ≥ 1 khối" đã được thử và bị loại: Rotation gần như không bao giờ cạn nên không còn là ràng buộc (chỉ số khó 118, bằng luật nạp đầy).
 - Số giây mỗi lượt thực tế của người chơi: nếu trung bình gần 7 giây thì đồng hồ lượt (6,8-13,5 giây) mới là thứ kết thúc ván, xem `simulation-report-v6.md` mục E.
 - Khối Trắng 2-3% có đủ làm "van xả" khi board bị spawn đầy?
 - Spawn mỗi 3 lượt ở giai đoạn 4-5 cộng với Lock và Đen có đẩy DEADLOCK lên quá sớm không?
@@ -406,7 +415,8 @@ Khi thay đổi luật, nhớ cập nhật tài liệu này cùng test trong `te
 
 Đã cài trong code:
 - **Rotation:** `GameState.rotation_left`, `GameConfig.rotation_*`, `GameActions.rotate` (trả về số nấc đã xoay, phát `rotate_denied` khi bị cấm). Thanh 10 đoạn trên HUD hiển thị Rotation, số đoạn cố định tối đa 10.
-- **Đồng hồ lượt:** số giây đếm ngược ở góc phải trên của HUD (`TimeChip`), đổi màu khi còn ≤ 3 giây.
+- **Nạp Rotation theo khối bị phá:** `FireResult.destroyed` (chỉ DESTROY, không tính STRIP, BLOCKED hay khối xoá do đường), `GameActions._rotation_refill` (+1 mỗi khối, trần +3 mỗi cú bắn), `GameState.ensure_rotation_floor` (sàn 1 đoạn sau mỗi cú bắn được chấp nhận). Tham số: `rotation_refill_per_shot` (0), `rotation_refill_per_destroyed_block` (1), `rotation_refill_cap_per_shot` (3), `rotation_floor_after_shot` (1).
+- **Đồng hồ lượt:** số giây đếm ngược ở góc phải trên của HUD (`TimeChip`), là vòng tròn cạn dần (`TimeDial`), chuyển đỏ và rung khi còn ≤ 3 giây.
 - **Lock:** `BlockCodes.LOCK = 9`, `RotationRules` (không vòng qua mép, các trạng thái tới được), `BarGenerator` sinh Lock theo `StageDefinition.lock_*`, ô Lock vẽ bằng `slot_lock.svg`.
 - **Board spawn:** `SpawnRules`, `SpawnPlan`, `GameActions._process_spawn`, tín hiệu `spawned`. Ô báo trước hiện bằng khối mờ (Ghost kiểu LANDING).
 - **Khối Trắng hiếm hơn**, `StageDefinition` và `game_config.tres` đã cập nhật theo bảng mục 8.1.

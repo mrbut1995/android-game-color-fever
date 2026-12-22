@@ -136,6 +136,13 @@ func refill_rotation(amount: int) -> void:
 	rotation_left = mini(config.rotation_max, rotation_left + amount)
 	rotation_changed.emit(rotation_left)
 
+## Đảm bảo Rotation tối thiểu `floor_value` đoạn (không vượt `rotation_max`).
+func ensure_rotation_floor(floor_value: int) -> void:
+	var target: int = mini(config.rotation_max, floor_value)
+	if rotation_left < target:
+		rotation_left = target
+		rotation_changed.emit(rotation_left)
+
 func reset_rotation() -> void:
 	rotation_left = config.rotation_max
 	rotation_changed.emit(rotation_left)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/board/BlockCell.gd" id="1_script"]
 [ext_resource type="Resource" path="res://data/config/block_palette.tres" id="2_palette"]
@@ -10,18 +10,28 @@ resource_local_to_scene = true
 shader = ExtResource("4_sway")
 shader_parameter/lean = 0.0
 shader_parameter/span = 44.0
+shader_parameter/gray = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_under"]
+resource_local_to_scene = true
+shader = ExtResource("4_sway")
+shader_parameter/lean = 0.0
+shader_parameter/span = 44.0
+shader_parameter/gray = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_face"]
 resource_local_to_scene = true
 shader = ExtResource("4_sway")
 shader_parameter/lean = 0.0
 shader_parameter/span = 44.0
+shader_parameter/gray = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eyes"]
 resource_local_to_scene = true
 shader = ExtResource("4_sway")
 shader_parameter/lean = 0.0
 shader_parameter/span = 44.0
+shader_parameter/gray = 0.0
 
 [sub_resource type="Animation" id="Animation_reset"]
 resource_name = "RESET"
@@ -109,6 +119,30 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1.0),
 "update": 0,
 "values": [0.000]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:drop")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.000),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.000]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".:appear_alpha")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.000),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [1.000]
 }
 
 [sub_resource type="Animation" id="Animation_idle"]
@@ -330,12 +364,133 @@ tracks/6/keys = {
 "values": [0.000]
 }
 
+[sub_resource type="Animation" id="Animation_drop"]
+resource_name = "drop"
+length = 0.45
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:drop")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.000, 0.158, 0.248, 0.351, 0.450),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [60.000, 0.000, 12.000, 0.000, 0.000]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:squash")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.000, 0.158, 0.248, 0.351, 0.450),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [1.150, 0.800, 1.070, 0.950, 1.000]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:appear_alpha")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.000, 0.100, 0.450),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.000, 1.000, 1.000]
+}
+
+[sub_resource type="Animation" id="Animation_land"]
+resource_name = "land"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:squash")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.000, 0.100, 0.200, 0.300),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.800, 1.070, 0.950, 1.000]
+}
+
+[sub_resource type="Animation" id="Animation_quake"]
+resource_name = "quake"
+length = 0.56
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:hop")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.14, 0.35, 0.56),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.0, 9.0, 0.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:squash")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.14, 0.35, 0.56),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [1.0, 0.95, 1.05, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_gray_on"]
+resource_name = "gray_on"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:gray")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.35),
+"transitions": PackedFloat32Array(1.0, 1.0),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_uncolor"]
+resource_name = "uncolor"
+length = 0.48
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:gray")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.48),
+"transitions": PackedFloat32Array(1.0, 1.0),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_main"]
 _data = {
 &"RESET": SubResource("Animation_reset"),
 &"idle": SubResource("Animation_idle"),
 &"happy": SubResource("Animation_happy"),
-&"scared": SubResource("Animation_scared")
+&"scared": SubResource("Animation_scared"),
+&"drop": SubResource("Animation_drop"),
+&"land": SubResource("Animation_land"),
+&"quake": SubResource("Animation_quake"),
+&"gray_on": SubResource("Animation_gray_on"),
+&"uncolor": SubResource("Animation_uncolor")
 }
 
 [node name="BlockCell" type="Control"]
@@ -347,6 +502,19 @@ offset_bottom = 44.0
 mouse_filter = 2
 script = ExtResource("1_script")
 palette = ExtResource("2_palette")
+
+[node name="Under" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_under")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
 
 [node name="Art" type="TextureRect" parent="."]
 unique_name_in_owner = true

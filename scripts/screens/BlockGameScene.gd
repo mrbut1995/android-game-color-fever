@@ -107,6 +107,8 @@ func _on_actions_game_over(reason: GameActions.Reason) -> void:
 	if _actions.can_revive():
 		var revived: bool = await PopupManager.show_revive(summary)
 		if revived and _actions.revive():
+			if reason == GameActions.Reason.TIME_UP:
+				_hud.play_revive_refill()
 			return
 	PlayerStats.record_run(SaveManager.profile, _state.score, _state.best_multiplier(), PlayerStats.now_unix())
 	_actions.stats.score = _state.score

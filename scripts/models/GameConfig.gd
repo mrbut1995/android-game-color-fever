@@ -74,7 +74,14 @@ class_name GameConfig
 @export_group("Rotation")
 ## Số đoạn thanh Rotation (cố định ở mọi giai đoạn); mỗi nấc xoay trừ `rotation_cost_per_step`.
 @export_range(1, 20) var rotation_max: int = 10
-@export_range(0, 5) var rotation_refill_per_shot: int = 1
+## Nạp cố định mỗi cú bắn được chấp nhận (0 = không nạp theo lượt).
+@export_range(0, 5) var rotation_refill_per_shot: int = 0
+## Mỗi khối bị phá (DESTROY) trong cú bắn nạp thêm bấy nhiêu đoạn.
+@export_range(0, 5) var rotation_refill_per_destroyed_block: int = 1
+## Tổng đoạn nạp từ phá khối tối đa mỗi cú bắn.
+@export_range(0, 10) var rotation_refill_cap_per_shot: int = 3
+## Sau mỗi cú bắn được chấp nhận, Rotation luôn >= mức này (tránh kẹt chỉ vì hết Rotation).
+@export_range(0, 10) var rotation_floor_after_shot: int = 1
 @export_range(1, 5) var rotation_cost_per_step: int = 1
 
 @export_group("Spawn")

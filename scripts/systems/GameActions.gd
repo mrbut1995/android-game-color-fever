@@ -14,6 +14,10 @@ signal rotated(side: int, steps: int)
 ## Xoay bị cấm (hết đoạn Rotation hoặc Lock chạm mép): View rung nhẹ, không tốn đoạn.
 signal rotate_denied(side: int)
 ## Khối spawn vừa xuất hiện trên board (`cells`/`codes` là kế hoạch báo trước; ô đã có khối bị bỏ qua). `line` là đường do spawn tạo ra.
+## Revive quét ô viền: chỉ số ô và mã khối đã bị xoá (để View vẽ khối bay ra ngoài).
+signal border_swept(cells: PackedInt32Array, codes: PackedInt32Array)
+## Hồi sinh xong; `reason` là lý do thua trước đó (để View chọn animation).
+signal revived(reason: Reason)
 signal spawned(cells: PackedInt32Array, codes: PackedInt32Array, line: LineClearResult, gained: int)
 signal game_over(reason: Reason)
 
@@ -135,7 +139,8 @@ func fire(side: int) -> bool:
 	var bonus_sec: float = _config.perfect_sec_per_block * float(result.color_blocks) if perfect else 0.0
 	state.set_progress(state.score + gained, new_streak, state.fire_turn + 1)
 	state.refill_time(bonus_sec)
-	state.refill_rotation(_config.rotation_refill_per_shot)
+	state.refill_rotation(_rotation_refill(result))
+	state.ensure_rotation_floor(_config.rotation_floor_after_shot)
 	if not state.clock_running:
 		state.start_clock()
 	stats.on_fired(result, line, state.board)
@@ -166,6 +171,7 @@ func revive() -> bool:
 	state.reset_rotation()
 	state.clear_spawn_preview()
 	_countdown_left = _config.revive_countdown_sec
+	revived.emit(last_reason)
 	return true
 
 func can_revive() -> bool:
@@ -191,7 +197,14 @@ func _border_sweep() -> void:
 		var pick: int = _rng.randi_range(0, core_blacks.size() - 1)
 		cells[core_blacks[pick]] = BlockCodes.EMPTY
 		core_blacks.remove_at(pick)
+	var swept: PackedInt32Array = PackedInt32Array()
+	var swept_codes: PackedInt32Array = PackedInt32Array()
+	for i in BoardSpec.CELL_COUNT:
+		if state.board[i] != BlockCodes.EMPTY and cells[i] == BlockCodes.EMPTY:
+			swept.append(i)
+			swept_codes.append(state.board[i])
 	state.set_board(cells)
+	border_swept.emit(swept, swept_codes)
 
 ## true nếu Slot có ít nhất một trạng thái xoay còn tới được (theo Rotation và Lock) mà bắn được.
 func has_valid_shot(side: int) -> bool:
@@ -207,6 +220,11 @@ func is_deadlocked() -> bool:
 		if has_valid_shot(side):
 			return false
 	return true
+
+## Số đoạn Rotation nạp sau một cú bắn được chấp nhận: nạp cố định + theo số khối bị phá (có trần mỗi cú).
+func _rotation_refill(result: FireResult) -> int:
+	var from_destroyed: int = mini(_config.rotation_refill_cap_per_shot, result.destroyed * _config.rotation_refill_per_destroyed_block)
+	return _config.rotation_refill_per_shot + from_destroyed
 
 ## Cuối cú bắn được chấp nhận: spawn các ô đã báo trước (nếu tới lượt), rồi báo trước đợt kế.
 func _process_spawn() -> void:

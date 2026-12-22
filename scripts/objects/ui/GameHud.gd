@@ -3,7 +3,7 @@ class_name GameHud
 ## View: HUD màn chơi (mockup AG): điểm dạng ô chữ số, thanh Rotation 10 đoạn, đồng hồ lượt dạng số đếm ngược ở góc phải trên, sticker combo, chip lượt bắn, nút Pause.
 ##
 ## Scene contract
-## Exports:  digit_scene (ScoreDigit), score_min_rate, score_catchup, urgent_segments, urgent_seconds, urgent_color, item_profile, enter_* + enter_progress (AnimationPlayer điều khiển)
+## Exports:  digit_scene (ScoreDigit), score_min_rate, score_catchup, urgent_segments, urgent_seconds, item_profile, enter_* + enter_progress (AnimationPlayer điều khiển)
 ## Emits:    pause_requested
 ## Handlers wired in scene: _on_pause_button_pressed
 ## Subscribes in code (EventBus/Model): GameState.hud_changed, GameState.time_changed, GameState.rotation_changed
@@ -33,8 +33,7 @@ const HALF: float = 0.5
 @onready var _digits_box: HBoxContainer = %Digits
 @onready var _segments_box: HBoxContainer = %Segments
 @onready var _turn_label: Label = %TurnLabel
-@onready var _time_chip: Control = %TimeChip
-@onready var _time_label: Label = %TimeLabel
+@onready var _time_chip: TimeDial = %TimeChip
 @onready var _combo: ComboBadge = %ComboBurst
 @onready var _flash: HudFlashAnimationController = %AnimationController
 @onready var _spark: CPUParticles2D = %Spark
@@ -46,7 +45,6 @@ const HALF: float = 0.5
 @export var urgent_segments: int = 3
 ## Còn từng này giây trở xuống thì số đồng hồ đổi màu cảnh báo.
 @export var urgent_seconds: int = 3
-@export var urgent_color: Color = Color(1.0, 0.7, 0.75, 1.0)
 
 var _state: GameState
 var _shown_score: float = 0.0
@@ -145,10 +143,13 @@ func _resize_digits(count: int) -> void:
 		extra.queue_free()
 
 ## Đồng hồ lượt: số giây còn lại (làm tròn lên) ở góc phải trên, đổi màu khi sắp hết giờ.
-func _on_state_time_changed(_ratio: float) -> void:
+func _on_state_time_changed(ratio: float) -> void:
 	var seconds: int = _state.seconds_left()
-	_time_label.text = str(seconds)
-	_time_chip.modulate = urgent_color if seconds <= urgent_seconds and _state.clock_running else Color.WHITE
+	_time_chip.show_time(seconds, ratio, seconds <= urgent_seconds and _state.clock_running)
+
+## Revive sau hết giờ: vòng đồng hồ nạp đầy lại kèm vòng sáng (mockup V1).
+func play_revive_refill() -> void:
+	_time_chip.play_refill()
 
 ## Thanh Rotation: mỗi đoạn còn lại là một nấc xoay.
 func _on_state_rotation_changed(left: int) -> void:

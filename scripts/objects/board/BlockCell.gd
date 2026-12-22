@@ -3,7 +3,7 @@ class_name BlockCell
 ## View: một ô vuông (ô Board, ô Border Slot hoặc ô Dock) + lớp Ghost Preview phủ lên.
 ##
 ## Scene contract
-## Exports:  palette (BlockPalette), is_slot_cell (ô Slot/Dock dùng nền trống đậm hơn), landing_alpha, shift_alpha, destroy_alpha, lean, blink, breathe, glance, hop, shake, squash (AnimationPlayer điều khiển)
+## Exports:  palette (BlockPalette), stack_offset (px khối trên nhích lên so với khối dưới ở khối trộn), is_slot_cell (ô Slot/Dock dùng nền trống đậm hơn), landing_alpha, shift_alpha, destroy_alpha, lean, blink, breathe, glance, hop, shake, squash, drop, appear_alpha, gray (AnimationPlayer điều khiển)
 ## Emits:    (none)
 ## Handlers wired in scene: _on_resized, _on_mood_timer_timeout
 ## Subscribes in code (EventBus/Model): (none)
@@ -22,6 +22,8 @@ const EYE_CENTER_Y: float = 0.427
 
 @export var palette: BlockPalette
 @export var is_slot_cell: bool = false
+## Khối trộn = hai khối chồng khít: khối trên nhích lên chừng này px so với khối dưới (tràn lên ô phía trên).
+@export_range(0.0, 24.0, 1.0) var stack_offset: float = 12.0
 @export_group("Ghost block (mockup PA)")
 ## Độ mờ của khối ma: khối sẽ đáp xuống, khối màu mới sau khi đổi màu, khối đích sắp bị phá.
 @export_range(0.0, 1.0, 0.05) var landing_alpha: float = 0.5
@@ -62,12 +64,34 @@ const EYE_CENTER_Y: float = 0.427
 	set(value):
 		glance = value
 		_apply_pose()
+## Mức xám hoá màu của khối (0 = nguyên màu, 1 = xám hẳn). Không nằm trong RESET: giữ nguyên khi animation khác chạy.
+@export_range(0.0, 1.0, 0.01) var gray: float = 0.0:
+	set(value):
+		gray = value
+		_set_gray(_under, gray)
+		_set_gray(_art, gray)
+		_set_gray(_face, gray)
+		_set_gray(_eyes, gray)
+## Độ cao (px) khối đang lơ lửng phía trên ô khi rơi vào (0 = đã nằm đúng ô).
+@export var drop: float = 0.0:
+	set(value):
+		drop = value
+		_apply_pose()
+## Độ mờ riêng của thân khối khi xuất hiện (1 = rõ); không đụng `modulate` của cả ô vì animation vào màn đang dùng.
+@export_range(0.0, 1.0, 0.01) var appear_alpha: float = 1.0:
+	set(value):
+		appear_alpha = value
+		_apply_pose()
 ## Ép dọc khi nhảy (1 = bình thường).
 @export var squash: float = 1.0:
 	set(value):
 		squash = value
 		_apply_pose()
 
+## Còn bao lâu nữa thì màu bắt đầu quay lại (giây); dùng bởi play_uncolor.
+var _uncolor_delay: float = 0.0
+
+@onready var _under: TextureRect = %Under
 @onready var _art: TextureRect = %Art
 @onready var _eye_rig: Control = %EyeRig
 @onready var _face: TextureRect = %Face
@@ -87,6 +111,8 @@ var _pending_mood: Mood = Mood.NORMAL
 var _last_warn_msec: int = -DISTORT_WARN_GAP_MSEC
 var _applied_mood: int = -1
 var _body_extra: float = 0.0
+## Độ nhích lên của khối trên khi ô đang là khối trộn (0 nếu không).
+var _stack_extra: float = 0.0
 var _ghost_extra: float = 0.0
 var _missing: bool = false
 var _pose_offset: Vector2 = Vector2.ZERO
@@ -100,6 +126,7 @@ func set_code(code: int) -> void:
 		GameLog.info("cell", "%s set_code %d -> %d" % [_tag(), _code, code])
 	_code = code
 	_missing = false
+	_set_under(code)
 	if code == BlockCodes.EMPTY:
 		_art.texture = palette.slot_empty if is_slot_cell else palette.board_empty
 		_show_face(false)
@@ -108,8 +135,10 @@ func set_code(code: int) -> void:
 		_art.texture = palette.slot_lock
 		_show_face(false)
 		return
-	var body: Texture2D = palette.body_texture_for(code)
-	if body == null or palette.eyes_texture_for(code) == null or palette.face_texture_for(code) == null:
+	var look: int = BlockCodes.stack_top(code)
+	var body: Texture2D = palette.body_texture_for(look)
+	if body == null or palette.eyes_texture_for(look) == null or palette.face_texture_for(look) == null:
+		_set_under(BlockCodes.EMPTY)
 		_art.texture = palette.texture_for(code)
 		_show_face(false)
 		return
@@ -120,6 +149,7 @@ func set_code(code: int) -> void:
 func set_missing() -> void:
 	_code = BlockCodes.EMPTY
 	_missing = true
+	_set_under(BlockCodes.EMPTY)
 	_art.texture = palette.slot_missing
 	_show_face(false)
 
@@ -221,6 +251,23 @@ func _neutral_pose() -> void:
 	breathe = 1.0
 	glance = 0.0
 	squash = 1.0
+	drop = 0.0
+	appear_alpha = 1.0
+
+## Chạy animation khối xuất hiện: `from_above` = rơi từ trên xuống (khối spawn), ngược lại chỉ bẹp khi đáp (khối bắn).
+func play_appear(from_above: bool) -> void:
+	if _code == BlockCodes.EMPTY or not _eye_rig.visible:
+		return
+	if from_above:
+		_anim.play_drop()
+	else:
+		_anim.play_land()
+
+## Rung chấn (Revive quét ô viền): ô đang có khối nảy lên rồi đáp xuống.
+func play_quake() -> void:
+	if _code == BlockCodes.EMPTY or not _eye_rig.visible:
+		return
+	_anim.play_quake()
 
 ## Khối cao hơn ô (kéo lên trên); ô trống giữ đúng kích thước ô.
 func _layout_body(has_body: bool) -> void:
@@ -239,19 +286,19 @@ func _refresh_face() -> void:
 	_eyes.visible = _mood == Mood.NORMAL
 	match _mood:
 		Mood.HAPPY:
-			_face.texture = palette.happy_face_texture_for(_code)
+			_face.texture = palette.happy_face_texture_for(BlockCodes.stack_top(_code))
 			if changed:
 				_anim.play_happy()
 		Mood.SCARED:
-			_face.texture = palette.scared_face_texture_for(_code)
+			_face.texture = palette.scared_face_texture_for(BlockCodes.stack_top(_code))
 			_anim.play_scared()
 		Mood.SAD:
-			_face.texture = palette.sad_face_texture_for(_code)
+			_face.texture = palette.sad_face_texture_for(BlockCodes.stack_top(_code))
 		Mood.DIZZY:
-			_face.texture = palette.dizzy_face_texture_for(_code)
+			_face.texture = palette.dizzy_face_texture_for(BlockCodes.stack_top(_code))
 		_:
-			_face.texture = palette.face_texture_for(_code)
-			_eyes.texture = palette.eyes_texture_for(_code)
+			_face.texture = palette.face_texture_for(BlockCodes.stack_top(_code))
+			_eyes.texture = palette.eyes_texture_for(BlockCodes.stack_top(_code))
 			_anim.play_idle(randf())
 
 func _apply_pose() -> void:
@@ -264,11 +311,17 @@ func _apply_pose() -> void:
 	if live and (not is_equal_approx(raw_y, body_y) or not is_equal_approx(hop, hop_px)):
 		_warn_distortion("squash*breathe=%.3f (squash=%.3f breathe=%.3f hop=%.2f)" % [raw_y, squash, breathe, hop])
 	var squash_scale: Vector2 = Vector2(1.0 + (1.0 - squash) * HALF, body_y) if live else Vector2.ONE
-	var offset: Vector2 = _pose_offset + (Vector2(shake, -hop_px) if live else Vector2.ZERO)
+	var offset: Vector2 = _pose_offset + (Vector2(shake, -hop_px - drop) if live else Vector2.ZERO)
 	var body_offset: Vector2 = offset + Vector2(0.0, -_body_extra)
-	_set_anchored_offsets(_art, body_offset, offset)
-	_set_anchored_offsets(_eye_rig, body_offset, offset)
+	var top_offset: Vector2 = body_offset + Vector2(0.0, -_stack_extra)
+	_set_anchored_offsets(_under, body_offset, offset)
+	_set_anchored_offsets(_art, top_offset, offset + Vector2(0.0, -_stack_extra))
+	_set_anchored_offsets(_eye_rig, top_offset, offset + Vector2(0.0, -_stack_extra))
+	_under.scale = squash_scale
+	_under.modulate.a = appear_alpha
 	_art.scale = squash_scale
+	_art.modulate.a = appear_alpha
+	_eye_rig.modulate.a = appear_alpha
 	_eye_rig.scale = squash_scale
 	_eyes.scale = Vector2(1.0, blink)
 	_eyes.position = Vector2(glance * size.x, 0.0)
@@ -310,6 +363,43 @@ func _warn_distortion(what: String) -> void:
 	GameLog.warn("méo", "%s %s | %s" % [_tag(), what, debug_snapshot()])
 	push_warning("BlockCell méo hình: %s | code=%d mood=%d anim=%s scale=%s size=%s path=%s" % [what, _code, int(_mood), _anim.debug_state(), str(scale), str(size), str(get_path())])
 
+func _set_gray(node: TextureRect, amount: float) -> void:
+	if node == null:
+		return
+	var mat: ShaderMaterial = node.material as ShaderMaterial
+	if mat != null:
+		mat.set_shader_parameter("gray", amount)
+
+## Hết giờ: khối xám dần (đứng hình).
+func play_gray_on() -> void:
+	if _code != BlockCodes.EMPTY and _eye_rig.visible:
+		_anim.play_gray_on()
+	else:
+		gray = 1.0
+
+## Hồi sinh: sau `delay` giây màu quay lại khối.
+func play_uncolor(delay: float) -> void:
+	_uncolor_delay = delay
+	if delay > 0.0:
+		set_process(true)
+	else:
+		_run_uncolor()
+
+func _ready() -> void:
+	set_process(false)
+
+func _process(delta: float) -> void:
+	_uncolor_delay -= delta
+	if _uncolor_delay <= 0.0:
+		set_process(false)
+		_run_uncolor()
+
+func _run_uncolor() -> void:
+	if _code != BlockCodes.EMPTY and _eye_rig.visible:
+		_anim.play_uncolor()
+	else:
+		gray = 0.0
+
 func _set_lean(node: TextureRect, amount: float) -> void:
 	var mat: ShaderMaterial = node.material as ShaderMaterial
 	if mat != null:
@@ -328,10 +418,11 @@ func _on_resized() -> void:
 	if _code != BlockCodes.EMPTY and size.y < custom_minimum_size.y * DISTORT_MIN:
 		_warn_distortion("ô bị ép thấp: size=%s" % str(size))
 	var bottom: Vector2 = Vector2(body_size.x * HALF, body_size.y)
+	_under.pivot_offset = bottom
 	_art.pivot_offset = bottom
 	_eye_rig.pivot_offset = bottom
 	_eyes.pivot_offset = Vector2(body_size.x * HALF, body_size.y * EYE_CENTER_Y)
-	for node in [_art, _face, _eyes]:
+	for node in [_under, _art, _face, _eyes]:
 		var mat: ShaderMaterial = (node as TextureRect).material as ShaderMaterial
 		if mat != null:
 			mat.set_shader_parameter("span", size.x)
@@ -349,3 +440,11 @@ func _show_ghost_block(color_code: int, alpha: float, kind: GhostMap.Kind) -> vo
 func set_blocked(blocked: bool) -> void:
 	_blocked.texture = palette.ghost_blocked
 	_blocked.visible = blocked
+
+## Khối trộn: bật khối dưới (màu cơ bản thứ nhất) nằm trong ô, khối trên nhích lên `stack_offset`; mã khác tắt khối dưới.
+func _set_under(code: int) -> void:
+	var mixed: bool = BlockCodes.is_mixed(code)
+	_under.visible = mixed
+	_stack_extra = stack_offset if mixed else 0.0
+	if mixed:
+		_under.texture = palette.texture_for(BlockCodes.stack_bottom(code))

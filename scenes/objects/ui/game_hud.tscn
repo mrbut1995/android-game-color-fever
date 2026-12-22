@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/objects/ui/HudFlashAnimationController.gd" id="97_flash"]
 [ext_resource type="Script" path="res://scripts/objects/ui/FitButton.gd" id="fitbutton_s"]
 [ext_resource type="Script" path="res://scripts/objects/ui/FitLabel.gd" id="fitlabel_s"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ui/time_dial.tscn" id="time_dial"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
 bg_color = Color(1, 1, 1, 1)
@@ -39,17 +40,6 @@ corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
 content_margin_left = 14.0
 content_margin_right = 14.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_time"]
-bg_color = Color(1, 1, 1, 1)
-border_width_bottom = 5
-border_color = Color(0.9490, 0.7765, 0.8588, 1)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-content_margin_left = 4.0
-content_margin_right = 4.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
@@ -306,26 +296,14 @@ theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
 theme_override_font_sizes/font_size = 20
 text = "1"
 
-[node name="TimeChip" type="PanelContainer" parent="."]
+[node name="TimeChip" parent="." instance=ExtResource("time_dial")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 296.0
-offset_top = 24.0
-offset_right = 340.0
-offset_bottom = 64.0
-pivot_offset = Vector2(22, 20)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_time")
-
-[node name="TimeLabel" type="Label" parent="TimeChip"]
-script = ExtResource("fitlabel_s")
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.2902, 0.1686, 0.3686, 1)
-theme_override_font_sizes/font_size = 20
-text = "14"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_left = 278.0
+offset_top = 14.0
+offset_right = 342.0
+offset_bottom = 78.0
+pivot_offset = Vector2(32, 32)
 
 [node name="ComboBurst" parent="." instance=ExtResource("99_combo")]
 unique_name_in_owner = true

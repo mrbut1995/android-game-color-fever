@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/debug/AutoPlayScene.gd" id="1_auto"]
+[ext_resource type="PackedScene" path="res://scenes/screens/block_game.tscn" id="2_game"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_strip"]
+bg_color = Color(0, 0, 0, 0.6)
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+
+[node name="AutoPlay" type="Node"]
+script = ExtResource("1_auto")
+game_scene = ExtResource("2_game")
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="Strip" type="PanelContainer" parent="Overlay"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 58.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_strip")
+
+[node name="InfoLabel" type="Label" parent="Overlay/Strip"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "AUTOPLAY"
+autowrap_mode = 3

@@ -34,10 +34,13 @@ static func resolve(config: GameConfig, board: PackedInt32Array, side: int, bar:
 		result.hit_score += hit_score(config, a, b, outcome)
 		if a != BlockCodes.BLACK:
 			result.hits += 1
+		if outcome == LaneRules.Outcome.DESTROY:
+			result.destroyed += 1
 	if result.rejected:
 		result.board = board.duplicate()
 		result.hit_score = 0
 		result.hits = 0
+		result.destroyed = 0
 		result.lanes.clear()
 	return result
 
