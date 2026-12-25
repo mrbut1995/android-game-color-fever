@@ -442,7 +442,7 @@ func set_blocked(blocked: bool) -> void:
 
 ## Khối trộn: bật khối dưới (màu cơ bản thứ nhất) nằm trong ô, khối trên nhích lên `stack_offset`; mã khác tắt khối dưới.
 func _set_under(code: int) -> void:
-	var mixed: bool = BlockCodes.is_mixed(code)
+	var mixed: bool = BlockCodes.is_stack(code)
 	_under.visible = mixed
 	_stack_extra = palette.stack_offset if mixed else 0.0
 	if mixed:

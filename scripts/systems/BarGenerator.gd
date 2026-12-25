@@ -1,9 +1,28 @@
 extends RefCounted
 class_name BarGenerator
-## Sinh Incoming Bar theo giai đoạn độ khó (GDD 1.3 mục 3.2, 3.5, 7.1). Chưa có White Pity Timer.
+## Sinh Incoming Bar theo giai đoạn độ khó (GDD 1.3 mục 3.2, 3.5, 7.1) với bảng màu tăng dần theo giai đoạn; khối "pha" là stack hai màu. Chưa có White Pity Timer.
 
-const BASIC_COLORS: Array[int] = [BlockCodes.RED, BlockCodes.BLUE, BlockCodes.YELLOW]
-const MIXED_COLORS: Array[int] = [BlockCodes.PURPLE, BlockCodes.ORANGE, BlockCodes.GREEN]
+## Bảng màu cơ bản của giai đoạn: `color_count` màu đầu của `BlockCodes.COLOR_ORDER`.
+static func stage_colors(stage: StageDefinition) -> Array[int]:
+	var count: int = clampi(stage.color_count, 1, BlockCodes.COLOR_ORDER.size())
+	var colors: Array[int] = []
+	for i in count:
+		colors.append(BlockCodes.COLOR_ORDER[i])
+	return colors
+
+## Khối cơ bản ngẫu nhiên trong bảng màu.
+static func random_basic(colors: Array[int], rng: RandomNumberGenerator) -> int:
+	return colors[rng.randi_range(0, colors.size() - 1)]
+
+## Stack hai màu khác nhau bất kỳ trong bảng màu (bảng chỉ có một màu thì trả về khối cơ bản).
+static func random_stack(colors: Array[int], rng: RandomNumberGenerator) -> int:
+	if colors.size() < 2:
+		return colors[0]
+	var first: int = rng.randi_range(0, colors.size() - 1)
+	var second: int = rng.randi_range(0, colors.size() - 2)
+	if second >= first:
+		second += 1
+	return BlockCodes.make_stack(colors[first], colors[second])
 
 ## `black_in_play` = số ô Đen đang có trên Board + Slot (để áp trần Đen toàn cục).
 ## Thứ tự: Lock (xác suất + số lượng + vị trí) → k = min(k, 5 - L), tối thiểu 1 → bốc khối cho các làn còn lại → luôn có >= 1 khối màu.
@@ -26,7 +45,7 @@ static func generate(config: GameConfig, fire_turn: int, black_in_play: int, rng
 		if code == BlockCodes.BLACK:
 			blacks += 1
 		bar[lanes[locks + i]] = code
-	_ensure_color(bar, lanes[locks], rng)
+	_ensure_color(bar, lanes[locks], stage, rng)
 	return bar
 
 ## Số Lock của thanh: 0 nếu không trúng `lock_chance`, ngược lại 1..3 theo trọng số.
@@ -44,11 +63,11 @@ static func _roll_lock_count(stage: StageDefinition, rng: RandomNumberGenerator)
 	return 3
 
 ## Thanh chỉ toàn Trắng/Đen thì đổi một ô thành khối cơ bản.
-static func _ensure_color(bar: PackedInt32Array, fallback_lane: int, rng: RandomNumberGenerator) -> void:
+static func _ensure_color(bar: PackedInt32Array, fallback_lane: int, stage: StageDefinition, rng: RandomNumberGenerator) -> void:
 	for code in bar:
-		if BlockCodes.is_basic(code) or BlockCodes.is_mixed(code):
+		if BlockCodes.is_color(code):
 			return
-	bar[fallback_lane] = BASIC_COLORS[rng.randi_range(0, BASIC_COLORS.size() - 1)]
+	bar[fallback_lane] = random_basic(stage_colors(stage), rng)
 
 static func _shuffle(items: Array[int], rng: RandomNumberGenerator) -> void:
 	for i in range(items.size() - 1, 0, -1):
@@ -64,10 +83,10 @@ static func _roll_code(stage: StageDefinition, allow_black: bool, rng: RandomNum
 		return BlockCodes.RED
 	var roll: int = rng.randi_range(0, total - 1)
 	if roll < stage.weight_basic:
-		return BASIC_COLORS[rng.randi_range(0, BASIC_COLORS.size() - 1)]
+		return random_basic(stage_colors(stage), rng)
 	roll -= stage.weight_basic
 	if roll < stage.weight_mixed:
-		return MIXED_COLORS[rng.randi_range(0, MIXED_COLORS.size() - 1)]
+		return random_stack(stage_colors(stage), rng)
 	roll -= stage.weight_mixed
 	if roll < stage.weight_white:
 		return BlockCodes.WHITE

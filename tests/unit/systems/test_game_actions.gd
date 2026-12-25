@@ -8,6 +8,8 @@ var _slot_during_park: bool = true
 var _parked_actions: GameActions
 var _denied_count: int = 0
 var _spawned_count: int = 0
+## Ô góc luôn có một khối vàng để các test bắn phá khối không vô tình xoá sạch board.
+const ANCHOR_CELL: int = 24
 
 func _on_rotate_denied(_side: int) -> void:
 	_denied_count += 1
@@ -96,6 +98,7 @@ func test_successful_fire_scores_with_perfect_bonus_and_streak() -> void:
 	var actions: GameActions = _make()
 	var board: PackedInt32Array = _blank_board()
 	board[11] = BlockCodes.RED
+	board[ANCHOR_CELL] = BlockCodes.YELLOW
 	actions.state.set_board(board)
 	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([0, 1, 0, 0, 0]))
 	actions.state.set_progress(0, 3, 5)
@@ -121,6 +124,7 @@ func test_line_clear_after_fire_awards_bonus() -> void:
 	var board: PackedInt32Array = _blank_board()
 	for i in 3:
 		board[i] = BlockCodes.BLUE
+	board[ANCHOR_CELL] = BlockCodes.YELLOW
 	actions.state.set_board(board)
 	actions.state.set_slot(BoardSpec.BOTTOM, PackedInt32Array([0, 0, 0, 2, 0]))
 	actions.state.start_clock()
@@ -273,6 +277,7 @@ func test_fire_started_gives_old_board_before_state_changes() -> void:
 	var actions: GameActions = _make()
 	var board: PackedInt32Array = _blank_board()
 	board[11] = BlockCodes.RED
+	board[ANCHOR_CELL] = BlockCodes.YELLOW
 	actions.state.set_board(board)
 	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([0, 1, 0, 0, 0]))
 	_fire_started_count = 0
@@ -399,7 +404,7 @@ func test_landing_without_destroying_does_not_refill() -> void:
 func test_strip_does_not_refill() -> void:
 	var actions: GameActions = _make()
 	var board: PackedInt32Array = _blank_board()
-	board[LaneRules.board_index(BoardSpec.TOP, 0, 4)] = BlockCodes.ORANGE
+	board[LaneRules.board_index(BoardSpec.TOP, 0, 4)] = BlockCodes.make_stack(BlockCodes.RED, BlockCodes.YELLOW)
 	actions.state.set_board(board)
 	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([BlockCodes.RED, 0, 0, 0, 0]))
 	actions.state.spend_rotation(5)
@@ -478,3 +483,51 @@ func test_revive_refills_rotation_and_clears_preview() -> void:
 	assert_true(actions.revive())
 	assert_eq(actions.state.rotation_left, 10)
 	assert_true(actions.state.spawn_preview.is_empty())
+
+
+func test_clearing_the_board_gives_bonus_streak_and_four_new_blocks() -> void:
+	var actions: GameActions = _make()
+	var board: PackedInt32Array = _blank_board()
+	board[11] = BlockCodes.RED
+	board[ANCHOR_CELL] = BlockCodes.BLACK
+	actions.state.set_board(board)
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([0, 1, 0, 0, 0]))
+	actions.state.set_progress(0, 0, 5)
+	actions.state.start_clock()
+	assert_true(actions.fire(BoardSpec.TOP))
+	assert_eq(actions.state.streak, 3, "1 for the hit + 2 for clearing the board")
+	assert_eq(actions.state.score, roundi(float(20 + 30 + 400) * actions.state.multiplier()))
+	var colored: int = 0
+	for code in actions.state.board:
+		if BlockCodes.is_basic(code):
+			colored += 1
+	assert_eq(colored, 4, "four fresh basic blocks")
+	assert_eq(actions.state.board[ANCHOR_CELL], BlockCodes.BLACK, "black stays")
+	assert_true(actions.stats.board_cleared)
+
+func test_board_cleared_signal_reports_the_new_blocks() -> void:
+	var actions: GameActions = _make()
+	var board: PackedInt32Array = _blank_board()
+	board[11] = BlockCodes.RED
+	actions.state.set_board(board)
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([0, 1, 0, 0, 0]))
+	actions.board_cleared.connect(_on_board_cleared)
+	_cleared_cells = PackedInt32Array()
+	assert_true(actions.fire(BoardSpec.TOP))
+	assert_eq(_cleared_cells.size(), 4)
+
+var _cleared_cells: PackedInt32Array = PackedInt32Array()
+
+func _on_board_cleared(cells: PackedInt32Array, _codes: PackedInt32Array) -> void:
+	_cleared_cells = cells
+
+func test_stack_split_places_the_shot_residual_in_front() -> void:
+	var actions: GameActions = _make()
+	var board: PackedInt32Array = _blank_board()
+	board[LaneRules.board_index(BoardSpec.TOP, 0, 3)] = BlockCodes.make_stack(BlockCodes.RED, BlockCodes.YELLOW)
+	board[ANCHOR_CELL] = BlockCodes.GREEN
+	actions.state.set_board(board)
+	actions.state.set_slot(BoardSpec.TOP, PackedInt32Array([BlockCodes.make_stack(BlockCodes.RED, BlockCodes.BLUE), 0, 0, 0, 0]))
+	assert_true(actions.fire(BoardSpec.TOP))
+	assert_eq(actions.state.board[LaneRules.board_index(BoardSpec.TOP, 0, 3)], BlockCodes.YELLOW)
+	assert_eq(actions.state.board[LaneRules.board_index(BoardSpec.TOP, 0, 2)], BlockCodes.BLUE)

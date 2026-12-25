@@ -28,6 +28,13 @@ static func _preview_lane(map: GhostMap, board: PackedInt32Array, side: int, lan
 		map.apply(hit_index, GhostMap.Kind.DESTROY, b)
 	elif outcome == LaneRules.Outcome.STRIP:
 		map.apply(hit_index, GhostMap.Kind.SHIFT, LaneRules.value_after(a, b, outcome))
+	elif outcome == LaneRules.Outcome.SPLIT:
+		if k == 0:
+			map.apply(hit_index, GhostMap.Kind.WARN, a)
+			map.overflow = true
+		else:
+			map.apply(hit_index, GhostMap.Kind.SHIFT, LaneRules.value_after(a, b, outcome))
+			map.apply(LaneRules.board_index(side, lane, k - 1), GhostMap.Kind.LANDING, LaneRules.shot_residual(a, b))
 	elif k == 0:
 		map.apply(hit_index, GhostMap.Kind.WARN, a)
 		map.overflow = true

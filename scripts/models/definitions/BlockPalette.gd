@@ -76,15 +76,18 @@ func sad_face_texture_for(code: int) -> Texture2D:
 		return null
 	return sad_face_textures[code - 1]
 
+## Màu đại diện; stack lấy màu của lớp trên.
 func color_for(code: int) -> Color:
-	if code < BlockCodes.RED or code > BlockCodes.BLACK:
+	var look: int = BlockCodes.stack_top(code)
+	if look < BlockCodes.RED or look > BlockCodes.BLACK:
 		return Color.WHITE
-	return block_colors[code - 1]
+	return block_colors[look - 1]
 
 func path_color_for(code: int) -> Color:
-	if code < BlockCodes.RED or code > BlockCodes.BLACK:
+	var look: int = BlockCodes.stack_top(code)
+	if look < BlockCodes.RED or look > BlockCodes.BLACK:
 		return Color.WHITE
-	return path_colors[code - 1]
+	return path_colors[look - 1]
 
 func ghost_texture(kind: GhostMap.Kind) -> Texture2D:
 	match kind:

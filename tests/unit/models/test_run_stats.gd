@@ -11,6 +11,7 @@ func _result(kinds: Array, targets: Array, perfect: bool) -> FireResult:
 		var fx: LaneFx = LaneFx.new()
 		fx.kind = kinds[i]
 		fx.target_code = targets[i]
+		fx.code = BlockCodes.ORANGE if kinds[i] == LaneFx.Kind.STRIP else BlockCodes.RED
 		result.lanes.append(fx)
 	return result
 
@@ -28,7 +29,7 @@ func test_on_fired_counts_strips_perfect_and_lines() -> void:
 	var run: RunStats = RunStats.new()
 	var board: PackedInt32Array = _empty_board()
 	board[0] = BlockCodes.RED
-	run.on_fired(_result([LaneFx.Kind.STRIP, LaneFx.Kind.STRIP, LaneFx.Kind.DESTROY], [BlockCodes.ORANGE, BlockCodes.ORANGE, BlockCodes.RED], true), _line(3), board)
+	run.on_fired(_result([LaneFx.Kind.STRIP, LaneFx.Kind.STRIP, LaneFx.Kind.DESTROY], [BlockCodes.make_stack(BlockCodes.ORANGE, BlockCodes.RED), BlockCodes.make_stack(BlockCodes.ORANGE, BlockCodes.RED), BlockCodes.RED], true), _line(3), board)
 	assert_eq(run.fires, 1)
 	assert_eq(run.perfect_shots, 1)
 	assert_eq(run.best_lines_per_shot, 3)

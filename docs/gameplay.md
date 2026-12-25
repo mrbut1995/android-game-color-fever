@@ -17,6 +17,10 @@ Tài liệu liên quan: [blocks.md](blocks.md), [hints.md](hints.md), [achieveme
 
 ---
 
+7. **(MỚI) Luật xếp tầng (stacking):** Cam, Tím, Lục không còn là màu pha mà là **màu cơ bản độc lập**. Khối "pha" nay là **stack hai màu bất kỳ** của bảng màu giai đoạn. Xoá hàng/cột theo **lớp màu**, và có thưởng **xoá sạch board**.
+
+---
+
 ## 1. Mục tiêu
 
 Người chơi bắn các **thanh khối** từ 4 cạnh vào **bàn 5×5** để phá khối, bóc lớp màu và xếp thành hàng/cột cùng màu. Ván kết thúc khi **hết giờ** hoặc **bí nước đi**. Mục tiêu là đạt điểm cao nhất và giữ chuỗi trúng liên tiếp (streak) để nhân điểm.
@@ -40,24 +44,25 @@ Người chơi bắn các **thanh khối** từ 4 cạnh vào **bàn 5×5** đ�
 
 ## 3. Các loại khối
 
-Mã khối nằm trong `BlockCodes` (bitmask 3 màu cơ bản).
+Mã khối nằm trong `BlockCodes`.
 
 | Mã | Khối | Loại |
 |---|---|---|
 | 0 | Trống | — |
 | 1 | Đỏ (RED) | Cơ bản |
 | 2 | Lam (BLUE) | Cơ bản |
+| 3 | Tím (PURPLE) | Cơ bản (**ĐỔI**: không còn là Đỏ + Lam) |
 | 4 | Vàng (YELLOW) | Cơ bản |
-| 3 | Tím (PURPLE) = Đỏ + Lam | Pha |
-| 5 | Cam (ORANGE) = Đỏ + Vàng | Pha |
-| 6 | Lục (GREEN) = Lam + Vàng | Pha |
+| 5 | Cam (ORANGE) | Cơ bản (**ĐỔI**) |
+| 6 | Lục (GREEN) | Cơ bản (**ĐỔI**) |
 | 7 | Trắng (WHITE) | Đặc biệt: phá được mọi thứ |
 | 8 | Đen (BLACK) | Đặc biệt: vật cản |
-| 9 | **Lock (LOCK) (MỚI)** | Chỉ tồn tại trên thanh, không bao giờ nằm trên board |
+| 9 | Lock (LOCK) | Chỉ tồn tại trên thanh, không bao giờ nằm trên board |
+| ≥ 33 | **Stack (MỚI)** | Hai màu khác nhau: `make_stack(a, b) = min \| (max << 4)`. Nibble thấp là lớp dưới, nibble cao là lớp trên |
 
-Mỗi khối pha chứa 2 màu cơ bản. Khối cơ bản chỉ **bóc** được màu mà khối pha đó đang chứa.
+Có tối đa C(6,2) = 15 stack. Stack vẽ thành hai khối khít nhau (khối trên nhô lên `stack_offset` = 12 px).
 
-**Lock cell:** không phải khối. Trong luật bắn, ô Lock được coi là **ô trống** (làn đó không bắn gì). Lock không tính vào `k`, không tính vào Perfect Bar, không tính vào `black_cap`.
+**Lock cell:** không phải khối. Trong luật bắn, ô Lock được coi là **ô trống**. Lock không tính vào `k`, Perfect Bar, `black_cap`.
 
 ---
 
@@ -111,44 +116,45 @@ Vuốt từ thanh vào phía trong bàn. Cả 5 làn của thanh bắn vào boar
 
 ## 5. Luật va chạm
 
-Mỗi làn xét khối trên thanh (`a`) với khối đầu tiên nó gặp trên board (`b`), theo `LaneRules.resolve`. Làn Lock **bỏ qua**, không xét.
+Mỗi làn xét khối trên thanh (`a`) với khối đầu tiên nó gặp trên board (`b`) ở độ sâu `k`, theo `LaneRules.resolve`. Xét theo thứ tự:
 
-| Điều kiện (xét theo thứ tự) | Kết quả |
+| Điều kiện | Kết quả |
 |---|---|
-| `a` hoặc `b` là **Trắng** | **DESTROY**: ô trên board bị phá thành trống |
-| `a` hoặc `b` là **Đen** | **BLOCKED**: bị chặn |
-| `a == b` | **DESTROY**: hai khối cùng màu triệt tiêu nhau |
-| Một khối cơ bản và một khối pha, có chung màu (`a & b != 0`) | **STRIP**: bóc lớp. Ô trên board đổi thành `a ^ b` |
-| Còn lại | **BLOCKED** |
+| `a` hoặc `b` là **Trắng** | **DESTROY** |
+| `a` hoặc `b` là **Đen** | **BLOCKED** |
+| `a == b` | **DESTROY**: cả hai biến mất |
+| Có **màu chung**: màu chung bị phá ở **cả hai phía** | Chỉ một phía còn phần dư: **STRIP**, phần dư nằm ở ô `k`. Cả hai phía còn phần dư (stack gặp stack chung đúng một màu): **SPLIT** |
+| Không có màu chung | **BLOCKED** |
 
-Vị trí khối sau va chạm (`FireResolver`):
-- **Làn trống:** khối dừng ở ô cuối cùng của làn.
-- **BLOCKED ở độ sâu k > 0:** khối dừng ngay trước vật cản, ở độ sâu k − 1.
-- **DESTROY:** ô mục tiêu thành trống, khối bắn biến mất.
-- **STRIP:** ô mục tiêu đổi sang màu còn lại.
+**SPLIT:** phần dư của `b` ở lại ô `k`, phần dư của `a` đặt vào ô `k − 1`. Nếu `k == 0` thì cả cú bắn làn đó bị từ chối (ghost preview báo cảnh báo).
 
-**(MỚI) Ô báo trước spawn** là ô trống đối với `FireResolver`. Khối bắn có thể đáp vào đó (khi đó spawn bị bỏ qua, mục 8.2).
+Vị trí khối sau va chạm (`FireResolver`): làn trống thì dừng ở ô cuối; BLOCKED ở `k > 0` dừng ở `k − 1`; DESTROY làm ô mục tiêu trống; STRIP đổi ô mục tiêu thành phần dư.
 
-### Ví dụ STRIP
+Ô báo trước spawn là ô trống đối với `FireResolver`.
+
+### Ví dụ
 | Bắn | Gặp | Kết quả |
 |---|---|---|
-| Đỏ | Cam (đỏ + vàng) | Ô thành **Vàng** |
-| Vàng | Cam | Ô thành **Đỏ** |
-| Lam | Tím (đỏ + lam) | Ô thành **Đỏ** |
-| Đỏ | Lục (lam + vàng) | **BLOCKED** (không chung màu) |
-| Cam | Cam | **DESTROY** (cùng màu) |
+| Đỏ | Stack Đỏ + Vàng | Ô thành **Vàng** (STRIP) |
+| Stack Đỏ + Lam | Lam | Phần dư **Đỏ** ở ô bị bắn (STRIP, phía bắn còn dư) |
+| Stack Đỏ + Lam | Stack Đỏ + Vàng | Ô `k` thành **Vàng**, ô `k − 1` thành **Lam** (SPLIT) |
+| Stack Đỏ + Lam | Stack Đỏ + Lam | **DESTROY** |
+| Đỏ | Lam | **BLOCKED** |
 
-> **Lưu ý:** game không có thao tác "trộn hai khối thành màu mới". Các thành tựu nhóm "Trộn màu" được tính theo số lần bóc lớp.
+> Thành tựu nhóm "Trộn màu" tính theo lớp màu đã bóc (`strips[màu]`), mỗi màu chung một lần, đếm theo từng cú bắn.
 
 ---
 
-## 6. Xoá hàng và cột (Line Clear)
+## 6. Xoá hàng và cột theo lớp màu (ĐỔI)
 
-Sau mỗi lần bắn (và **sau mỗi lần spawn, MỚI**), `LineClear.scan` quét các hàng và cột:
-- Một **dãy 4 hoặc 5 ô liền kề cùng một màu** trong nhóm Đỏ, Lam, Tím, Vàng, Cam, Lục (`RED..GREEN`) sẽ bị xoá.
-- Trắng và Đen không tạo dãy.
-- Không có phản ứng dây chuyền sau khi xoá.
-- Mỗi dãy là một "đường" và cộng thưởng riêng (mục 7).
+Sau mỗi lần bắn và mỗi lần spawn, `LineClear.scan` quét với từng màu:
+- Một **dãy ≥ 4 ô liền kề** trong hàng/cột mà **mọi ô đều chứa màu đó** (khối cơ bản màu đó hoặc stack có lớp màu đó) → **lớp màu đó bị gỡ khỏi mọi ô trong dãy** (`LineClear.apply`). Khối cơ bản thành trống, stack còn lại lớp kia.
+- Trắng và Đen **chặn** dãy.
+- Quét **một lần**, không dây chuyền.
+- Mỗi dãy là một "đường": +250 (4 ô), +400 (5 ô), nhân hệ số streak.
+
+### 6.1 Xoá sạch board (MỚI)
+Khi board không còn gì ngoài khối Đen (sau bắn hoặc sau spawn): **+400 điểm** (nhân hệ số), **streak +2**, hiện hiệu ứng ăn mừng, rồi đặt **4 khối cơ bản ngẫu nhiên** của bảng màu giai đoạn. Ưu tiên 4 ô giữa, rồi lõi 3×3, rồi ô trống bất kỳ. Khối Đen giữ nguyên.
 
 ---
 
@@ -158,16 +164,17 @@ Sau mỗi lần bắn (và **sau mỗi lần spawn, MỚI**), `LineClear.scan` q
 
 | Va chạm | Điểm |
 |---|---|
-| Hai khối cơ bản cùng màu | 20 |
-| Bóc lớp (STRIP) | 25 |
-| Hai khối pha cùng màu | 40 |
+| Hai khối cơ bản giống nhau | 20 |
+| Va chạm còn phần dư (STRIP / SPLIT) | 25 |
+| Hai stack giống nhau | 40 |
 | Trắng phá khối cơ bản | 20 |
-| Trắng phá khối pha | 30 |
+| Trắng phá stack | 30 |
 | Trắng phá Đen | 50 |
 | Trắng gặp Trắng | 20 |
 
 ### 7.2 Thưởng thêm
-- **Xoá hàng/cột:** +250 cho dãy 4 ô, +400 cho dãy 5 ô.
+- **Xoá hàng/cột (theo lớp màu):** +250 cho dãy 4 ô, +400 cho dãy 5 ô.
+- **Xoá sạch board:** +400 và streak +2 (mục 6.1).
 - **Perfect Bar:** mọi khối màu trên thanh đều phá hoặc bóc thành công (`FireResult.is_perfect()`). Thưởng **+30 điểm mỗi khối màu** và **+0,35 giây mỗi khối màu**. Lock cell không tính.
 
 ### 7.3 Streak và hệ số nhân
@@ -198,13 +205,15 @@ Thứ tự sinh một thanh:
 4. Khối Đen chỉ được sinh nếu số khối Đen đang có (trên board, Slot, Dock) còn dưới `black_cap`.
 5. Luôn đảm bảo ≥ 1 khối màu trên thanh.
 
-| Giai đoạn | Đến lượt | k (thấp / cao) | % chọn k thấp | Cơ bản | Pha | Trắng | Đen | Trần Đen |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 10 | 1 / 2 | 55 | 97 | 0 | 3 | 0 | 0 |
-| 2 | 25 | 2 / 3 | 55 | 78 | 12 | 3 | 7 | 3 |
-| 3 | 50 | 3 / 4 | 55 | 65 | 20 | 2 | 13 | 5 |
-| 4 | 80 | 4 / 5 | 70 | 58 | 24 | 2 | 16 | 7 |
-| 5 | không giới hạn | 4 / 5 | 40 | 53 | 26 | 2 | 19 | 8 |
+| Giai đoạn | Đến lượt | k (thấp / cao) | % chọn k thấp | Cơ bản | Stack | Trắng | Đen | Trần Đen | Số màu cơ bản |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 10 | 1 / 2 | 55 | 97 | 0 | 3 | 0 | 0 | 3 |
+| 2 | 25 | 2 / 3 | 55 | 78 | 12 | 3 | 7 (không dùng) | **0** | 3 |
+| 3 | 50 | 3 / 4 | 55 | 65 | 20 | 2 | 13 | **2** | 4 |
+| 4 | 80 | 4 / 5 | 70 | 58 | 24 | 2 | 16 | **4** | 5 |
+| 5 | không giới hạn | 4 / 5 | 40 | 53 | 26 | 2 | 19 | **5** | 6 |
+
+Bảng màu mở rộng theo `BlockCodes.COLOR_ORDER` = Đỏ, Lam, Vàng, Cam, Lục, Tím (`StageDefinition.color_count` màu đầu). Stack là hai màu khác nhau bất kỳ trong bảng màu giai đoạn (`BarGenerator.random_stack`).
 
 Áp lực thêm theo giai đoạn (MỚI):
 
@@ -237,12 +246,12 @@ Từ giai đoạn 2, hệ thống tự đặt khối lên board, **báo trước
 **Quy tắc chọn ô và khối:**
 - Chỉ chọn **ô trống** (không phải ô báo trước khác).
 - Không báo trước khi board đã có từ **20/25 ô** trở lên. Khi spawn mà board ≥ 20 ô thì bỏ qua lượt spawn đó.
-- Màu ngẫu nhiên, không thiên vị người chơi. Giai đoạn 2-3: chỉ khối cơ bản. Giai đoạn 4-5: 80% cơ bản, 20% pha.
+- Màu ngẫu nhiên trong bảng màu giai đoạn. Giai đoạn 2-3: chỉ khối cơ bản. Giai đoạn 4-5: 80% cơ bản, 20% stack.
 - Không spawn khối Trắng. Khối Đen: chỉ ở giai đoạn 5, 10%, và phải còn dưới `black_cap`.
 - Ô báo trước vẫn là ô trống đối với `FireResolver`. Bắn đáp vào đó là cách người chơi **chủ động chặn spawn**.
 - Nếu một ô báo trước bị phá/lấp trước lượt spawn thì chọn lại không cần thiết: ô đó chỉ bị bỏ qua.
 
-**Ván mới:** `GameStateFactory.new_run`: board đặt sẵn một cụm **2×2 ở giữa** (các ô 6, 7, 11, 12), mỗi ô là một màu cơ bản ngẫu nhiên. Các Slot trống, Dock có sẵn thanh đầu tiên, đồng hồ chưa chạy, Rotation đầy, chưa có ô báo trước.
+**Ván mới:** `GameStateFactory.new_run`: board đặt sẵn một cụm **2×2 ở giữa** (các ô 6, 7, 11, 12), mỗi ô là một màu cơ bản ngẫu nhiên trong bảng màu giai đoạn 1 (3 màu). Các Slot trống, Dock có sẵn thanh đầu tiên, đồng hồ chưa chạy, Rotation đầy, chưa có ô báo trước.
 
 ---
 
@@ -371,6 +380,8 @@ Tất cả nằm trong `GameConfig` (`data/config/game_config.tres`). Các tham 
 | | `aim_coyote_sec` | 0,4 s |
 | Điểm | thưởng đường 4 / 5 ô | 250 / 400 |
 | | `line_clear_min` | 4 |
+| **Xoá sạch board (MỚI)** | `board_clear_bonus` / `board_clear_streak` / `board_clear_count` | 400 / 2 / 4 |
+| **Màu (MỚI)** | `StageDefinition.color_count` | 3 / 3 / 4 / 5 / 6 |
 | | `score_perfect_per_block` | 30 |
 | Streak | `streak_step` / `streak_cap` | 0,15 / 10 |
 | Revive | `revive_max_per_run` | 1 |

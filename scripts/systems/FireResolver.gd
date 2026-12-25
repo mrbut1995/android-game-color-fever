@@ -28,6 +28,20 @@ static func resolve(config: GameConfig, board: PackedInt32Array, side: int, bar:
 				result.lanes.append(_lane_fx(lane, a, LaneFx.Kind.BLOCKED, k - 1, k, b, b))
 			continue
 		var after: int = LaneRules.value_after(a, b, outcome)
+		if outcome == LaneRules.Outcome.SPLIT:
+			## Cả hai bên còn phần dư: phần dư của `b` ở lại ô `k`, phần dư của `a` đứng ngay phía trước (ô k - 1). Ở hàng ngoài cùng thì cú bắn bị từ chối.
+			if k == 0:
+				result.rejected = true
+				continue
+			var residual: int = LaneRules.shot_residual(a, b)
+			result.board[LaneRules.board_index(side, lane, k - 1)] = residual
+			var split_fx: LaneFx = _lane_fx(lane, a, LaneFx.Kind.STRIP, k, k, b, after)
+			split_fx.residual_code = residual
+			result.lanes.append(split_fx)
+			result.board[hit_index] = after
+			result.hit_score += hit_score(config, a, b, outcome)
+			result.hits += 1
+			continue
 		result.board[hit_index] = after
 		var fx_kind: LaneFx.Kind = LaneFx.Kind.DESTROY if outcome == LaneRules.Outcome.DESTROY else LaneFx.Kind.STRIP
 		result.lanes.append(_lane_fx(lane, a, fx_kind, k, k, b, after))
@@ -59,9 +73,9 @@ static func _lane_fx(lane: int, code: int, kind: LaneFx.Kind, stop_depth: int, t
 static func hit_score(config: GameConfig, a: int, b: int, outcome: LaneRules.Outcome) -> int:
 	if a == BlockCodes.WHITE or b == BlockCodes.WHITE:
 		return _white_score(config, b if a == BlockCodes.WHITE else a)
-	if outcome == LaneRules.Outcome.STRIP:
+	if outcome == LaneRules.Outcome.STRIP or outcome == LaneRules.Outcome.SPLIT:
 		return config.score_strip_layer
-	if BlockCodes.is_mixed(a):
+	if BlockCodes.is_stack(a):
 		return config.score_mixed_match
 	return config.score_basic_match
 
@@ -70,6 +84,6 @@ static func _white_score(config: GameConfig, other: int) -> int:
 		return config.score_white_vs_black
 	if other == BlockCodes.WHITE:
 		return config.score_white_vs_white
-	if BlockCodes.is_mixed(other):
+	if BlockCodes.is_stack(other):
 		return config.score_white_vs_mixed
 	return config.score_white_vs_basic

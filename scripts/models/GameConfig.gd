@@ -31,8 +31,16 @@ class_name GameConfig
 @export var score_line4: int = 250
 @export var score_line5: int = 400
 @export var score_perfect_per_block: int = 30
-## Số ô cùng màu liên tiếp tối thiểu để nổ hàng.
+## Số ô liền kề cùng chứa một màu tối thiểu để xoá lớp màu đó (theo hàng/cột).
 @export_range(3, 5) var line_clear_min: int = 4
+
+@export_group("Board clear")
+## Thưởng khi xoá sạch board (chỉ còn khối Đen), cộng vào điểm của lượt trước khi nhân hệ số.
+@export var board_clear_bonus: int = 400
+## Streak cộng thêm khi xoá sạch board.
+@export_range(0, 10) var board_clear_streak: int = 2
+## Số khối cơ bản mới đặt lên board sau khi xoá sạch.
+@export_range(1, 8) var board_clear_count: int = 4
 
 @export_group("Revive")
 ## Số lần Revive tối đa mỗi ván.

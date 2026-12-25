@@ -65,7 +65,7 @@ func test_same_color_marks_destroy_with_target_color() -> void:
 
 func test_strip_marks_shift_with_resulting_color() -> void:
 	var board: PackedInt32Array = _empty_board()
-	board[CENTER] = BlockCodes.PURPLE
+	board[CENTER] = BlockCodes.make_stack(BlockCodes.RED, BlockCodes.BLUE)
 	var map: GhostMap = GhostPreview.build(board, BoardSpec.TOP, _bar_lane2(BlockCodes.RED))
 	assert_eq(map.kinds[CENTER], GhostMap.Kind.SHIFT)
 	assert_eq(map.colors[CENTER], BlockCodes.BLUE)
@@ -98,3 +98,19 @@ func test_ghost_map_keeps_higher_priority_layer() -> void:
 	map.apply(5, GhostMap.Kind.LANDING, BlockCodes.YELLOW)
 	assert_eq(map.kinds[5], GhostMap.Kind.WARN)
 	assert_eq(map.colors[5], BlockCodes.BLUE)
+
+func test_split_marks_the_remainder_and_the_landing_in_front() -> void:
+	var board: PackedInt32Array = _empty_board()
+	board[CENTER] = BlockCodes.make_stack(BlockCodes.RED, BlockCodes.YELLOW)
+	var map: GhostMap = GhostPreview.build(board, BoardSpec.TOP, _bar_lane2(BlockCodes.make_stack(BlockCodes.RED, BlockCodes.BLUE)))
+	assert_eq(map.kinds[CENTER], GhostMap.Kind.SHIFT)
+	assert_eq(map.colors[CENTER], BlockCodes.YELLOW)
+	assert_eq(map.kinds[CENTER - BoardSpec.GRID_SIZE], GhostMap.Kind.LANDING)
+	assert_eq(map.colors[CENTER - BoardSpec.GRID_SIZE], BlockCodes.BLUE)
+
+func test_split_at_the_outer_row_is_overflow() -> void:
+	var board: PackedInt32Array = _empty_board()
+	board[2] = BlockCodes.make_stack(BlockCodes.RED, BlockCodes.YELLOW)
+	var map: GhostMap = GhostPreview.build(board, BoardSpec.TOP, _bar_lane2(BlockCodes.make_stack(BlockCodes.RED, BlockCodes.BLUE)))
+	assert_eq(map.kinds[2], GhostMap.Kind.WARN)
+	assert_true(map.overflow)

@@ -98,5 +98,22 @@ func test_bar_always_has_a_colour_block() -> void:
 		var bar: PackedInt32Array = BarGenerator.generate(config, 1, 0, rng)
 		var colour: bool = false
 		for code in bar:
-			colour = colour or BlockCodes.is_basic(code) or BlockCodes.is_mixed(code)
+			colour = colour or BlockCodes.is_color(code)
 		assert_true(colour, "white-only bar is converted to a colour block")
+
+func test_stage_colors_grow_with_color_count() -> void:
+	var stage: StageDefinition = StageDefinition.new()
+	stage.color_count = 3
+	assert_eq(BarGenerator.stage_colors(stage), [BlockCodes.RED, BlockCodes.BLUE, BlockCodes.YELLOW])
+	stage.color_count = 6
+	assert_eq(BarGenerator.stage_colors(stage).size(), 6)
+
+func test_random_stack_has_two_different_colors_from_the_palette() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 5
+	var colors: Array[int] = [BlockCodes.RED, BlockCodes.BLUE, BlockCodes.YELLOW]
+	for i in 30:
+		var stack: int = BarGenerator.random_stack(colors, rng)
+		assert_true(BlockCodes.is_stack(stack))
+		for color in BlockCodes.colors_of(stack):
+			assert_true(colors.has(color))

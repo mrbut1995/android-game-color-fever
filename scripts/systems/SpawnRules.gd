@@ -61,5 +61,5 @@ static func _roll_code(stage: StageDefinition, allow_black: bool, rng: RandomNum
 	if allow_black and stage.spawn_black_chance > 0 and rng.randi_range(1, 100) <= stage.spawn_black_chance:
 		return BlockCodes.BLACK
 	if stage.spawn_mixed_chance > 0 and rng.randi_range(1, 100) <= stage.spawn_mixed_chance:
-		return BarGenerator.MIXED_COLORS[rng.randi_range(0, BarGenerator.MIXED_COLORS.size() - 1)]
-	return BarGenerator.BASIC_COLORS[rng.randi_range(0, BarGenerator.BASIC_COLORS.size() - 1)]
+		return BarGenerator.random_stack(BarGenerator.stage_colors(stage), rng)
+	return BarGenerator.random_basic(BarGenerator.stage_colors(stage), rng)

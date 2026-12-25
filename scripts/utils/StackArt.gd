@@ -6,7 +6,7 @@ class_name StackArt
 ## Hiện khối `code`: khối trộn dùng cả hai lớp, mã khác chỉ dùng `bottom` và ẩn `top`.
 static func show_code(bottom: TextureRect, top: TextureRect, palette: BlockPalette, code: int) -> void:
 	bottom.texture = palette.texture_for(BlockCodes.stack_bottom(code))
-	var mixed: bool = BlockCodes.is_mixed(code)
+	var mixed: bool = BlockCodes.is_stack(code)
 	top.visible = mixed
 	if mixed:
 		top.texture = palette.texture_for(BlockCodes.stack_top(code))

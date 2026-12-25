@@ -193,11 +193,11 @@ func _setup_art(fx: LaneFx) -> void:
 ## Bóc một tầng khỏi khối trộn: `_target` là tầng bị bóc (nổ ra), `_result` là tầng còn lại (hạ xuống/ở nguyên chỗ).
 func _setup_strip_art(fx: LaneFx) -> void:
 	_target_top.visible = false
-	if not BlockCodes.is_mixed(fx.target_code):
-		## Khối bắn là khối trộn, đích là khối cơ bản: cả khối đích nổ ra, khối còn lại hiện tại ô (không hạ xuống).
+	if not BlockCodes.is_stack(fx.target_code):
+		## Đích là khối một màu: cả khối nổ ra, phần dư (của khối bắn) hiện tại ô, không hạ xuống.
 		_target.texture = palette.texture_for(fx.target_code)
 		return
-	var popped: int = fx.target_code ^ fx.result_code
+	var popped: int = _popped_color(fx)
 	var popped_is_top: bool = popped == BlockCodes.stack_top(fx.target_code)
 	_target.texture = palette.texture_for(popped)
 	if popped_is_top:
@@ -205,6 +205,11 @@ func _setup_strip_art(fx: LaneFx) -> void:
 		_target.z_index = 1
 	else:
 		_result_lift_px = palette.stack_offset
+
+## Màu bị phá ở va chạm bóc tầng: màu chung đầu tiên của khối bắn và khối bị bắn.
+func _popped_color(fx: LaneFx) -> int:
+	var shared: Array[int] = BlockCodes.shared_colors(fx.code, fx.target_code)
+	return shared[0] if not shared.is_empty() else BlockCodes.stack_top(fx.code)
 
 func _setup_static_nodes(fx: LaneFx) -> void:
 	_flier.size = _cell_size
@@ -220,7 +225,7 @@ func _setup_static_nodes(fx: LaneFx) -> void:
 	_flash.pivot_offset = _flash.size * HALF
 	_flash.position = _impact - _flash.size * HALF
 	_result_base = _target_pos - _cell_size * HALF - _body_lift()
-	var ring_color: Color = _effect_color(fx.code)
+	var ring_color: Color = _effect_color(_popped_color(fx) if fx.kind == LaneFx.Kind.STRIP else fx.code)
 	_ring.modulate = Color(ring_color.r, ring_color.g, ring_color.b, _ring.modulate.a)
 
 func _setup_particles(fx: LaneFx) -> void:
@@ -277,7 +282,7 @@ func _body_size() -> Vector2:
 
 ## Hạt nổ của khối trộn bị bóc xen kẽ màu tầng bị bóc, màu tầng còn lại và màu tầng bị bóc nhạt hơn.
 func _chip_color(fx: LaneFx, index: int) -> Color:
-	var popped: Color = _effect_color(fx.code)
+	var popped: Color = _effect_color(_popped_color(fx))
 	match index % CHIP_COLOR_COUNT:
 		1:
 			return _effect_color(fx.result_code)

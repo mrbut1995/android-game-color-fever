@@ -37,7 +37,7 @@ static func new_run(config: GameConfig, rng: RandomNumberGenerator) -> GameState
 	var cells: PackedInt32Array = PackedInt32Array()
 	cells.resize(BoardSpec.CELL_COUNT)
 	for index in NEW_RUN_CENTER:
-		cells[index] = BarGenerator.BASIC_COLORS[rng.randi_range(0, BarGenerator.BASIC_COLORS.size() - 1)]
+		cells[index] = BarGenerator.random_basic(BarGenerator.stage_colors(config.stage_for(0)), rng)
 	state.set_board(cells)
 	state.set_dock(BarGenerator.generate(config, 1, 0, rng))
 	state.refill_time(0.0)

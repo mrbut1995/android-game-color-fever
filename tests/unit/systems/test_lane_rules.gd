@@ -5,26 +5,40 @@ func test_resolve_white_destroys_anything() -> void:
 	assert_eq(LaneRules.resolve(BlockCodes.RED, BlockCodes.WHITE), LaneRules.Outcome.DESTROY)
 	assert_eq(LaneRules.resolve(BlockCodes.WHITE, BlockCodes.WHITE), LaneRules.Outcome.DESTROY)
 
+const RB: int = (BlockCodes.RED) | (BlockCodes.BLUE << BlockCodes.STACK_SHIFT)
+
+func _stack(first: int, second: int) -> int:
+	return BlockCodes.make_stack(first, second)
+
 func test_resolve_black_blocks_colors() -> void:
 	assert_eq(LaneRules.resolve(BlockCodes.RED, BlockCodes.BLACK), LaneRules.Outcome.BLOCKED)
-	assert_eq(LaneRules.resolve(BlockCodes.BLACK, BlockCodes.PURPLE), LaneRules.Outcome.BLOCKED)
+	assert_eq(LaneRules.resolve(BlockCodes.BLACK, _stack(BlockCodes.RED, BlockCodes.BLUE)), LaneRules.Outcome.BLOCKED)
 
-func test_resolve_same_color_destroys() -> void:
+func test_resolve_identical_blocks_destroy() -> void:
 	assert_eq(LaneRules.resolve(BlockCodes.BLUE, BlockCodes.BLUE), LaneRules.Outcome.DESTROY)
 	assert_eq(LaneRules.resolve(BlockCodes.ORANGE, BlockCodes.ORANGE), LaneRules.Outcome.DESTROY)
+	assert_eq(LaneRules.resolve(_stack(BlockCodes.RED, BlockCodes.YELLOW), _stack(BlockCodes.YELLOW, BlockCodes.RED)), LaneRules.Outcome.DESTROY)
 
-func test_resolve_basic_vs_mixed_strips_only_when_component() -> void:
-	assert_eq(LaneRules.resolve(BlockCodes.RED, BlockCodes.PURPLE), LaneRules.Outcome.STRIP)
-	assert_eq(LaneRules.resolve(BlockCodes.PURPLE, BlockCodes.BLUE), LaneRules.Outcome.STRIP)
-	assert_eq(LaneRules.resolve(BlockCodes.YELLOW, BlockCodes.PURPLE), LaneRules.Outcome.BLOCKED)
+func test_resolve_basic_against_stack_strips_when_it_is_a_layer() -> void:
+	assert_eq(LaneRules.resolve(BlockCodes.RED, RB), LaneRules.Outcome.STRIP)
+	assert_eq(LaneRules.resolve(RB, BlockCodes.BLUE), LaneRules.Outcome.STRIP)
+	assert_eq(LaneRules.resolve(BlockCodes.YELLOW, RB), LaneRules.Outcome.BLOCKED)
+
+func test_resolve_stacks_sharing_one_color_split() -> void:
+	var red_blue: int = _stack(BlockCodes.RED, BlockCodes.BLUE)
+	var red_yellow: int = _stack(BlockCodes.RED, BlockCodes.YELLOW)
+	assert_eq(LaneRules.resolve(red_blue, red_yellow), LaneRules.Outcome.SPLIT)
+	assert_eq(LaneRules.shot_residual(red_blue, red_yellow), BlockCodes.BLUE)
+	assert_eq(LaneRules.target_residual(red_blue, red_yellow), BlockCodes.YELLOW)
+	assert_eq(LaneRules.value_after(red_blue, red_yellow, LaneRules.Outcome.SPLIT), BlockCodes.YELLOW)
 
 func test_resolve_other_pairs_block() -> void:
 	assert_eq(LaneRules.resolve(BlockCodes.RED, BlockCodes.BLUE), LaneRules.Outcome.BLOCKED)
-	assert_eq(LaneRules.resolve(BlockCodes.PURPLE, BlockCodes.ORANGE), LaneRules.Outcome.BLOCKED)
+	assert_eq(LaneRules.resolve(RB, _stack(BlockCodes.YELLOW, BlockCodes.ORANGE)), LaneRules.Outcome.BLOCKED)
 
 func test_value_after_strip_destroy_blocked() -> void:
-	assert_eq(LaneRules.value_after(BlockCodes.RED, BlockCodes.PURPLE, LaneRules.Outcome.STRIP), BlockCodes.BLUE)
-	assert_eq(LaneRules.value_after(BlockCodes.ORANGE, BlockCodes.YELLOW, LaneRules.Outcome.STRIP), BlockCodes.RED)
+	assert_eq(LaneRules.value_after(BlockCodes.RED, RB, LaneRules.Outcome.STRIP), BlockCodes.BLUE)
+	assert_eq(LaneRules.value_after(_stack(BlockCodes.RED, BlockCodes.YELLOW), BlockCodes.YELLOW, LaneRules.Outcome.STRIP), BlockCodes.RED, "the shot keeps its remainder in the vacated cell")
 	assert_eq(LaneRules.value_after(BlockCodes.RED, BlockCodes.RED, LaneRules.Outcome.DESTROY), BlockCodes.EMPTY)
 	assert_eq(LaneRules.value_after(BlockCodes.RED, BlockCodes.BLUE, LaneRules.Outcome.BLOCKED), BlockCodes.BLUE)
 

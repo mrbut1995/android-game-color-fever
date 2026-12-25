@@ -13,6 +13,8 @@ class_name StageDefinition
 @export var weight_mixed: int = 0
 @export var weight_white: int = 6
 @export var weight_black: int = 0
+## Số màu cơ bản dùng ở giai đoạn này (3..6), lấy theo thứ tự `BlockCodes.COLOR_ORDER`. Stack là hai màu khác nhau bất kỳ trong bảng màu này.
+@export_range(3, 6) var color_count: int = 3
 ## Tổng số ô Đen tối đa trên Board + Slot + Dock.
 @export var black_cap: int = 0
 

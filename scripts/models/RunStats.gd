@@ -11,7 +11,7 @@ var rotates: int = 0
 var perfect_shots: int = 0
 var lines: int = 0
 var best_lines_per_shot: int = 0
-## Mã khối bị bóc lớp trong ván -> số lần.
+## Mã màu bị bóc lớp trong ván -> số lần (màu chung của khối bắn và khối bị bắn).
 var strips: Dictionary = {}
 var spawn_lines: int = 0
 var board_cleared: bool = false
@@ -34,7 +34,8 @@ func on_fired(result: FireResult, line: LineClearResult, board_after: PackedInt3
 	best_lines_per_shot = maxi(best_lines_per_shot, line.lines)
 	for fx in result.lanes:
 		if fx.kind == LaneFx.Kind.STRIP:
-			strips[fx.target_code] = int(strips.get(fx.target_code, 0)) + 1
+			for color in BlockCodes.shared_colors(fx.code, fx.target_code):
+				strips[color] = int(strips.get(color, 0)) + 1
 	board_cleared = board_cleared or _is_empty(board_after)
 
 func on_revived(current_score: int) -> void:

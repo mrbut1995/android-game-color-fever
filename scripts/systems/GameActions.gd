@@ -19,6 +19,8 @@ signal border_swept(cells: PackedInt32Array, codes: PackedInt32Array)
 ## Hồi sinh xong; `reason` là lý do thua trước đó (để View chọn animation).
 signal revived(reason: Reason)
 signal spawned(cells: PackedInt32Array, codes: PackedInt32Array, line: LineClearResult, gained: int)
+## Board vừa được xoá sạch (chỉ còn Đen): `cells`/`codes` là 4 khối mới đặt lên board.
+signal board_cleared(cells: PackedInt32Array, codes: PackedInt32Array)
 signal game_over(reason: Reason)
 
 enum Reason { TIME_UP, DEADLOCK }
@@ -122,16 +124,17 @@ func fire(side: int) -> bool:
 	state.clear_slot(side)
 	var line: LineClearResult = LineClear.scan(_config, state.board)
 	if not line.cleared.is_empty():
-		var cleared_board: PackedInt32Array = state.board.duplicate()
-		for index in line.cleared:
-			cleared_board[index] = BlockCodes.EMPTY
-		state.set_board(cleared_board)
+		state.set_board(LineClear.apply(state.board, line))
 	var perfect: bool = result.is_perfect()
 	var base: int = result.hit_score + line.bonus
 	if perfect:
 		base += _config.score_perfect_per_block * result.color_blocks
 	var scored: bool = result.hits > 0 or line.lines > 0
 	var new_streak: int = state.streak + 1 if scored else 0
+	var swept_clean: bool = BoardClear.is_clear(state.board)
+	if swept_clean:
+		base += _config.board_clear_bonus
+		new_streak += _config.board_clear_streak
 	state.streak = new_streak
 	state.best_streak = maxi(state.best_streak, new_streak)
 	state.lines_cleared += line.lines
@@ -144,6 +147,8 @@ func fire(side: int) -> bool:
 	if not state.clock_running:
 		state.start_clock()
 	stats.on_fired(result, line, state.board)
+	if swept_clean:
+		_refill_cleared_board()
 	stats.score = state.score
 	stats.best_streak = state.best_streak
 	fired.emit(side, result, line, gained)
@@ -251,20 +256,31 @@ func _apply_spawn() -> void:
 	var line: LineClearResult = LineClear.scan(_config, state.board)
 	var gained: int = 0
 	if not line.cleared.is_empty():
-		var cleared_board: PackedInt32Array = state.board.duplicate()
-		for index in line.cleared:
-			cleared_board[index] = BlockCodes.EMPTY
-		state.set_board(cleared_board)
+		state.set_board(LineClear.apply(state.board, line))
+		var swept_clean: bool = BoardClear.is_clear(state.board)
 		var new_streak: int = state.streak + 1
+		var base: int = line.bonus
+		if swept_clean:
+			new_streak += _config.board_clear_streak
+			base += _config.board_clear_bonus
 		state.streak = new_streak
 		state.best_streak = maxi(state.best_streak, new_streak)
-		gained = roundi(float(line.bonus) * state.multiplier())
+		gained = roundi(float(base) * state.multiplier())
 		state.spawn_lines += line.lines
 		stats.spawn_lines += line.lines
 		stats.best_streak = state.best_streak
 		state.set_progress(state.score + gained, new_streak, state.fire_turn)
 		stats.score = state.score
+		if swept_clean:
+			stats.board_cleared = true
+			_refill_cleared_board()
 	spawned.emit(pending.cells, pending.codes, line, gained)
+
+## Xoá sạch board: đặt lại `board_clear_count` khối cơ bản mới (Đen giữ nguyên) và báo View.
+func _refill_cleared_board() -> void:
+	var plan: SpawnPlan = BoardClear.plan(_config, _config.stage_for(state.fire_turn), state.board, _rng)
+	state.set_board(BoardClear.place(state.board, plan))
+	board_cleared.emit(plan.cells, plan.codes)
 
 func _check_deadlock() -> void:
 	if not is_over and is_deadlocked():

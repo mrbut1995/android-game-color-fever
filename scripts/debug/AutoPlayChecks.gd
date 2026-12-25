@@ -33,7 +33,7 @@ static func _check_board(state: GameState, errors: PackedStringArray) -> void:
 		var code: int = state.board[i]
 		if code == BlockCodes.LOCK:
 			errors.append("Lock nằm trên board (ô %d)" % i)
-		elif code < BlockCodes.EMPTY or code > MAX_BOARD_CODE:
+		elif code < BlockCodes.EMPTY or (code > MAX_BOARD_CODE and not BlockCodes.is_stack(code)):
 			errors.append("Mã khối lạ trên board: ô %d = %d" % [i, code])
 
 static func _check_bar(label: String, bar: PackedInt32Array, errors: PackedStringArray) -> void:
@@ -45,7 +45,7 @@ static func _check_bar(label: String, bar: PackedInt32Array, errors: PackedStrin
 	for code in bar:
 		if code == BlockCodes.LOCK:
 			locks += 1
-		elif BlockCodes.is_basic(code) or BlockCodes.is_mixed(code):
+		elif BlockCodes.is_color(code):
 			colours += 1
 	if colours == 0:
 		errors.append("%s không có khối màu nào: %s" % [label, str(bar)])

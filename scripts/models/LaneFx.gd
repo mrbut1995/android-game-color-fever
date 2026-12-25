@@ -13,5 +13,7 @@ var stop_depth: int = 0
 ## Độ sâu ô bị va (-1 nếu làn trống hoàn toàn).
 var target_depth: int = -1
 var target_code: int = BlockCodes.EMPTY
-## Giá trị ô bị va sau va chạm (0 nếu bị hủy, a ^ b nếu bóc lớp, giữ nguyên nếu bị chặn).
+## Giá trị ô bị va sau va chạm (0 nếu bị hủy, phần dư còn lại nếu bóc lớp, giữ nguyên nếu bị chặn).
 var result_code: int = BlockCodes.EMPTY
+## Cả hai bên còn phần dư (SPLIT): phần dư của khối bắn đứng ở ô phía trước ô bị va (độ sâu target_depth - 1). EMPTY nếu không có.
+var residual_code: int = BlockCodes.EMPTY

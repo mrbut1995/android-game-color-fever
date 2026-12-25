@@ -58,6 +58,7 @@ func _start_run() -> void:
 	_actions.game_over.connect(_on_actions_game_over)  # code-connect: model
 	_actions.park_started.connect(_on_actions_park_started)  # code-connect: model
 	_actions.fired.connect(_on_actions_fired)  # code-connect: model
+	_actions.board_cleared.connect(_on_actions_board_cleared)  # code-connect: model
 	_actions.rotated.connect(_on_actions_rotated)  # code-connect: model
 	_hints = HintDirector.new(config)
 	_hints.bind(_state)
@@ -164,10 +165,14 @@ func _on_arena_park_fx_finished() -> void:
 func _on_actions_fired(_side: int, _result: FireResult, line: LineClearResult, gained: int) -> void:
 	GameLog.info("game", "fired side=%d gained=%d lines=%d" % [_side, gained, line.lines])
 	_pending_gained = gained
-	_pending_cleared = line.lines > 0
+	_pending_cleared = _pending_cleared or line.lines > 0
 	if gained > 0 and stamp_scene != null:
 		_hud.hold(gained)  # HUD chờ chip "+N" bay tới mới cộng
 	_hints.note_learned(HintPick.KEY_FIRE)
+
+func _on_actions_board_cleared(_cells: PackedInt32Array, _codes: PackedInt32Array) -> void:
+	GameLog.info("game", "board cleared")
+	_pending_cleared = true  # tái dùng pháo hoa ClearCelebration
 
 func _on_actions_rotated(_side: int, _steps: int) -> void:
 	_hints.note_learned(HintPick.KEY_ROTATE)
