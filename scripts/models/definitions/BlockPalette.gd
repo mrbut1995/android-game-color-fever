@@ -19,6 +19,8 @@ class_name BlockPalette
 @export var dizzy_face_textures: Array[Texture2D] = []
 ## Khối cao hơn ô bao nhiêu px (kéo dài lên phía trên, đáy giữ nguyên); ô trống không bị ảnh hưởng.
 @export var body_extra_height: float = 0.0
+## Khối trộn = hai khối chồng khít: khối trên nhích lên chừng này px so với khối dưới (tràn lên phía trên ô).
+@export_range(0.0, 24.0, 1.0) var stack_offset: float = 12.0
 @export var board_empty: Texture2D
 @export var slot_empty: Texture2D
 @export var slot_missing: Texture2D

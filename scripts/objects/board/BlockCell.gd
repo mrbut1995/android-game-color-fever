@@ -3,7 +3,7 @@ class_name BlockCell
 ## View: một ô vuông (ô Board, ô Border Slot hoặc ô Dock) + lớp Ghost Preview phủ lên.
 ##
 ## Scene contract
-## Exports:  palette (BlockPalette), stack_offset (px khối trên nhích lên so với khối dưới ở khối trộn), is_slot_cell (ô Slot/Dock dùng nền trống đậm hơn), landing_alpha, shift_alpha, destroy_alpha, lean, blink, breathe, glance, hop, shake, squash, drop, appear_alpha, gray (AnimationPlayer điều khiển)
+## Exports:  palette (BlockPalette), is_slot_cell (ô Slot/Dock dùng nền trống đậm hơn), landing_alpha, shift_alpha, destroy_alpha, lean, blink, breathe, glance, hop, shake, squash, drop, appear_alpha, gray (AnimationPlayer điều khiển)
 ## Emits:    (none)
 ## Handlers wired in scene: _on_resized, _on_mood_timer_timeout
 ## Subscribes in code (EventBus/Model): (none)
@@ -22,8 +22,6 @@ const EYE_CENTER_Y: float = 0.427
 
 @export var palette: BlockPalette
 @export var is_slot_cell: bool = false
-## Khối trộn = hai khối chồng khít: khối trên nhích lên chừng này px so với khối dưới (tràn lên ô phía trên).
-@export_range(0.0, 24.0, 1.0) var stack_offset: float = 12.0
 @export_group("Ghost block (mockup PA)")
 ## Độ mờ của khối ma: khối sẽ đáp xuống, khối màu mới sau khi đổi màu, khối đích sắp bị phá.
 @export_range(0.0, 1.0, 0.05) var landing_alpha: float = 0.5
@@ -117,6 +115,7 @@ var _ghost_extra: float = 0.0
 var _missing: bool = false
 var _pose_offset: Vector2 = Vector2.ZERO
 @onready var _ghost: TextureRect = %Ghost
+@onready var _ghost_top: TextureRect = %GhostTop
 @onready var _ghost_mark: TextureRect = %GhostMark
 @onready var _blocked: TextureRect = %Blocked
 
@@ -430,7 +429,7 @@ func _on_resized() -> void:
 func _show_ghost_block(color_code: int, alpha: float, kind: GhostMap.Kind) -> void:
 	_ghost_extra = palette.body_extra_height
 	_apply_ghost_offsets()
-	_ghost.texture = palette.texture_for(color_code)
+	StackArt.show_code(_ghost, _ghost_top, palette, color_code)
 	_ghost.modulate = Color(1.0, 1.0, 1.0, alpha)
 	_ghost.visible = true
 	_ghost_mark.texture = palette.ghost_texture(kind)
@@ -445,6 +444,6 @@ func set_blocked(blocked: bool) -> void:
 func _set_under(code: int) -> void:
 	var mixed: bool = BlockCodes.is_mixed(code)
 	_under.visible = mixed
-	_stack_extra = stack_offset if mixed else 0.0
+	_stack_extra = palette.stack_offset if mixed else 0.0
 	if mixed:
 		_under.texture = palette.texture_for(BlockCodes.stack_bottom(code))

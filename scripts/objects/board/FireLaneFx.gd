@@ -5,7 +5,7 @@ class_name FireLaneFx
 ## Các thuộc tính travel/axis_scale/... do AnimationPlayer điều khiển (xem fire_lane_fx.tscn); script chỉ đổi chúng thành vị trí/kích thước.
 ##
 ## Scene contract
-## Exports:  palette, white_tint, streak_*, shard_*, dust_*, chip_*, travel, axis_scale, perp_scale, recoil, target_shake, streak_len, burst
+## Exports:  palette, white_tint, streak_*, shard_*, dust_*, chip_*, result_lift, travel, axis_scale, perp_scale, recoil, target_shake, streak_len, burst
 ## Emits:    finished
 ## Handlers wired in scene: _on_animation_controller_animation_finished
 ## Subscribes in code (EventBus/Model): (none)
@@ -14,6 +14,9 @@ signal finished
 
 ## Điểm giữa theo tỉ lệ kích thước.
 const HALF: float = 0.5
+## Số màu xen kẽ của hạt nổ khi bóc tầng, và độ làm nhạt của màu thứ ba.
+const CHIP_COLOR_COUNT: int = 3
+const CHIP_LIGHTEN: float = 0.45
 ## Ngưỡng `hurt` để đổi sang ảnh hư hại.
 const HURT_THRESHOLD: float = 0.5
 
@@ -40,11 +43,11 @@ const HURT_THRESHOLD: float = 0.5
 @export var dust_size: float = 14.0
 @export var dust_color: Color = Color(0.84, 0.63, 0.72, 0.8)
 @export_group("Chips (HB)")
-@export var chip_count: int = 3
-@export var chip_radius: float = 40.0
+@export var chip_count: int = 8
+@export var chip_radius: float = 58.0
 @export var chip_gravity: float = 24.0
-@export var chip_size: float = 18.0
-@export var chip_fan_deg: float = 55.0
+@export var chip_size: float = 20.0
+@export var chip_fan_deg: float = 40.0
 @export var chip_spin_deg: float = 240.0
 @export_group("Animated (do AnimationPlayer điều khiển)")
 ## 0 = ở ô thanh, 1 = tại ô dừng.
@@ -82,6 +85,11 @@ const HURT_THRESHOLD: float = 0.5
 	set(value):
 		hurt = value
 		_apply_hurt()
+## Khối còn lại sau khi bóc (HB): 1 = còn ở vị trí tầng cũ (cao hơn ô `stack_offset` px nếu là tầng trên), 0 = đã hạ xuống đúng ô.
+@export var result_lift: float = 1.0:
+	set(value):
+		result_lift = value
+		_apply()
 ## Tiến độ hạt văng ra, 0..1.
 @export var burst: float = 0.0:
 	set(value):
@@ -90,6 +98,9 @@ const HURT_THRESHOLD: float = 0.5
 
 @onready var _flier: Control = %Flier
 @onready var _art: TextureRect = %Art
+@onready var _art_top: TextureRect = %ArtTop
+@onready var _target_top: TextureRect = %TargetTop
+@onready var _result_top: TextureRect = %ResultTop
 @onready var _streak: TextureRect = %Streak
 @onready var _target: TextureRect = %Target
 @onready var _result: TextureRect = %Result
@@ -99,6 +110,11 @@ const HURT_THRESHOLD: float = 0.5
 @onready var _anim: FireLaneAnimationController = %AnimationController
 
 var _target_code: int = BlockCodes.EMPTY
+## Toạ độ ô của khối còn lại sau khi bóc, và độ cao (px) nó nằm trên ô lúc chưa hạ xuống.
+var _result_base: Vector2 = Vector2.ZERO
+var _result_lift_px: float = 0.0
+## Độ cao (px) của khối bị bóc so với ô (khối tầng trên nằm cao hơn ô).
+var _target_lift_px: float = 0.0
 var _kind: LaneFx.Kind = LaneFx.Kind.LAND
 var _start: Vector2 = Vector2.ZERO
 var _stop: Vector2 = Vector2.ZERO
@@ -157,17 +173,38 @@ func _process(delta: float) -> void:
 		_anim.play_run(_kind)
 
 func _setup_art(fx: LaneFx) -> void:
-	_art.texture = palette.texture_for(fx.code)
+	StackArt.show_code(_art, _art_top, palette, fx.code)
 	var tint: Color = _effect_color(fx.code)
 	_streak.modulate = Color(tint.r, tint.g, tint.b, _streak.modulate.a)
 	var has_target: bool = fx.kind != LaneFx.Kind.LAND
 	_target.visible = has_target
-	if has_target:
-		_target.texture = palette.texture_for(fx.target_code)
+	_target_lift_px = 0.0
+	_result_lift_px = 0.0
+	_target.z_index = 0
+	if has_target and fx.kind == LaneFx.Kind.STRIP:
+		_setup_strip_art(fx)
+	elif has_target:
+		StackArt.show_code(_target, _target_top, palette, fx.target_code)
 		_target_code = fx.target_code
 	_result.visible = fx.kind == LaneFx.Kind.STRIP
 	if _result.visible:
-		_result.texture = palette.texture_for(fx.result_code)
+		StackArt.show_code(_result, _result_top, palette, fx.result_code)
+
+## Bóc một tầng khỏi khối trộn: `_target` là tầng bị bóc (nổ ra), `_result` là tầng còn lại (hạ xuống/ở nguyên chỗ).
+func _setup_strip_art(fx: LaneFx) -> void:
+	_target_top.visible = false
+	if not BlockCodes.is_mixed(fx.target_code):
+		## Khối bắn là khối trộn, đích là khối cơ bản: cả khối đích nổ ra, khối còn lại hiện tại ô (không hạ xuống).
+		_target.texture = palette.texture_for(fx.target_code)
+		return
+	var popped: int = fx.target_code ^ fx.result_code
+	var popped_is_top: bool = popped == BlockCodes.stack_top(fx.target_code)
+	_target.texture = palette.texture_for(popped)
+	if popped_is_top:
+		_target_lift_px = palette.stack_offset
+		_target.z_index = 1
+	else:
+		_result_lift_px = palette.stack_offset
 
 func _setup_static_nodes(fx: LaneFx) -> void:
 	_flier.size = _cell_size
@@ -176,14 +213,14 @@ func _setup_static_nodes(fx: LaneFx) -> void:
 	_target.size = _body_size()
 	_target.pivot_offset = _body_size() * HALF
 	_result.size = _body_size()
-	_result.pivot_offset = _body_size() * HALF
+	_result.pivot_offset = Vector2(_body_size().x * HALF, _body_size().y)
 	_ring.size = _cell_size
 	_ring.pivot_offset = _cell_size * HALF
 	_ring.position = _impact - _cell_size * HALF
 	_flash.pivot_offset = _flash.size * HALF
 	_flash.position = _impact - _flash.size * HALF
-	_result.position = _target_pos - _cell_size * HALF - _body_lift()
-	var ring_color: Color = _effect_color(fx.result_code if fx.kind == LaneFx.Kind.STRIP else fx.code)
+	_result_base = _target_pos - _cell_size * HALF - _body_lift()
+	var ring_color: Color = _effect_color(fx.code)
 	_ring.modulate = Color(ring_color.r, ring_color.g, ring_color.b, _ring.modulate.a)
 
 func _setup_particles(fx: LaneFx) -> void:
@@ -229,7 +266,7 @@ func _setup_particles(fx: LaneFx) -> void:
 		node.size = Vector2(node_size, node_size)
 		node.pivot_offset = node.size * HALF
 		if node is TextureRect:
-			(node as TextureRect).self_modulate = color
+			(node as TextureRect).self_modulate = _chip_color(fx, i) if fx.kind == LaneFx.Kind.STRIP else color
 
 ## Khối cao hơn ô `body_extra_height` px về phía trên (khớp BlockCell).
 func _body_lift() -> Vector2:
@@ -237,6 +274,17 @@ func _body_lift() -> Vector2:
 
 func _body_size() -> Vector2:
 	return _cell_size + _body_lift()
+
+## Hạt nổ của khối trộn bị bóc xen kẽ màu tầng bị bóc, màu tầng còn lại và màu tầng bị bóc nhạt hơn.
+func _chip_color(fx: LaneFx, index: int) -> Color:
+	var popped: Color = _effect_color(fx.code)
+	match index % CHIP_COLOR_COUNT:
+		1:
+			return _effect_color(fx.result_code)
+		2:
+			return popped.lightened(CHIP_LIGHTEN)
+		_:
+			return popped
 
 func _effect_color(code: int) -> Color:
 	if code == BlockCodes.WHITE:
@@ -246,11 +294,7 @@ func _effect_color(code: int) -> Color:
 func _apply_hurt() -> void:
 	if not is_node_ready() or _target_code == BlockCodes.EMPTY:
 		return
-	var damaged: Texture2D = palette.damaged_texture_for(_target_code)
-	if hurt >= HURT_THRESHOLD and damaged != null:
-		_target.texture = damaged
-	else:
-		_target.texture = palette.texture_for(_target_code)
+	StackArt.show_hurt(_target, _target_top, palette, _target_code, hurt >= HURT_THRESHOLD)
 
 func _apply() -> void:
 	if not _configured or not is_node_ready():
@@ -262,7 +306,8 @@ func _apply() -> void:
 	_streak.pivot_offset = Vector2(0.0, streak_height * HALF)
 	_streak.position = center - _streak.pivot_offset
 	_streak.rotation = (-_dir).angle()
-	_target.position = _target_pos - _cell_size * HALF - _body_lift() + _dir * target_shake
+	_target.position = _target_pos - _cell_size * HALF - _body_lift() + _dir * target_shake - Vector2(0.0, _target_lift_px)
+	_result.position = _result_base - Vector2(0.0, _result_lift_px * result_lift)
 	for i in _burst_angles.size():
 		var node: Control = _burst_nodes[i]
 		var offset: Vector2 = Vector2.from_angle(_burst_angles[i]) * _burst_radii[i] * burst

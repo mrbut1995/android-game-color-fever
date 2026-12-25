@@ -56,6 +56,7 @@ const HALF: float = 0.5
 
 @onready var _flier: Control = %Flier
 @onready var _art: TextureRect = %Art
+@onready var _art_top: TextureRect = %ArtTop
 @onready var _streak: TextureRect = %Streak
 @onready var _ring: Control = %Ring
 @onready var _particles: Control = %Particles
@@ -81,7 +82,7 @@ func setup(code: int, start: Vector2, stop: Vector2, cell_size: Vector2) -> void
 	_cell_size = cell_size
 	_dir = (stop - start).normalized()
 	var tint: Color = white_tint if code == BlockCodes.WHITE else palette.color_for(code)
-	_art.texture = palette.texture_for(code)
+	StackArt.show_code(_art, _art_top, palette, code)
 	_streak.modulate = Color(tint.r, tint.g, tint.b, _streak.modulate.a)
 	var accent: Color = ThemeCatalog.current(ring_color)
 	_ring.modulate = Color(accent.r, accent.g, accent.b, _ring.modulate.a)

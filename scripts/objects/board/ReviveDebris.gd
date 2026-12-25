@@ -37,6 +37,7 @@ const HALF: float = 0.5
 		_apply()
 
 @onready var _art: TextureRect = %Art
+@onready var _art_top: TextureRect = %ArtTop
 @onready var _anim: ReviveDebrisAnimationController = %AnimationController
 
 var _origin: Vector2 = Vector2.ZERO
@@ -55,7 +56,7 @@ func setup(code: int, center: Vector2, cell_size: Vector2, outward: Vector2, spi
 	_origin = center - cell_size * HALF
 	_dir = outward.normalized()
 	_spin_sign = spin_sign
-	_art.texture = palette.texture_for(code)
+	StackArt.show_code(_art, _art_top, palette, code)
 	_art.offset_top = -palette.body_extra_height
 	_configured = true
 	_apply()
